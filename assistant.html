@@ -1,1103 +1,811 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070a0f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Forged in Carbon | AI Business Assistant</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Orbitron & Rajdhani -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Orbitron', 'sans-serif'],
-            sans: ['Rajdhani', 'sans-serif'],
-          },
-          colors: {
-            cyan: {
-              400: '#33f3ff',
-              500: '#00f0ff',
-              600: '#00c4d1',
-            },
-            carbon: {
-              950: '#06090e',
-              900: '#0b1017',
-              800: '#121923',
-              700: '#1b2635',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Carbon Fiber Micro-Texture Background */
+    :root {
+      --bg-dark: #06090f;
+      --card-bg: rgba(13, 19, 29, 0.92);
+      --card-border: rgba(0, 229, 255, 0.18);
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.14);
+      --amber: #ffab00;
+      --amber-dim: rgba(255, 171, 0, 0.15);
+      --green: #00e676;
+      --red: #ff5252;
+      --text-main: #e8f1f8;
+      --text-muted: #8aa0b5;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Rajdhani', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #06090e;
+      font-family: var(--font-body);
+      background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 90%, rgba(0, 240, 255, 0.06), transparent 35%),
-        linear-gradient(27deg, #0b1017 5px, transparent 5px),
-        linear-gradient(207deg, #0b1017 5px, transparent 5px),
-        linear-gradient(27deg, #101620 5px, transparent 5px),
-        linear-gradient(207deg, #101620 5px, transparent 5px),
-        linear-gradient(90deg, #080c12 10px, transparent 10px),
-        linear-gradient(#090d14 25%, #070a0f 25%, #070a0f 50%, transparent 50%, transparent 75%, #0d131c 75%, #0d131c);
-      background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
-      background-position: 0 0, 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
-      color: #e6f1f5;
-      font-family: 'Rajdhani', sans-serif;
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(0, 140, 255, 0.06), transparent 40%),
+        linear-gradient(45deg, rgba(255,255,255,0.015) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.015) 75%),
+        linear-gradient(45deg, rgba(255,255,255,0.015) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.015) 75%);
+      background-size: 100% 100%, 100% 100%, 18px 18px, 18px 18px;
+      background-position: 0 0, 0 0, 0 0, 9px 9px;
+      color: var(--text-main);
       min-height: 100vh;
+      padding: 18px 16px 96px;
     }
 
-    .glass-panel {
-      background: rgba(11, 16, 23, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .cyan-glow {
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan); font-family: var(--font-display); font-weight: 800; font-size: 0.9rem;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+    }
+    .brand h1 { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 1px; color: var(--cyan); }
+    .brand p { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1.2px; text-transform: uppercase; }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    button, .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 9px;
+      padding: 8px 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
     }
 
-    .amber-glow {
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+    .btn-cyan {
+      background: var(--cyan);
+      color: #031018;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+    }
+    .btn-cyan:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--text-main);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 7px; }
+    .btn-wa { background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.4); }
+    .btn-wa:hover { background: rgba(0, 230, 118, 0.26); }
+    .btn-mail { background: rgba(0, 229, 255, 0.12); color: var(--cyan); border-color: rgba(0, 229, 255, 0.38); }
+    .btn-mail:hover { background: rgba(0, 229, 255, 0.24); }
+    .btn-gmail { background: rgba(255, 82, 82, 0.14); color: #ff8a80; border-color: rgba(255, 82, 82, 0.4); }
+    .btn-gmail:hover { background: rgba(255, 82, 82, 0.26); }
+    .btn-ai { background: rgba(179, 136, 255, 0.16); color: #d1c4e9; border-color: rgba(179, 136, 255, 0.45); }
+    .btn-ai:hover { background: rgba(179, 136, 255, 0.28); }
+    .btn-del { background: transparent; color: var(--text-muted); border-color: rgba(255,255,255,0.1); }
+    .btn-del:hover { color: var(--red); border-color: var(--red); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    @keyframes pulse-ring {
-      0% { transform: scale(0.92); opacity: 0.9; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+    .kpi-value { font-family: var(--font-display); font-size: 1.55rem; color: var(--text-main); }
+    .kpi-sub { font-size: 0.85rem; color: var(--cyan); }
+    .kpi-card.voice-card {
+      border-color: var(--cyan);
+      cursor: pointer;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(13,19,29,0.95));
+    }
+    .kpi-card.voice-card:hover { box-shadow: 0 0 18px rgba(0, 229, 255, 0.25); }
+
+    /* Filters Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
     }
 
-    .listening-ring::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 9999px;
-      border: 2px solid #00f0ff;
-      animation: pulse-ring 1.3s ease-out infinite;
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--cyan);
+      color: #031018;
+      border-color: var(--cyan);
+      font-weight: 700;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #06090e; }
-    ::-webkit-scrollbar-thumb { background: #1f2d40; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+    .search-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select, textarea {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      background: #090e17;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 8px 11px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+
+    /* Leads Grid */
+    .leads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .lead-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .lead-card:hover { transform: translateY(-2px); border-color: rgba(0,229,255,0.45); }
+    .lead-card.stale { border-color: rgba(255, 171, 0, 0.65); box-shadow: 0 0 18px rgba(255, 171, 0, 0.12); }
+
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .badge-daily { background: rgba(255, 82, 82, 0.18); color: #ff8a80; border: 1px solid rgba(255, 82, 82, 0.4); }
+    .badge-weekly { background: rgba(124, 77, 255, 0.2); color: #b39ddb; border: 1px solid rgba(124, 77, 255, 0.45); }
+    .badge-monthly { background: rgba(0, 229, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.35); }
+    .badge-source { background: rgba(255,255,255,0.08); color: #cfd8dc; }
+    .badge-stale { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
+
+    .lead-title { font-size: 1.18rem; font-weight: 700; color: #fff; line-height: 1.25; }
+    .lead-meta { font-size: 0.88rem; color: var(--text-muted); }
+    .lead-value { font-family: var(--font-display); font-size: 0.95rem; color: var(--green); }
+    .lead-notes {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      color: #d6e4f0;
+      line-height: 1.38;
+    }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Floating Mic Button */
+    .fab-mic {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #031018;
+      border: none;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.55);
+      z-index: 90;
+    }
+    .fab-mic.listening { background: var(--red); color: #fff; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,82,82,0.7); } 70% { box-shadow: 0 0 0 18px rgba(255,82,82,0); } 100% { box-shadow: 0 0 0 0 rgba(255,82,82,0); } }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 10, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0d1420;
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-family: var(--font-display); font-size: 1.05rem; color: var(--cyan); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #102030;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 150;
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .leads-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:text-black pb-24">
-
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-carbon-800 border border-cyan-500/40 flex items-center justify-center cyan-glow shrink-0">
-          <!-- Inline SVG Carbon Layers Icon -->
-          <svg class="w-6 h-6 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 12 12 17 22 12"></polyline>
-            <polyline points="2 17 12 22 22 17"></polyline>
-          </svg>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">FIC</div>
         <div>
-          <h1 class="font-display text-sm sm:text-base font-bold tracking-wider text-white leading-tight">
-            FORGED IN <span class="text-cyan-500">CARBON</span>
-          </h1>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-widest uppercase">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-emerald-400" id="syncStatusText">Firestore Live Sync</span>
-          </div>
+          <h1>FORGED IN CARBON</h1>
+          <p id="syncStatus">FIRESTORE LIVE SYNC READY</p>
         </div>
       </div>
-
-      <!-- Actions & Auth Badge -->
-      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-        <button onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-xs sm:text-sm font-semibold text-slate-300 hover:text-cyan-400 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span class="hidden sm:inline">Rules &amp; Setup</span>
-        </button>
-
-        <button onclick="openEntryModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs sm:text-sm tracking-wide transition cyan-glow flex items-center gap-1.5">
-          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-          </svg>
-          <span>Add Entry</span>
-        </button>
-
-        <div class="hidden md:flex items-center gap-2 pl-2 border-l border-white/10">
-          <div class="w-8 h-8 rounded-full bg-carbon-700 border border-cyan-500/40 flex items-center justify-center font-display text-xs font-bold text-cyan-400">N</div>
-          <div class="leading-tight">
-            <div class="text-xs font-semibold text-white">neels.dutoit74@gmail.com</div>
-            <div class="text-[10px] tracking-widest uppercase text-cyan-500/90">Authorized</div>
-          </div>
-        </div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="openVoiceAdd()">🎙 Voice Add</button>
+        <button class="btn-cyan" onclick="openLeadModal()">+ Add Entry</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 space-y-5">
-
-    <!-- KPI ROW -->
-    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-      <!-- Active Leads -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Active Leads</span>
-          <span class="text-cyan-500">◈</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiActive" class="font-display text-2xl sm:text-3xl font-bold text-white">0</span>
-          <span class="text-xs text-slate-400 font-medium">open</span>
-        </div>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Active Leads</span>
+        <span class="kpi-value" id="kpiActive">0</span>
+        <span class="kpi-sub" id="kpiStale">0 stale (>48h)</span>
       </div>
-
-      <!-- Daily Focus -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-cyan-500/20">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Daily Focus</span>
-          <span class="text-cyan-400">⚡</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiDaily" class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">0</span>
-          <span class="text-xs text-slate-400 font-medium">urgent</span>
-        </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Daily Focus</span>
+        <span class="kpi-value" id="kpiDaily">0</span>
+        <span class="kpi-sub">urgent jobs</span>
       </div>
-
-      <!-- Waiting / Stale -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-amber-500/20">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Waiting / Stale</span>
-          <span class="text-amber-400">⧗</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiStale" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0</span>
-          <span id="kpiStaleSub" class="text-xs text-amber-300/80 font-medium">alert &gt;48h</span>
-        </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pipeline Value</span>
+        <span class="kpi-value" id="kpiPipeline">R 0</span>
+        <span class="kpi-sub">open Rand total</span>
       </div>
-
-      <!-- Pipeline Total (R) -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-emerald-500/20">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Pipeline Value</span>
-          <span class="text-emerald-400 font-display text-xs">ZAR</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-1.5">
-          <span id="kpiValue" class="font-display text-xl sm:text-2xl font-bold text-emerald-400 truncate">R 0</span>
-        </div>
-      </div>
-
-      <!-- AI Voice Card -->
-      <div class="col-span-2 lg:col-span-1 glass-panel rounded-2xl p-3.5 border border-cyan-500/40 cyan-glow flex flex-col justify-between gap-2">
-        <div class="flex items-center justify-between">
-          <span class="font-display text-[11px] font-bold tracking-wider text-white">AI VOICE</span>
-          <span id="voiceStatusPill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">Ready</span>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="speakDailyBriefing()" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-[11px] font-bold text-cyan-300 transition flex items-center justify-center gap-1">
-            <span>🔊</span> Briefing
-          </button>
-          <button onclick="startVoiceLeadCapture()" class="px-2 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black text-[11px] font-bold transition flex items-center justify-center gap-1">
-            <span>🎙</span> Add Lead
-          </button>
-        </div>
+      <div class="kpi-card voice-card" onclick="speakBriefing()">
+        <span class="kpi-label">AI Voice Briefing</span>
+        <span class="kpi-value" style="font-size:1.1rem;color:var(--cyan);">"Daily Briefing"</span>
+        <span class="kpi-sub">Tap to hear summary</span>
       </div>
     </section>
 
-    <!-- FILTER BAR -->
-    <section class="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Priority Tabs -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-          <button data-priority="Daily" onclick="setPriorityFilter('Daily')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🔥 Daily Focus</button>
-          <button data-priority="Weekly" onclick="setPriorityFilter('Weekly')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📅 Weekly</button>
-          <button data-priority="Monthly" onclick="setPriorityFilter('Monthly')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🗓 Monthly</button>
-          <button data-priority="All" onclick="setPriorityFilter('All')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">All Entries</button>
-        </div>
+    <div class="controls-bar">
+      <div class="filter-pills" id="statusFilters">
+        <button class="pill active" data-filter="All">All</button>
+        <button class="pill" data-filter="Daily">Daily Focus</button>
+        <button class="pill" data-filter="New">New</button>
+        <button class="pill" data-filter="Waiting">Waiting</button>
+        <button class="pill" data-filter="Quoted">Quoted</button>
+        <button class="pill" data-filter="In Production">In Production</button>
+        <button class="pill" data-filter="Completed">Completed</button>
+      </div>
+      <div class="search-group">
+        <input type="text" id="searchInput" placeholder="Search client, part, note..." />
+        <select id="sourceFilter">
+          <option value="All">All Sources</option>
+          <option value="Gmail">Gmail</option>
+          <option value="Formspree">Formspree</option>
+          <option value="Facebook Marketplace">Facebook Marketplace</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Voice">Voice</option>
+        </select>
+      </div>
+    </div>
 
-        <!-- Search & Source -->
-        <div class="flex items-center gap-2 w-full lg:w-auto">
-          <div class="relative flex-1 lg:w-64">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input id="searchInput" type="text" oninput="renderLeads()" placeholder="Search client, part, note..." class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-carbon-900 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/60" />
-          </div>
-          <select id="sourceFilter" onchange="renderLeads()" class="px-3 py-1.5 rounded-xl bg-carbon-900 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60">
-            <option value="All">All Sources</option>
+    <main class="leads-grid" id="leadsGrid"></main>
+  </div>
+
+  <button class="fab-mic" id="fabMic" title="Voice Add Lead" onclick="openVoiceAdd()">🎙</button>
+
+  <!-- Add / Edit Lead Modal -->
+  <div class="modal-backdrop" id="leadModal">
+    <div class="modal">
+      <h2 id="modalTitle">Add New Lead</h2>
+      <input type="hidden" id="editId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Client Name</label>
+          <input type="text" id="fClient" placeholder="e.g. Ruan Kruger" />
+        </div>
+        <div class="form-group">
+          <label>Source</label>
+          <select id="fSource">
             <option value="Gmail">Gmail</option>
             <option value="Formspree">Formspree</option>
-            <option value="FB Marketplace">FB Marketplace</option>
+            <option value="Facebook Marketplace">Facebook Marketplace</option>
             <option value="WhatsApp">WhatsApp</option>
             <option value="Voice">Voice</option>
           </select>
         </div>
       </div>
-
-      <!-- Status Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-white/5">
-        <span class="text-[11px] uppercase tracking-widest font-bold text-slate-500 mr-1 shrink-0">Status:</span>
-        <button data-status="All" onclick="setStatusFilter('All')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">All</button>
-        <button data-status="New" onclick="setStatusFilter('New')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">New</button>
-        <button data-status="Quoted" onclick="setStatusFilter('Quoted')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Quoted</button>
-        <button data-status="In Production" onclick="setStatusFilter('In Production')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">In Production</button>
-        <button data-status="Waiting" onclick="setStatusFilter('Waiting')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Waiting</button>
-        <button data-status="Completed" onclick="setStatusFilter('Completed')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Completed</button>
+      <div class="form-group">
+        <label>Job / Part Title</label>
+        <input type="text" id="fTitle" placeholder="e.g. Land Rover Intake Spacer (PETG)" />
       </div>
-    </section>
-
-    <!-- LEADS GRID -->
-    <section id="leadsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
-
-    <!-- EMPTY STATE -->
-    <div id="emptyState" class="hidden glass-panel rounded-2xl p-10 text-center space-y-3">
-      <div class="text-4xl">◈</div>
-      <h3 class="font-display text-lg text-white">No matching leads found</h3>
-      <p class="text-sm text-slate-400">Try switching filters, or click <strong class="text-cyan-400">+ Add Entry</strong> / use <strong class="text-cyan-400">Voice Add Lead</strong> to create one.</p>
-    </div>
-  </main>
-
-  <!-- FLOATING CYAN MIC BUTTON -->
-  <button id="floatingMicBtn" onclick="startVoiceLeadCapture()" title="Voice Add Lead" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center cyan-glow transition transform active:scale-95">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-      <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8"/>
-    </svg>
-  </button>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-carbon-800 border border-cyan-500/50 text-sm font-semibold text-white cyan-glow opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
-
-  <!-- ADD / EDIT ENTRY MODAL -->
-  <div id="entryModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl border border-cyan-500/30 w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 id="entryModalTitle" class="font-display text-base sm:text-lg font-bold text-white">Add New Lead</h2>
-        <button onclick="closeEntryModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="fEmail" placeholder="client@example.co.za" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="text" id="fPhone" placeholder="e.g. 0821234567" />
+        </div>
       </div>
-
-      <form id="entryForm" onsubmit="saveEntry(event)" class="space-y-3">
-        <input type="hidden" id="entryId" />
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Job / Part Title *</label>
-          <input id="entryTitle" required type="text" placeholder="e.g. Land Rover Intake Spacer" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="fPriority">
+            <option value="Daily">Daily</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+          </select>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Client Name *</label>
-            <input id="entryClient" required type="text" placeholder="e.g. Marcus Vance" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Est. Value (Rand R)</label>
-            <input id="entryValue" type="number" min="0" step="50" placeholder="2500" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="fStatus">
+            <option value="New">New</option>
+            <option value="Waiting">Waiting</option>
+            <option value="Quoted">Quoted</option>
+            <option value="In Production">In Production</option>
+            <option value="Completed">Completed</option>
+          </select>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Phone (for WhatsApp)</label>
-            <input id="entryPhone" type="tel" placeholder="+27 82 123 4567" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Email</label>
-            <input id="entryEmail" type="email" placeholder="client@company.co.za" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Priority</label>
-            <select id="entryPriority" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
-              <option value="Daily">Daily</option>
-              <option value="Weekly" selected>Weekly</option>
-              <option value="Monthly">Monthly</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Source</label>
-            <select id="entrySource" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
-              <option value="Gmail">Gmail</option>
-              <option value="Formspree">Formspree</option>
-              <option value="FB Marketplace">FB Marketplace</option>
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="Voice">Voice</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Status</label>
-            <select id="entryStatus" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
-              <option value="New">New</option>
-              <option value="Quoted">Quoted</option>
-              <option value="In Production">In Production</option>
-              <option value="Waiting">Waiting</option>
-              <option value="Completed">Completed</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Waiting For / Blocker</label>
-          <input id="entryWaitingFor" type="text" placeholder="e.g. Measurements, deposit, scan booking..." class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Notes / Technical Specs</label>
-          <textarea id="entryNotes" rows="3" placeholder="Material, tolerances, Creality Raptor scan details, 3DGS site scope..." class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none"></textarea>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl bg-carbon-800 text-slate-300 font-semibold hover:bg-carbon-700">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold cyan-glow">Save Lead</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- AI DRAFT REPLY MODAL -->
-  <div id="draftModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl border border-cyan-500/40 w-full max-w-lg p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h2 class="font-display text-base font-bold text-cyan-400">AI Draft Reply Generator</h2>
-          <p id="draftLeadSubtitle" class="text-xs text-slate-400"></p>
-        </div>
-        <button onclick="closeDraftModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
-
-      <!-- Tone Switcher -->
-      <div class="flex items-center gap-2">
-        <button onclick="setDraftTone('quote')" id="tone-quote" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Quick Quote</button>
-        <button onclick="setDraftTone('info')" id="tone-info" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Request Info</button>
-        <button onclick="setDraftTone('followup')" id="tone-followup" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Follow-Up</button>
-      </div>
-
-      <textarea id="draftTextarea" rows="8" class="w-full p-3 rounded-xl bg-carbon-900 border border-white/10 text-sm text-slate-100 leading-relaxed focus:border-cyan-500 outline-none"></textarea>
-
-      <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-        <div class="flex gap-2">
-          <button onclick="launchDraftWhatsApp()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold">Send via WhatsApp</button>
-          <button onclick="launchDraftEmail()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold">Open Email</button>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Value (R)</label>
+          <input type="number" id="fValue" placeholder="e.g. 2500" />
         </div>
-        <button onclick="copyDraft()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs cyan-glow">Copy Draft</button>
+        <div class="form-group">
+          <label>Gmail Email ID (optional)</label>
+          <input type="text" id="fEmailId" placeholder="Auto-filled by Make.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes / Scope</label>
+        <textarea id="fNotes" rows="3" placeholder="Part specs, dimensions, scanning requirements..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button class="btn-ghost" onclick="closeModal('leadModal')">Cancel</button>
+        <button class="btn-cyan" onclick="saveLead()">Save Lead</button>
       </div>
     </div>
   </div>
 
-  <!-- RULES & SETUP MODAL -->
-  <div id="rulesModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl border border-cyan-500/30 w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 class="font-display text-base font-bold text-white">Firestore Rules &amp; Schema</h2>
-        <button onclick="closeRulesModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+  <!-- AI Draft Reply Modal -->
+  <div class="modal-backdrop" id="draftModal">
+    <div class="modal">
+      <h2>AI Draft Reply Generator</h2>
+      <div class="form-group">
+        <label>Reply Tone</label>
+        <select id="draftTone" onchange="regenerateDraft()">
+          <option value="quote">Quick Quote / Next Steps</option>
+          <option value="info">Request Dimensions / Photos</option>
+          <option value="followup">Friendly Follow-Up</option>
+        </select>
       </div>
-
-      <div class="text-sm text-slate-300 space-y-2">
-        <p>Collection: <code class="text-cyan-400 font-semibold">fic_leads</code> &bull; Restricted to <code class="text-cyan-400 font-semibold">neels.dutoit74@gmail.com</code></p>
-        <p class="text-xs text-slate-400">Fields expected from Make.com (`Google Gemini AI → Create a Document`):</p>
-        <div class="p-3 rounded-xl bg-carbon-900 border border-white/10 font-mono text-xs text-cyan-300 overflow-x-auto">
-client, source, title, priority, status, waitingFor, notes, phone, email, value, createdAt
-        </div>
+      <div class="form-group">
+        <label>Generated Draft</label>
+        <textarea id="draftText" rows="7"></textarea>
       </div>
-
-      <div class="space-y-1">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Security Rules</div>
-        <pre class="p-3 rounded-xl bg-carbon-900 border border-white/10 text-[11px] text-emerald-300 overflow-x-auto">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /fic_leads/{docId} {
-      allow read, write: if request.auth != null
-        &amp;&amp; request.auth.token.email == "neels.dutoit74@gmail.com";
-    }
-  }
-}</pre>
-      </div>
-
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/25">Reset Sample Leads</button>
-        <button onclick="closeRulesModal()" class="px-4 py-2 rounded-xl bg-cyan-500 text-black text-xs font-bold">Done</button>
+      <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;">
+        <button class="btn-ghost" onclick="closeModal('draftModal')">Close</button>
+        <button class="btn-wa" onclick="sendDraftWA()">Send on WhatsApp</button>
+        <button class="btn-cyan" onclick="copyDraft()">Copy Draft</button>
       </div>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================
-    // FIREBASE FIRESTORE CONFIGURATION STUB (Ready to connect)
-    // =========================================================
-    const FIREBASE_CONFIG = {
-      projectId: "fic-assistant",
-      collection: "fic_leads",
-      authorizedEmail: "neels.dutoit74@gmail.com"
-    };
+    // Optional: Paste your Firebase Web Config below if connecting directly to Firestore SDK.
+    // Out of the box this saves seamlessly to localStorage so you can test immediately.
+    const STORAGE_KEY = 'fic_leads_v2';
 
-    const STORAGE_KEY = "fic_leads_v2";
-    const STALE_HOURS = 48;
-
-    // Default realistic sample leads so all features work immediately
-    const now = Date.now();
-    const hoursAgo = (h) => new Date(now - h * 3600 * 1000).toISOString();
-
-    const DEFAULT_LEADS = [
+    const SEED_LEADS = [
       {
-        id: "lead-1",
-        title: "3DGS Civil Site Drainage Capture",
-        client: "Ruan Kruger (Apex Civil)",
-        email: "ruan.kruger@apexcivil.co.za",
-        phone: "+27825551042",
-        source: "Gmail",
-        priority: "Weekly",
-        status: "New",
+        id: 'seed-1',
+        client: 'Ruan Kruger (Apex Civil)',
+        email: 'ruan.kruger@apexcivil.co.za',
+        phone: '',
+        source: 'Gmail',
+        title: '3DGS Civil Site Drainage Capture',
+        priority: 'Weekly',
+        status: 'New',
         value: 14500,
-        waitingFor: "Site access coordinates",
-        notes: "3D Gaussian Splatting site capture for storm drainage redesign & volumetric analysis.",
-        createdAt: hoursAgo(6)
+        emailId: '',
+        notes: '3D Gaussian Splatting site capture for storm drainage redesign & volumetric analysis.',
+        createdAt: new Date(Date.now() - 12 * 3600 * 1000).toISOString()
       },
       {
-        id: "lead-2",
-        title: "Land Rover Intake Spacer",
-        client: "Marcus Vance",
-        email: "marcus@vanceauto.co.za",
-        phone: "+27834449910",
-        source: "Formspree",
-        priority: "Daily",
-        status: "Waiting",
-        value: 2800,
-        waitingFor: "Bolt-hole measurements & photos",
-        notes: "Needs reverse-engineered spacer scanned with Creality Raptor and printed in heat-resistant PETG-CF.",
-        createdAt: hoursAgo(74) // > 48h -> triggers STALE badge
-      },
-      {
-        id: "lead-3",
-        title: "Forged Carbon Motorcycle Heel Guards",
-        client: "Tyler Govender",
-        email: "tyler.g@gmail.com",
-        phone: "+27762228831",
-        source: "FB Marketplace",
-        priority: "Daily",
-        status: "Quoted",
-        value: 4200,
-        waitingFor: "Deposit confirmation",
-        notes: "Custom Yamaha MT-09 forged carbon heel guard set. Gloss UV resin finish.",
-        createdAt: hoursAgo(58) // > 48h -> Quoted (not stale)
-      },
-      {
-        id: "lead-4",
-        title: "CAD Reverse Engineering - Pump Impeller",
-        client: "KZN Hydro Systems",
-        email: "ops@kznhydro.co.za",
-        phone: "+27813337712",
-        source: "Gmail",
-        priority: "Monthly",
-        status: "In Production",
-        value: 9500,
-        waitingFor: "",
-        notes: "High-precision Creality Raptor scan converted to STEP solid for CNC machining.",
-        createdAt: hoursAgo(120)
+        id: 'seed-2',
+        client: 'Hendrik Botha',
+        email: 'hendrik@example.co.za',
+        phone: '0825550199',
+        source: 'Formspree',
+        title: 'Land Rover Intake Spacer (PETG)',
+        priority: 'Daily',
+        status: 'Waiting',
+        value: 2200,
+        emailId: '',
+        notes: 'Needs 3D scan with Creality Raptor and high-temp PETG print.',
+        createdAt: new Date(Date.now() - 62 * 3600 * 1000).toISOString()
       }
     ];
 
-    let leads = [];
-    let currentPriority = "All";
-    let currentStatus = "All";
+    let leads = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || SEED_LEADS;
+    let currentFilter = 'All';
     let activeDraftLead = null;
-    let activeDraftTone = "quote";
 
-    // =========================================================
-    // PERSISTENCE & INITIALIZATION
-    // =========================================================
-    function loadLeads() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        leads = saved ? JSON.parse(saved) : [...DEFAULT_LEADS];
-      } catch (e) {
-        leads = [...DEFAULT_LEADS];
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => (el.style.display = 'none'), 2600);
+    }
+
+    function formatZAR(num) {
+      const n = Number(num) || 0;
+      return 'R ' + n.toLocaleString('en-ZA');
+    }
+
+    function normalizeSAPhone(raw) {
+      if (!raw) return '';
+      let digits = raw.replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '27' + digits.slice(1);
+      return digits;
+    }
+
+    function hoursOld(iso) {
+      return Math.floor((Date.now() - new Date(iso).getTime()) / 3600000);
+    }
+
+    function getGmailUrl(lead) {
+      if (lead.emailId && lead.emailId.trim()) {
+        return `https://mail.google.com/mail/u/0/#inbox/${encodeURIComponent(lead.emailId.trim())}`;
       }
+      const query = lead.title || lead.client || '';
+      return `https://mail.google.com/mail/u/0/#search/${encodeURIComponent(query)}`;
     }
 
-    function persistLeads() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
-      } catch (e) {
-        showToast("Could not save to local storage");
-      }
-    }
+    function render() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const source = document.getElementById('sourceFilter').value;
 
-    function resetDemoData() {
-      leads = [...DEFAULT_LEADS];
-      persistLeads();
-      renderLeads();
-      closeRulesModal();
-      showToast("Sample leads restored");
-    }
+      // KPIs
+      const openLeads = leads.filter(l => l.status !== 'Completed');
+      const staleLeads = openLeads.filter(l => (l.status === 'New' || l.status === 'Waiting') && hoursOld(l.createdAt) >= 48);
+      const dailyLeads = openLeads.filter(l => l.priority === 'Daily');
+      const pipelineTotal = openLeads.reduce((sum, l) => sum + (Number(l.value) || 0), 0);
 
-    // =========================================================
-    // HELPERS: STALE, CURRENCY, WHATSAPP, EMAIL
-    // =========================================================
-    function getAgeHours(isoDate) {
-      const diff = Date.now() - new Date(isoDate || Date.now()).getTime();
-      return Math.max(0, diff / (1000 * 60 * 60));
-    }
+      document.getElementById('kpiActive').textContent = openLeads.length;
+      document.getElementById('kpiStale').textContent = `${staleLeads.length} stale (>48h)`;
+      document.getElementById('kpiDaily').textContent = dailyLeads.length;
+      document.getElementById('kpiPipeline').textContent = formatZAR(pipelineTotal);
 
-    function isLeadStale(lead) {
-      const openStatuses = ["New", "Waiting"];
-      return openStatuses.includes(lead.status) && getAgeHours(lead.createdAt) >= STALE_HOURS;
-    }
-
-    function formatStaleAge(isoDate) {
-      const hrs = getAgeHours(isoDate);
-      const days = Math.floor(hrs / 24);
-      return days >= 2 ? `${days}d` : `${Math.floor(hrs)}h`;
-    }
-
-    function formatRand(num) {
-      const val = Number(num) || 0;
-      return "R " + val.toLocaleString("en-ZA");
-    }
-
-    function cleanPhoneForWA(phone) {
-      if (!phone) return "";
-      let digits = phone.replace(/[^\d+]/g, "");
-      if (digits.startsWith("0")) digits = "27" + digits.slice(1);
-      return digits.replace("+", "");
-    }
-
-    function openWhatsApp(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      const num = cleanPhoneForWA(lead.phone);
-      const msg = encodeURIComponent(
-        `Hi ${lead.client.split(" ")[0]}, this is Neels from Forged in Carbon following up on your "${lead.title}" inquiry. Let me know when you have a moment to chat!`
-      );
-      const url = num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`;
-      window.open(url, "_blank");
-    }
-
-    function openEmail(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      const subject = encodeURIComponent(`Forged in Carbon | ${lead.title}`);
-      const body = encodeURIComponent(
-        `Hi ${lead.client.split(" ")[0]},\n\nThank you for reaching out to Forged in Carbon regarding "${lead.title}".\n\nCould you share any dimensions, reference photos, or preferred turnaround time so we can finalize your quote?\n\nBest regards,\nNeels du Toit\nForged in Carbon | fic-3d.co.za`
-      );
-      window.location.href = `mailto:${lead.email || ""}?subject=${subject}&body=${body}`;
-    }
-
-    // =========================================================
-    // RENDER KPIs, FILTERS & CARDS
-    // =========================================================
-    function setPriorityFilter(priority) {
-      currentPriority = priority;
-      updateFilterStyles();
-      renderLeads();
-    }
-
-    function setStatusFilter(status) {
-      currentStatus = status;
-      updateFilterStyles();
-      renderLeads();
-    }
-
-    function updateFilterStyles() {
-      document.querySelectorAll(".priority-tab").forEach(btn => {
-        const active = btn.dataset.priority === currentPriority;
-        btn.className = `priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
-          active
-            ? "bg-cyan-500 text-black cyan-glow"
-            : "bg-carbon-900/60 text-slate-400 hover:text-white border border-white/5"
-        }`;
+      // Filter list
+      const filtered = leads.filter(l => {
+        if (currentFilter === 'Daily' && l.priority !== 'Daily') return false;
+        if (['New', 'Waiting', 'Quoted', 'In Production', 'Completed'].includes(currentFilter) && l.status !== currentFilter) return false;
+        if (source !== 'All' && l.source !== source) return false;
+        const blob = `${l.client} ${l.title} ${l.notes} ${l.email}`.toLowerCase();
+        return !search || blob.includes(search);
       });
 
-      document.querySelectorAll(".status-pill").forEach(btn => {
-        const active = btn.dataset.status === currentStatus;
-        btn.className = `status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap ${
-          active
-            ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50"
-            : "bg-carbon-900/50 text-slate-400 border border-white/10 hover:text-white"
-        }`;
-      });
-    }
-
-    function renderKPIs() {
-      const openLeads = leads.filter(l => l.status !== "Completed");
-      const dailyUrgent = openLeads.filter(l => l.priority === "Daily");
-      const staleCount = leads.filter(isLeadStale).length;
-      const totalPipeline = openLeads.reduce((sum, l) => sum + (Number(l.value) || 0), 0);
-
-      document.getElementById("kpiActive").textContent = openLeads.length;
-      document.getElementById("kpiDaily").textContent = dailyUrgent.length;
-      document.getElementById("kpiStale").textContent = staleCount;
-      document.getElementById("kpiValue").textContent = formatRand(totalPipeline);
-    }
-
-    function getPriorityBadgeClass(priority) {
-      if (priority === "Daily") return "bg-cyan-500/15 text-cyan-300 border-cyan-500/40";
-      if (priority === "Weekly") return "bg-indigo-500/15 text-indigo-300 border-indigo-500/40";
-      return "bg-slate-500/15 text-slate-300 border-slate-500/40";
-    }
-
-    function renderLeads() {
-      renderKPIs();
-
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const source = document.getElementById("sourceFilter").value;
-
-      const filtered = leads.filter(lead => {
-        if (currentPriority !== "All" && lead.priority !== currentPriority) return false;
-        if (currentStatus !== "All" && lead.status !== currentStatus) return false;
-        if (source !== "All" && lead.source !== source) return false;
-        if (query) {
-          const hay = `${lead.title} ${lead.client} ${lead.notes} ${lead.email} ${lead.waitingFor}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      const grid = document.getElementById("leadsGrid");
-      const empty = document.getElementById("emptyState");
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
+      const grid = document.getElementById('leadsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="color:var(--text-muted);padding:28px;">No matching leads found.</div>`;
         return;
       }
 
-      empty.classList.add("hidden");
-
-      grid.innerHTML = filtered.map(lead => {
-        const stale = isLeadStale(lead);
-        const ageText = formatStaleAge(lead.createdAt);
+      grid.innerHTML = filtered.map(l => {
+        const hrs = hoursOld(l.createdAt);
+        const isStale = (l.status === 'New' || l.status === 'Waiting') && hrs >= 48;
+        const days = Math.floor(hrs / 24);
+        const pClass = l.priority === 'Daily' ? 'badge-daily' : l.priority === 'Monthly' ? 'badge-monthly' : 'badge-weekly';
+        const waPhone = normalizeSAPhone(l.phone);
+        const waMsg = encodeURIComponent(`Hi ${l.client.split(' ')[0]}, this is Neels from Forged in Carbon regarding "${l.title}". `);
+        const waHref = waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+        const mailHref = `mailto:${encodeURIComponent(l.email || '')}?subject=${encodeURIComponent('Forged in Carbon: ' + l.title)}&body=${encodeURIComponent(`Hi ${l.client.split(' ')[0]},\n\nFollowing up on your inquiry regarding "${l.title}".\n\nKind regards,\nNeels\nForged in Carbon | fic-3d.co.za`)}`;
+        const gmailHref = getGmailUrl(l);
 
         return `
-        <article class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${stale ? "border-amber-500/50 amber-glow" : "border-white/10 hover:border-cyan-500/35"} transition">
-          <!-- Top Badges -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${getPriorityBadgeClass(lead.priority)}">
-                ${lead.priority}
-              </span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                ${escapeHtml(lead.source)}
-              </span>
-              ${stale ? `
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/50 animate-pulse">
-                  STALE &bull; ${ageText}
-                </span>` : ""}
+          <article class="lead-card ${isStale ? 'stale' : ''}">
+            <div class="badge-row">
+              <span class="badge ${pClass}">${l.priority}</span>
+              <span class="badge badge-source">${l.source}</span>
+              ${isStale ? `<span class="badge badge-stale">Stale (${days}d)</span>` : ''}
             </div>
-            <span class="font-display text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md">
-              ${formatRand(lead.value)}
-            </span>
-          </div>
-
-          <!-- Title & Client -->
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(lead.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
-              👤 ${escapeHtml(lead.client)}
-              ${lead.email ? ` &bull; <span class="text-slate-500">${escapeHtml(lead.email)}</span>` : ""}
-            </p>
-            ${lead.waitingFor ? `
-              <p class="text-xs text-amber-300/90 mt-1.5 font-semibold">⧗ Waiting on: ${escapeHtml(lead.waitingFor)}</p>
-            ` : ""}
-          </div>
-
-          <!-- Notes -->
-          <div class="p-3 rounded-xl bg-carbon-950/80 border border-white/5 text-sm text-slate-300 leading-relaxed min-h-[60px]">
-            ${escapeHtml(lead.notes || "No technical notes added yet.")}
-          </div>
-
-          <!-- Quick Reply Bar -->
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="openWhatsApp('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              WhatsApp
-            </button>
-            <button onclick="openEmail('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              Email
-            </button>
-            <button onclick="openDraftModal('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              ✨ Draft
-            </button>
-          </div>
-
-          <!-- Status & Actions -->
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-            <select onchange="updateLeadStatus('${lead.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-carbon-900 border border-white/15 text-xs font-bold text-white focus:border-cyan-500 outline-none">
-              ${["New", "Quoted", "In Production", "Waiting", "Completed"].map(st =>
-                `<option value="${st}" ${lead.status === st ? "selected" : ""}>${st}</option>`
-              ).join("")}
-            </select>
-
-            <div class="flex items-center gap-1">
-              <button onclick="openEntryModal('${lead.id}')" title="Edit Lead" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-cyan-400 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                </svg>
-              </button>
-              <button onclick="deleteLead('${lead.id}')" title="Delete Lead" class="p-2 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-400 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/>
-                </svg>
-              </button>
+            <div>
+              <div class="lead-title">${l.title}</div>
+              <div class="lead-meta">${l.client}${l.email ? ' • ' + l.email : ''}</div>
             </div>
-          </div>
-        </article>`;
-      }).join("");
+            ${l.value ? `<div class="lead-value">${formatZAR(l.value)}</div>` : ''}
+            <div class="lead-notes">${l.notes || 'No notes added yet.'}</div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn-sm btn-mail" href="${mailHref}">Email</a>
+              <a class="btn btn-sm btn-gmail" href="${gmailHref}" target="_blank" rel="noopener noreferrer">Open Email</a>
+              <button class="btn-sm btn-ai" onclick="openDraft('${l.id}')">AI Reply</button>
+            </div>
+            <div class="card-footer">
+              <select onchange="updateStatus('${l.id}', this.value)" style="padding:5px 8px;font-size:0.84rem;">
+                ${['New','Waiting','Quoted','In Production','Completed'].map(s =>
+                  `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`
+                ).join('')}
+              </select>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-sm btn-ghost" onclick="openLeadModal('${l.id}')">Edit</button>
+                <button class="btn-sm btn-del" onclick="deleteLead('${l.id}')">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+    // Filters
+    document.querySelectorAll('#statusFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statusFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.getElementById('sourceFilter').addEventListener('change', render);
+
+    // CRUD
+    function openLeadModal(id = null) {
+      document.getElementById('editId').value = id || '';
+      if (id) {
+        const l = leads.find(x => x.id === id);
+        if (!l) return;
+        document.getElementById('modalTitle').textContent = 'Edit Lead';
+        document.getElementById('fClient').value = l.client || '';
+        document.getElementById('fSource').value = l.source || 'Gmail';
+        document.getElementById('fTitle').value = l.title || '';
+        document.getElementById('fEmail').value = l.email || '';
+        document.getElementById('fPhone').value = l.phone || '';
+        document.getElementById('fPriority').value = l.priority || 'Weekly';
+        document.getElementById('fStatus').value = l.status || 'New';
+        document.getElementById('fValue').value = l.value || '';
+        document.getElementById('fEmailId').value = l.emailId || '';
+        document.getElementById('fNotes').value = l.notes || '';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Add New Lead';
+        ['fClient','fTitle','fEmail','fPhone','fValue','fEmailId','fNotes'].forEach(i => document.getElementById(i).value = '');
+        document.getElementById('fSource').value = 'Gmail';
+        document.getElementById('fPriority').value = 'Daily';
+        document.getElementById('fStatus').value = 'New';
+      }
+      document.getElementById('leadModal').classList.add('open');
     }
 
-    // =========================================================
-    // CRUD OPERATIONS
-    // =========================================================
-    function updateLeadStatus(id, newStatus) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      lead.status = newStatus;
-      persistLeads();
-      renderLeads();
-      showToast(`Status updated to ${newStatus}`);
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function saveLead() {
+      const id = document.getElementById('editId').value;
+      const entry = {
+        id: id || 'lead-' + Date.now(),
+        client: document.getElementById('fClient').value.trim() || 'Unknown Client',
+        source: document.getElementById('fSource').value,
+        title: document.getElementById('fTitle').value.trim() || 'New Inquiry',
+        email: document.getElementById('fEmail').value.trim(),
+        phone: document.getElementById('fPhone').value.trim(),
+        priority: document.getElementById('fPriority').value,
+        status: document.getElementById('fStatus').value,
+        value: Number(document.getElementById('fValue').value) || 0,
+        emailId: document.getElementById('fEmailId').value.trim(),
+        notes: document.getElementById('fNotes').value.trim(),
+        createdAt: id ? (leads.find(x => x.id === id)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+      };
+      if (id) {
+        const idx = leads.findIndex(x => x.id === id);
+        if (idx > -1) leads[idx] = entry;
+      } else {
+        leads.unshift(entry);
+      }
+      persist();
+      closeModal('leadModal');
+      render();
+      showToast('Lead saved');
+    }
+
+    function updateStatus(id, status) {
+      const l = leads.find(x => x.id === id);
+      if (!l) return;
+      l.status = status;
+      persist();
+      render();
+      showToast(`Moved to ${status}`);
     }
 
     function deleteLead(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      leads = leads.filter(l => l.id !== id);
-      persistLeads();
-      renderLeads();
-      showToast(`Removed "${lead.title}"`);
+      if (!confirm('Delete this lead?')) return;
+      leads = leads.filter(x => x.id !== id);
+      persist();
+      render();
+      showToast('Lead deleted');
     }
 
-    function openEntryModal(id = null) {
-      const form = document.getElementById("entryForm");
-      form.reset();
-      document.getElementById("entryId").value = id || "";
-
-      if (id) {
-        const lead = leads.find(l => l.id === id);
-        if (!lead) return;
-        document.getElementById("entryModalTitle").textContent = "Edit Lead";
-        document.getElementById("entryTitle").value = lead.title || "";
-        document.getElementById("entryClient").value = lead.client || "";
-        document.getElementById("entryValue").value = lead.value || 0;
-        document.getElementById("entryPhone").value = lead.phone || "";
-        document.getElementById("entryEmail").value = lead.email || "";
-        document.getElementById("entryPriority").value = lead.priority || "Weekly";
-        document.getElementById("entrySource").value = lead.source || "Gmail";
-        document.getElementById("entryStatus").value = lead.status || "New";
-        document.getElementById("entryWaitingFor").value = lead.waitingFor || "";
-        document.getElementById("entryNotes").value = lead.notes || "";
-      } else {
-        document.getElementById("entryModalTitle").textContent = "Add New Lead";
-      }
-
-      const modal = document.getElementById("entryModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeEntryModal() {
-      const modal = document.getElementById("entryModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function saveEntry(e) {
-      e.preventDefault();
-      const id = document.getElementById("entryId").value;
-      const payload = {
-        title: document.getElementById("entryTitle").value.trim(),
-        client: document.getElementById("entryClient").value.trim(),
-        value: Number(document.getElementById("entryValue").value) || 0,
-        phone: document.getElementById("entryPhone").value.trim(),
-        email: document.getElementById("entryEmail").value.trim(),
-        priority: document.getElementById("entryPriority").value,
-        source: document.getElementById("entrySource").value,
-        status: document.getElementById("entryStatus").value,
-        waitingFor: document.getElementById("entryWaitingFor").value.trim(),
-        notes: document.getElementById("entryNotes").value.trim(),
-      };
-
-      if (id) {
-        const idx = leads.findIndex(l => l.id === id);
-        if (idx !== -1) leads[idx] = { ...leads[idx], ...payload };
-        showToast("Lead updated");
-      } else {
-        leads.unshift({
-          id: "lead-" + Date.now(),
-          ...payload,
-          createdAt: new Date().toISOString()
-        });
-        showToast("New lead added");
-      }
-
-      persistLeads();
-      closeEntryModal();
-      renderLeads();
-    }
-
-    // =========================================================
-    // AI DRAFT REPLY GENERATOR
-    // =========================================================
-    function openDraftModal(id) {
-      activeDraftLead = leads.find(l => l.id === id);
+    // AI Draft Reply
+    function openDraft(id) {
+      activeDraftLead = leads.find(x => x.id === id);
       if (!activeDraftLead) return;
-      document.getElementById("draftLeadSubtitle").textContent = `${activeDraftLead.client} • ${activeDraftLead.title}`;
-      setDraftTone("quote");
-      const modal = document.getElementById("draftModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      document.getElementById('draftTone').value = 'quote';
+      regenerateDraft();
+      document.getElementById('draftModal').classList.add('open');
     }
 
-    function closeDraftModal() {
-      const modal = document.getElementById("draftModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function setDraftTone(tone) {
-      activeDraftTone = tone;
-      document.querySelectorAll(".tone-btn").forEach(btn => {
-        const isCurrent = btn.id === `tone-${tone}`;
-        btn.className = `tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition ${
-          isCurrent
-            ? "bg-cyan-500 text-black cyan-glow"
-            : "bg-carbon-900 text-slate-400 border border-white/10 hover:text-white"
-        }`;
-      });
+    function regenerateDraft() {
       if (!activeDraftLead) return;
-      document.getElementById("draftTextarea").value = generateDraftText(activeDraftLead, tone);
-    }
-
-    function generateDraftText(lead, tone) {
-      const firstName = lead.client.split(" ")[0] || "there";
-      const valText = lead.value > 0 ? formatRand(lead.value) : "TBC once confirmed";
-      const isScan = /scan|3dgs|splat|drainage|raptor|cad|reverse/i.test(lead.title + " " + lead.notes);
-
-      if (tone === "quote") {
-        return `Hi ${firstName},
-
-Thanks for reaching out to Forged in Carbon regarding "${lead.title}".
-
-Based on the scope so far, our estimated starting quote is ${valText} (excl. courier if applicable).
-${isScan
-  ? "We can schedule a high-precision Creality Raptor 3D scan at our Westville workshop, or arrange an on-site capture depending on location."
-  : "We'll confirm material specs (e.g., PETG-CF / Nylon / Forged Carbon) and lead time before kicking off production."}
-
-Let me know if you'd like to proceed and I'll send over the booking details!
-
-Best regards,
-Neels du Toit
-Forged in Carbon | fic-3d.co.za`;
+      const first = (activeDraftLead.client || 'there').split(' ')[0];
+      const job = activeDraftLead.title;
+      const tone = document.getElementById('draftTone').value;
+      let text = '';
+      if (tone === 'quote') {
+        text = `Hi ${first},\n\nThanks for reaching out to Forged in Carbon regarding "${job}".\n\nI can definitely help with this from our workshop in Westville. To give you an accurate quote and turnaround time, could you share rough dimensions, a quick photo, or let me know if you'd like to drop the part off for a 3D scan?\n\nKind regards,\nNeels\nForged in Carbon | www.fic-3d.co.za`;
+      } else if (tone === 'info') {
+        text = `Hi ${first},\n\nQuick follow-up on "${job}". Could you send through a couple of photos or key measurements so I can confirm material choice (PETG / TPU / Forged Carbon) and prep your quote?\n\nCheers,\nNeels\nForged in Carbon`;
+      } else {
+        text = `Hi ${first},\n\nJust checking in to see if you still need assistance with "${job}". Let me know whenever you're ready to move forward and I'll slot it into our schedule.\n\nKind regards,\nNeels\nForged in Carbon`;
       }
-
-      if (tone === "info") {
-        return `Hi ${firstName},
-
-Thank you for your inquiry on "${lead.title}"!
-
-To give you an accurate quote and turnaround time, could you please share:
-1. Clear photos of the part / area from a few angles
-2. Approximate overall dimensions
-${isScan ? "3. Whether you can drop the part off in Westville for a Creality Raptor 3D scan" : "3. Any specific strength, heat-resistance, or surface finish requirements"}
-
-Looking forward to helping you get this built!
-
-Cheers,
-Neels du Toit
-Forged in Carbon | fic-3d.co.za`;
-      }
-
-      return `Hi ${firstName},
-
-Just checking in quickly on your "${lead.title}" project${lead.waitingFor ? ` — we're still waiting on ${lead.waitingFor.toLowerCase()} whenever you're ready` : ""}.
-
-No rush at all, just let me know if you'd like us to keep a slot open in our workshop schedule this week!
-
-Best,
-Neels du Toit
-Forged in Carbon | fic-3d.co.za`;
+      document.getElementById('draftText').value = text;
     }
 
     function copyDraft() {
-      const textarea = document.getElementById("draftTextarea");
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast("Draft copied to clipboard!");
-      } catch (e) {
-        showToast("Please select and copy manually");
-      }
+      navigator.clipboard.writeText(document.getElementById('draftText').value);
+      showToast('Draft copied to clipboard');
     }
 
-    function launchDraftWhatsApp() {
-      if (!activeDraftLead) return;
-      const num = cleanPhoneForWA(activeDraftLead.phone);
-      const msg = encodeURIComponent(document.getElementById("draftTextarea").value);
-      window.open(num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
+    function sendDraftWA() {
+      const msg = encodeURIComponent(document.getElementById('draftText').value);
+      const waPhone = normalizeSAPhone(activeDraftLead?.phone || '');
+      window.open(waPhone ? `https://wa.me/${waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`, '_blank');
     }
 
-    function launchDraftEmail() {
-      if (!activeDraftLead) return;
-      const subject = encodeURIComponent(`Forged in Carbon | ${activeDraftLead.title}`);
-      const body = encodeURIComponent(document.getElementById("draftTextarea").value);
-      window.location.href = `mailto:${activeDraftLead.email || ""}?subject=${subject}&body=${body}`;
-    }
-
-    // =========================================================
-    // AI VOICE: DAILY BRIEFING & VOICE ADD LEAD
-    // =========================================================
-    function speakDailyBriefing() {
-      if (!("speechSynthesis" in window)) {
-        showToast("Speech synthesis not supported on this browser");
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const openLeads = leads.filter(l => l.status !== "Completed");
-      const daily = openLeads.filter(l => l.priority === "Daily");
-      const stale = leads.filter(isLeadStale);
+    // Voice Briefing & Voice Add
+    function speakBriefing() {
+      if (!('speechSynthesis' in window)) return showToast('Speech not supported on this browser');
+      const openLeads = leads.filter(l => l.status !== 'Completed');
+      const daily = openLeads.filter(l => l.priority === 'Daily').length;
+      const stale = openLeads.filter(l => (l.status === 'New' || l.status === 'Waiting') && hoursOld(l.createdAt) >= 48).length;
       const total = openLeads.reduce((s, l) => s + (Number(l.value) || 0), 0);
-
-      const text = `Good day Neels. You have ${openLeads.length} active leads in your Forged in Carbon pipeline totaling ${total} Rand. ${daily.length} are marked as Daily Focus${daily.length ? ", including " + daily[0].title + " for " + daily[0].client : ""}. ${stale.length > 0 ? `Heads up: ${stale.length} lead${stale.length > 1 ? "s have" : " has"} been waiting over 48 hours and need a follow-up.` : "All leads are currently fresh with no stale alerts."}`;
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 1.02;
-      utter.pitch = 1.0;
-      document.getElementById("voiceStatusPill").textContent = "Speaking";
-      utter.onend = () => { document.getElementById("voiceStatusPill").textContent = "Ready"; };
-      window.speechSynthesis.speak(utter);
-      showToast("Playing AI Daily Briefing...");
+      const text = `Good day Neels. You have ${openLeads.length} active leads in Forged in Carbon, with ${daily} marked Daily Focus, and ${stale} stale leads waiting over 48 hours. Your total open pipeline is ${total} Rand.`;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      showToast('Playing Daily Briefing...');
     }
 
-    function startVoiceLeadCapture() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast("Voice recognition not supported here — use + Add Entry");
-        return;
+    function openVoiceAdd() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Voice recognition not supported here — opening form');
+        return openLeadModal();
       }
-
-      const recognition = new SpeechRecognition();
-      recognition.lang = "en-ZA";
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      const micBtn = document.getElementById("floatingMicBtn");
-      const pill = document.getElementById("voiceStatusPill");
-
-      micBtn.classList.add("listening-ring");
-      pill.textContent = "Listening...";
-      showToast('Say e.g. "Add a daily lead for John, Land Rover spacer, waiting on measurements, R2500"');
-
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        parseAndAddVoiceLead(transcript);
+      const fab = document.getElementById('fabMic');
+      const recog = new SR();
+      recog.lang = 'en-ZA';
+      fab.classList.add('listening');
+      showToast('Listening... speak your lead');
+      recog.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        fab.classList.remove('listening');
+        openLeadModal();
+        document.getElementById('fSource').value = 'Voice';
+        document.getElementById('fTitle').value = spoken;
+        document.getElementById('fNotes').value = `Voice capture: "${spoken}"`;
+        showToast('Captured voice note!');
       };
-
-      recognition.onerror = () => {
-        showToast("Could not hear clearly. Please try again.");
+      recog.onerror = () => {
+        fab.classList.remove('listening');
+        showToast('Voice capture stopped');
       };
-
-      recognition.onend = () => {
-        micBtn.classList.remove("listening-ring");
-        pill.textContent = "Ready";
-      };
-
-      recognition.start();
+      recog.onend = () => fab.classList.remove('listening');
+      recog.start();
     }
 
-    function parseAndAddVoiceLead(transcript) {
-      const text = transcript.trim();
-      let priority = "Weekly";
-      if (/daily|urgent/i.test(text)) priority = "Daily";
-      else if (/monthly/i.test(text)) priority = "Monthly";
-
-      const valueMatch = text.match(/r\s*(\d[\d\s,]*)/i) || text.match(/(\d{3,6})\s*rand/i);
-      const value = valueMatch ? Number(valueMatch[1].replace(/[\s,]/g, "")) : 0;
-
-      const waitingMatch = text.match(/waiting\s+(?:on|for)\s+([^,.]+)/i);
-      const waitingFor = waitingMatch ? waitingMatch[1].trim() : "";
-
-      const clientMatch = text.match(/for\s+([a-zA-Z ]+?)(?:,|$|\s+waiting|\s+r\s*\d)/i);
-      const client = clientMatch ? clientMatch[1].trim() : "Voice Client";
-
-      const parts = text.split(",").map(p => p.trim()).filter(Boolean);
-      let title = parts.length >= 2 ? parts[1] : text.replace(/add\s+(a\s+)?(daily|weekly|monthly)?\s*lead/i, "").trim();
-      if (!title) title = "Voice Captured Lead";
-
-      const newLead = {
-        id: "lead-" + Date.now(),
-        title: title.charAt(0).toUpperCase() + title.slice(1),
-        client: client.charAt(0).toUpperCase() + client.slice(1),
-        email: "",
-        phone: "",
-        source: "Voice",
-        priority,
-        status: waitingFor ? "Waiting" : "New",
-        value,
-        waitingFor,
-        notes: `Captured via Voice: "${text}"`,
-        createdAt: new Date().toISOString()
-      };
-
-      leads.unshift(newLead);
-      persistLeads();
-      renderLeads();
-      showToast(`Added "${newLead.title}" (${formatRand(value)})`);
-    }
-
-    // =========================================================
-    // RULES MODAL & TOAST
-    // =========================================================
-    function openRulesModal() {
-      const modal = document.getElementById("rulesModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeRulesModal() {
-      const modal = document.getElementById("rulesModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("opacity-0", "pointer-events-none");
-      toast.classList.add("opacity-100");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100");
-        toast.classList.add("opacity-0", "pointer-events-none");
-      }, 3200);
-    }
-
-    // Init
-    loadLeads();
-    updateFilterStyles();
-    renderLeads();
+    render();
   </script>
 </body>
 </html>
