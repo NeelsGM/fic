@@ -1,1175 +1,1103 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Forged in Carbon | AI Business Assistant</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron, Rajdhani & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Forged in Carbon | AI Business Assistant</title>
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        carbon: {
-                            950: '#07090d',
-                            900: '#0b0d10',
-                            850: '#0f1217',
-                            800: '#12151a',
-                            700: '#1c222b',
-                            600: '#28313e',
-                        },
-                        cyan: {
-                            electric: '#00e5ff',
-                            glow: '#00b8cc',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Orbitron', 'sans-serif'],
-                        tech: ['Rajdhani', 'sans-serif'],
-                    }
-                }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Orbitron & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            cyan: {
+              400: '#33f3ff',
+              500: '#00f0ff',
+              600: '#00c4d1',
+            },
+            carbon: {
+              950: '#06090e',
+              900: '#0b1017',
+              800: '#121923',
+              700: '#1b2635',
             }
+          }
         }
-    </script>
+      }
+    };
+  </script>
 
-    <style>
-        /* Subtle Carbon Fiber Weave Background */
-        body {
-            background-color: #0b0d10;
-            background-image: 
-                radial-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 0),
-                linear-gradient(45deg, rgba(255,255,255,0.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.018) 75%, rgba(255,255,255,0.018)), 
-                linear-gradient(45deg, rgba(255,255,255,0.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.018) 75%, rgba(255,255,255,0.018));
-            background-size: 40px 40px, 12px 12px, 12px 12px;
-            background-position: 0 0, 0 0, 6px 6px;
-            color: #e2e8f0;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <style>
+    /* Carbon Fiber Micro-Texture Background */
+    body {
+      background-color: #06090e;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(0, 240, 255, 0.06), transparent 35%),
+        linear-gradient(27deg, #0b1017 5px, transparent 5px),
+        linear-gradient(207deg, #0b1017 5px, transparent 5px),
+        linear-gradient(27deg, #101620 5px, transparent 5px),
+        linear-gradient(207deg, #101620 5px, transparent 5px),
+        linear-gradient(90deg, #080c12 10px, transparent 10px),
+        linear-gradient(#090d14 25%, #070a0f 25%, #070a0f 50%, transparent 50%, transparent 75%, #0d131c 75%, #0d131c);
+      background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+      background-position: 0 0, 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
+      color: #e6f1f5;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0b0d10; }
-        ::-webkit-scrollbar-thumb { background: #28313e; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+    .glass-panel {
+      background: rgba(11, 16, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
 
-        /* Electric Cyan Glows */
-        .cyan-glow { box-shadow: 0 0 20px rgba(0, 229, 255, 0.22); }
-        .cyan-glow-strong { box-shadow: 0 0 26px rgba(0, 229, 255, 0.45); }
-        .card-hover:hover {
-            border-color: rgba(0, 229, 255, 0.45);
-            box-shadow: 0 8px 30px -10px rgba(0, 229, 255, 0.14);
-        }
+    .cyan-glow {
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+    }
 
-        /* Voice Assistant Pulse */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.85); opacity: 0.85; }
-            100% { transform: scale(1.65); opacity: 0; }
-        }
-        .listening-ring::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 9999px;
-            border: 2px solid #00e5ff;
-            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-        }
+    .amber-glow {
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+    }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .listening-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid #00f0ff;
+      animation: pulse-ring 1.3s ease-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #06090e; }
+    ::-webkit-scrollbar-thumb { background: #1f2d40; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-electric selection:text-carbon-950">
+<body class="antialiased selection:bg-cyan-500 selection:text-black pb-24">
 
-    <!-- ==================== AUTH / LOGIN GATE ==================== -->
-    <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-carbon-950/95 backdrop-blur-md">
-        <div class="w-full max-w-md bg-carbon-800 border border-carbon-600 rounded-3xl p-8 text-center shadow-2xl cyan-glow relative overflow-hidden">
-            <!-- Top accent line -->
-            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-electric to-transparent"></div>
-
-            <!-- Brand Logo -->
-            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-carbon-900 border border-cyan-electric/50 flex items-center justify-center cyan-glow">
-                <svg class="w-9 h-9 text-cyan-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-            </div>
-
-            <h1 class="font-display font-bold text-xl tracking-wider text-white">FORGED IN <span class="text-cyan-electric">CARBON</span></h1>
-            <p class="font-tech text-xs text-slate-400 tracking-[0.2em] uppercase mt-1 mb-6">fic-3d.co.za &bull; AI Lead Assistant</p>
-
-            <!-- Status / Error Message Box -->
-            <div id="authMessage" class="hidden mb-5 p-3 rounded-xl border text-xs text-left leading-relaxed"></div>
-
-            <!-- Primary Google Sign-In Button -->
-            <button id="googleSignInBtn" class="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition shadow-lg active:scale-[0.98]">
-                <svg class="w-5 h-5" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                </svg>
-                <span>Sign in with Google</span>
-            </button>
-
-            <!-- Unauthorized Account Sign Out Button -->
-            <button id="unauthorizedSignOutBtn" class="hidden mt-3 w-full px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">
-                Sign out and switch Google account
-            </button>
-
-            <p class="text-[11px] text-slate-500 mt-5">
-                <i class="fa-solid fa-lock mr-1 text-cyan-electric/70"></i>
-                Restricted to authorized <span class="text-slate-400">fic-3d.co.za</span> accounts.
-            </p>
-
-            <!-- Collapsible Preview / Offline Demo Fallback -->
-            <div class="mt-6 pt-4 border-t border-carbon-700/80">
-                <button id="togglePreviewLink" class="text-[11px] text-slate-400 hover:text-cyan-electric transition flex items-center justify-center gap-1 mx-auto">
-                    <span>Preview Mode (Offline Demo)</span>
-                    <i class="fa-solid fa-chevron-down text-[9px]" id="previewChevron"></i>
-                </button>
-                <div id="previewPanel" class="hidden mt-3 p-3 rounded-xl bg-carbon-900 border border-carbon-700 text-left">
-                    <p class="text-[11px] text-slate-400 mb-2.5">Previewing locally before uploading to <code class="text-cyan-electric">fic-3d.co.za</code>? Launch with sample local data (won't affect your live Firestore database).</p>
-                    <button id="enterDemoBtn" class="w-full py-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-cyan-electric/40 text-cyan-electric text-xs font-semibold transition">
-                        Enter Offline Demo Mode
-                    </button>
-                </div>
-            </div>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-carbon-800 border border-cyan-500/40 flex items-center justify-center cyan-glow shrink-0">
+          <!-- Inline SVG Carbon Layers Icon -->
+          <svg class="w-6 h-6 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 12 12 17 22 12"></polyline>
+            <polyline points="2 17 12 22 22 17"></polyline>
+          </svg>
         </div>
-    </div>
+        <div>
+          <h1 class="font-display text-sm sm:text-base font-bold tracking-wider text-white leading-tight">
+            FORGED IN <span class="text-cyan-500">CARBON</span>
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-emerald-400" id="syncStatusText">Firestore Live Sync</span>
+          </div>
+        </div>
+      </div>
 
-    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
-    <div id="appShell" class="hidden flex-1 flex flex-col pb-24 md:pb-8">
-
-        <!-- Header -->
-        <header class="sticky top-0 z-30 bg-carbon-900/90 backdrop-blur-md border-b border-carbon-700/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-                <!-- Brand -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-carbon-800 border border-cyan-electric/40 flex items-center justify-center cyan-glow shrink-0">
-                        <svg class="w-5 h-5 text-cyan-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <div class="leading-tight truncate">
-                        <h1 class="font-display font-bold text-xs sm:text-sm tracking-wider text-white">FORGED IN <span class="text-cyan-electric">CARBON</span></h1>
-                        <div class="flex items-center gap-1.5">
-                            <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            <p id="syncStatusText" class="font-tech text-[11px] text-slate-400 tracking-widest uppercase truncate">Cloud Sync Active</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Controls: Rules, Add Entry, User Profile -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <button id="openRulesBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 text-xs font-medium text-slate-300 transition active:scale-95" title="Setup & Firestore Rules">
-                        <i class="fa-solid fa-shield-halved text-cyan-electric"></i>
-                        <span class="hidden lg:inline">Rules & Setup</span>
-                    </button>
-                    <button id="headerAddBtn" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-electric hover:bg-cyan-glow text-carbon-950 font-semibold text-xs sm:text-sm transition cyan-glow active:scale-95">
-                        <i class="fa-solid fa-plus"></i>
-                        <span class="hidden sm:inline">Add Entry</span>
-                    </button>
-
-                    <!-- User Profile & Sign Out -->
-                    <div class="flex items-center gap-2 pl-2 ml-1 border-l border-carbon-700">
-                        <img id="userAvatar" src="" alt="User" class="hidden sm:block w-8 h-8 rounded-full border border-cyan-electric/40 object-cover bg-carbon-800">
-                        <div class="hidden xl:flex flex-col leading-none">
-                            <span id="userEmailLabel" class="text-[11px] font-medium text-slate-200 max-w-[140px] truncate"></span>
-                            <span class="text-[10px] text-cyan-electric/80 font-tech uppercase">Authorized</span>
-                        </div>
-                        <button id="signOutBtn" class="p-2 rounded-xl bg-carbon-800 hover:bg-rose-500/20 border border-carbon-600 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 transition" title="Sign Out">
-                            <i class="fa-solid fa-right-from-bracket text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Main Workspace -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-
-            <!-- KPI Stats & Voice Assistant Card -->
-            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 flex flex-col justify-between">
-                    <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
-                        <span>Active Leads</span>
-                        <i class="fa-solid fa-layer-group text-cyan-electric/70"></i>
-                    </div>
-                    <div class="mt-2 flex items-baseline gap-2">
-                        <span id="statActive" class="font-display text-2xl sm:text-3xl font-bold text-white">0</span>
-                        <span class="text-xs text-slate-400">open</span>
-                    </div>
-                </div>
-
-                <div id="statDailyCard" class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 flex flex-col justify-between cursor-pointer hover:border-cyan-electric/40 transition">
-                    <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
-                        <span>Daily Focus</span>
-                        <i class="fa-solid fa-bolt text-cyan-electric"></i>
-                    </div>
-                    <div class="mt-2 flex items-baseline gap-2">
-                        <span id="statDaily" class="font-display text-2xl sm:text-3xl font-bold text-cyan-electric">0</span>
-                        <span class="text-xs text-slate-400">urgent</span>
-                    </div>
-                </div>
-
-                <div class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 flex flex-col justify-between">
-                    <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
-                        <span>Waiting On</span>
-                        <i class="fa-solid fa-hourglass-half text-amber-400"></i>
-                    </div>
-                    <div class="mt-2 flex items-baseline gap-2">
-                        <span id="statWaiting" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0</span>
-                        <span class="text-xs text-slate-400">blockers</span>
-                    </div>
-                </div>
-
-                <!-- Voice Assistant Launch Button -->
-                <button id="openVoiceCardBtn" class="group relative overflow-hidden bg-gradient-to-br from-carbon-800 to-carbon-700 border border-cyan-electric/40 hover:border-cyan-electric rounded-2xl p-4 flex items-center gap-3 text-left transition cyan-glow active:scale-[0.98]">
-                    <div class="w-11 h-11 rounded-full bg-cyan-electric/15 border border-cyan-electric/60 flex items-center justify-center shrink-0 group-hover:bg-cyan-electric group-hover:text-carbon-950 text-cyan-electric transition">
-                        <i class="fa-solid fa-microphone text-lg"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="font-display text-xs sm:text-sm font-bold text-white tracking-wide">AI VOICE</div>
-                        <div class="text-[11px] text-cyan-electric/90 truncate">"Daily briefing"</div>
-                    </div>
-                </button>
-            </section>
-
-            <!-- Priority Tabs + Search + Source Filter -->
-            <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-carbon-850/90 border border-carbon-700/80 rounded-2xl p-2 sm:p-3">
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="priorityTabs">
-                    <button data-tab="Daily" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-                        <i class="fa-solid fa-fire mr-1.5"></i>Daily Focus
-                    </button>
-                    <button data-tab="Weekly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-                        <i class="fa-solid fa-calendar-week mr-1.5"></i>Weekly
-                    </button>
-                    <button data-tab="Monthly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-                        <i class="fa-solid fa-calendar-days mr-1.5"></i>Monthly
-                    </button>
-                    <button data-tab="All" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-                        All Entries
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <div class="relative flex-1 md:w-52">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                        <input id="searchInput" type="text" placeholder="Search client, part, note..." class="w-full pl-8 pr-3 py-2 bg-carbon-900 border border-carbon-700 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-electric transition">
-                    </div>
-                    <select id="sourceFilter" class="bg-carbon-900 border border-carbon-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-electric transition">
-                        <option value="All">All Sources</option>
-                        <option value="Formspree">Formspree (fic-3d.co.za)</option>
-                        <option value="FB Marketplace">FB Marketplace</option>
-                        <option value="Gmail">Gmail</option>
-                        <option value="Manual">Manual</option>
-                    </select>
-                </div>
-            </section>
-
-            <!-- Empty Firestore Helper Banner (shows when database has 0 total docs) -->
-            <div id="emptyDatabaseBanner" class="hidden bg-carbon-800/80 border border-dashed border-cyan-electric/40 rounded-2xl p-8 text-center">
-                <div class="w-14 h-14 mx-auto rounded-full bg-cyan-electric/10 border border-cyan-electric/30 flex items-center justify-center text-cyan-electric mb-3">
-                    <i class="fa-solid fa-database text-2xl"></i>
-                </div>
-                <h3 class="font-display text-sm sm:text-base font-bold text-white tracking-wide">Your Firestore Database is Ready</h3>
-                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mt-1 mb-5">No leads are saved in <code class="text-cyan-electric">fic_leads</code> yet. Add your first entry manually or load 4 realistic Forged in Carbon sample leads to test the workflow.</p>
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button id="loadSamplesBtn" class="px-4 py-2.5 rounded-xl bg-cyan-electric hover:bg-cyan-glow text-carbon-950 font-semibold text-xs sm:text-sm transition cyan-glow">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Load 4 Sample Leads
-                    </button>
-                    <button id="emptyAddBtn" class="px-4 py-2.5 rounded-xl bg-carbon-700 hover:bg-carbon-600 text-white font-medium text-xs sm:text-sm transition">
-                        <i class="fa-solid fa-plus mr-1.5"></i>Add First Entry
-                    </button>
-                </div>
-            </div>
-
-            <!-- Leads Grid -->
-            <section id="leadsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
-
-            <!-- Filtered Empty State -->
-            <div id="emptyFilterState" class="hidden bg-carbon-800/50 border border-dashed border-carbon-600 rounded-2xl p-10 text-center">
-                <i class="fa-solid fa-filter text-2xl text-slate-500 mb-2"></i>
-                <h3 class="text-slate-200 font-semibold text-sm">No entries match this filter</h3>
-                <p class="text-slate-400 text-xs mt-1">Switch priority tabs, clear your search, or add a new entry.</p>
-            </div>
-        </main>
-
-        <!-- Desktop Floating Cyan Mic Button -->
-        <button id="fabMicBtn" class="hidden md:flex fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-cyan-electric hover:bg-cyan-glow text-carbon-950 items-center justify-center shadow-2xl cyan-glow-strong transition hover:scale-105 active:scale-95" title="Open AI Voice Assistant">
-            <i class="fa-solid fa-microphone text-xl"></i>
+      <!-- Actions & Auth Badge -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <button onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-xs sm:text-sm font-semibold text-slate-300 hover:text-cyan-400 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span class="hidden sm:inline">Rules &amp; Setup</span>
         </button>
 
-        <!-- Mobile Thumb-Friendly Bottom Nav -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-carbon-900/95 backdrop-blur-lg border-t border-carbon-700 px-3 py-2 flex items-center justify-around">
-            <button data-mob-tab="Daily" class="mob-tab-btn flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
-                <i class="fa-solid fa-bolt text-base"></i>
-                <span class="text-[10px] font-medium">Daily</span>
-            </button>
-            <button data-mob-tab="Weekly" class="mob-tab-btn flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
-                <i class="fa-solid fa-calendar-week text-base"></i>
-                <span class="text-[10px] font-medium">Weekly</span>
-            </button>
-            <button id="mobMicBtn" class="flex items-center justify-center -mt-7 w-14 h-14 rounded-full bg-cyan-electric text-carbon-950 shadow-lg cyan-glow-strong border-4 border-carbon-900">
-                <i class="fa-solid fa-microphone text-xl"></i>
-            </button>
-            <button data-mob-tab="All" class="mob-tab-btn flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
-                <i class="fa-solid fa-list text-base"></i>
-                <span class="text-[10px] font-medium">All</span>
-            </button>
-            <button id="mobAddBtn" class="flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
-                <i class="fa-solid fa-plus-circle text-base"></i>
-                <span class="text-[10px] font-medium">Add</span>
-            </button>
-        </nav>
-    </div>
+        <button onclick="openEntryModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs sm:text-sm tracking-wide transition cyan-glow flex items-center gap-1.5">
+          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Add Entry</span>
+        </button>
 
-    <!-- ==================== ADD / EDIT ENTRY MODAL ==================== -->
-    <div id="entryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-carbon-850 border border-carbon-600 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-carbon-700 sticky top-0 bg-carbon-850">
-                <h2 id="modalTitle" class="font-display text-sm sm:text-base font-bold text-white tracking-wide">NEW BUSINESS ENTRY</h2>
-                <button data-close-modal="entryModal" class="text-slate-400 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <form id="entryForm" class="p-6 space-y-4">
-                <input type="hidden" id="entryId">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Title / Job Name *</label>
-                        <input type="text" id="entryTitle" required placeholder="e.g. Turbo Intake Elbow Scan" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Client / Lead Name *</label>
-                        <input type="text" id="entryClient" required placeholder="e.g. Johan Botha" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1">Contact (Phone / Email / Messenger)</label>
-                    <input type="text" id="entryContact" placeholder="e.g. 082 555 1234 or email" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Source</label>
-                        <select id="entrySource" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
-                            <option value="Formspree">Formspree</option>
-                            <option value="FB Marketplace">FB Marketplace</option>
-                            <option value="Gmail">Gmail</option>
-                            <option value="Manual">Manual</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Priority</label>
-                        <select id="entryPriority" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
-                            <option value="Daily">Daily</option>
-                            <option value="Weekly">Weekly</option>
-                            <option value="Monthly">Monthly</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1">Status</label>
-                        <select id="entryStatus" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
-                            <option value="New">New</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Waiting on Client">Waiting on Client</option>
-                            <option value="Quoted">Quoted</option>
-                            <option value="Completed">Completed</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-amber-400 mb-1"><i class="fa-solid fa-hourglass-half mr-1"></i>Waiting For / Blocker</label>
-                    <input type="text" id="entryWaiting" placeholder="e.g. Client to drop off broken sample part or send STEP file" class="w-full px-3 py-2.5 bg-carbon-900 border border-amber-500/40 rounded-xl text-sm text-amber-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1">Notes / Summary *</label>
-                    <textarea id="entryNotes" required rows="3" placeholder="e.g. Reverse engineering, PA-CF print, estimated material cost..." class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric"></textarea>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" data-close-modal="entryModal" class="px-4 py-2.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-slate-300 text-sm font-medium transition">Cancel</button>
-                    <button type="submit" id="saveEntryBtn" class="px-5 py-2.5 rounded-xl bg-cyan-electric hover:bg-cyan-glow text-carbon-950 font-semibold text-sm transition cyan-glow">Save Entry</button>
-                </div>
-            </form>
+        <div class="hidden md:flex items-center gap-2 pl-2 border-l border-white/10">
+          <div class="w-8 h-8 rounded-full bg-carbon-700 border border-cyan-500/40 flex items-center justify-center font-display text-xs font-bold text-cyan-400">N</div>
+          <div class="leading-tight">
+            <div class="text-xs font-semibold text-white">neels.dutoit74@gmail.com</div>
+            <div class="text-[10px] tracking-widest uppercase text-cyan-500/90">Authorized</div>
+          </div>
         </div>
+      </div>
     </div>
+  </header>
 
-    <!-- ==================== VOICE ASSISTANT MODAL ==================== -->
-    <div id="voiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-        <div class="bg-carbon-850 border border-cyan-electric/50 rounded-3xl w-full max-w-md p-6 text-center shadow-2xl cyan-glow relative">
-            <button data-close-modal="voiceModal" id="closeVoiceBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 space-y-5">
 
-            <h3 class="font-display text-sm tracking-widest text-cyan-electric uppercase mb-1">Forged in Carbon AI</h3>
-            <p class="text-xs text-slate-400 mb-6">Voice Briefing & Hands-Free Sync</p>
-
-            <div class="flex justify-center mb-5">
-                <button id="micOrb" class="relative w-20 h-20 rounded-full bg-carbon-800 border-2 border-cyan-electric text-cyan-electric flex items-center justify-center transition hover:scale-105 active:scale-95">
-                    <i class="fa-solid fa-microphone text-3xl"></i>
-                </button>
-            </div>
-
-            <div id="voiceStatus" class="text-xs font-medium text-cyan-electric mb-2">Tap microphone or type a command below</div>
-
-            <div id="voiceOutput" class="bg-carbon-900 border border-carbon-700 rounded-2xl p-4 text-left text-sm text-slate-200 min-h-[96px] max-h-48 overflow-y-auto mb-4">
-                "Ready! Ask me for your <span class="text-cyan-electric font-medium">daily briefing</span>, ask <span class="text-cyan-electric font-medium">what am I waiting for</span>, or say <span class="text-cyan-electric font-medium">add entry [description]</span>."
-            </div>
-
-            <form id="voiceTextForm" class="flex gap-2">
-                <input id="voiceTextInput" type="text" placeholder="Type command (e.g. Daily briefing)..." class="flex-1 px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-electric">
-                <button type="submit" class="px-4 py-2.5 bg-cyan-electric text-carbon-950 rounded-xl font-semibold text-xs hover:bg-cyan-glow transition">Send</button>
-            </form>
-
-            <div class="flex flex-wrap justify-center gap-2 mt-4">
-                <button data-voice-chip="Daily briefing" class="px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-700 text-[11px] text-slate-300">Daily briefing</button>
-                <button data-voice-chip="What am I waiting for?" class="px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-700 text-[11px] text-slate-300">What am I waiting for?</button>
-                <button data-voice-chip="Add entry Call Pieter about forged carbon spoiler" class="px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-700 text-[11px] text-slate-300">+ Quick Add</button>
-            </div>
+    <!-- KPI ROW -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <!-- Active Leads -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
+          <span>Active Leads</span>
+          <span class="text-cyan-500">◈</span>
         </div>
-    </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiActive" class="font-display text-2xl sm:text-3xl font-bold text-white">0</span>
+          <span class="text-xs text-slate-400 font-medium">open</span>
+        </div>
+      </div>
 
-    <!-- ==================== SETUP & FIRESTORE RULES MODAL ==================== -->
-    <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-carbon-850 border border-carbon-600 rounded-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-carbon-700 sticky top-0 bg-carbon-850">
-                <h2 class="font-display text-sm sm:text-base font-bold text-white tracking-wide"><i class="fa-solid fa-shield-halved text-cyan-electric mr-2"></i>FIRESTORE RULES & GITHUB SETUP</h2>
-                <button data-close-modal="rulesModal" class="text-slate-400 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-5 text-sm text-slate-300 leading-relaxed">
-                <!-- Firestore Rules -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="font-semibold text-white text-xs sm:text-sm">1. Lock Firestore strictly to your emails</h3>
-                        <button id="copyRulesBtn" class="px-3 py-1.5 rounded-lg bg-cyan-electric/15 hover:bg-cyan-electric/25 border border-cyan-electric/40 text-cyan-electric text-xs font-semibold transition">
-                            <i class="fa-regular fa-copy mr-1"></i>Copy Rules
-                        </button>
-                    </div>
-                    <p class="text-xs text-slate-400 mb-2">In Firebase Console &rarr; <strong>Firestore Database</strong> &rarr; <strong>Rules</strong>, replace the rules with this and click <strong>Publish</strong>:</p>
-                    <pre id="firestoreRulesCode" class="bg-carbon-950 border border-carbon-700 rounded-xl p-4 text-[11px] sm:text-xs text-cyan-300 overflow-x-auto leading-relaxed">rules_version = '2';
+      <!-- Daily Focus -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-cyan-500/20">
+        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
+          <span>Daily Focus</span>
+          <span class="text-cyan-400">⚡</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiDaily" class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">0</span>
+          <span class="text-xs text-slate-400 font-medium">urgent</span>
+        </div>
+      </div>
+
+      <!-- Waiting / Stale -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-amber-500/20">
+        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
+          <span>Waiting / Stale</span>
+          <span class="text-amber-400">⧗</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiStale" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0</span>
+          <span id="kpiStaleSub" class="text-xs text-amber-300/80 font-medium">alert &gt;48h</span>
+        </div>
+      </div>
+
+      <!-- Pipeline Total (R) -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-emerald-500/20">
+        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
+          <span>Pipeline Value</span>
+          <span class="text-emerald-400 font-display text-xs">ZAR</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span id="kpiValue" class="font-display text-xl sm:text-2xl font-bold text-emerald-400 truncate">R 0</span>
+        </div>
+      </div>
+
+      <!-- AI Voice Card -->
+      <div class="col-span-2 lg:col-span-1 glass-panel rounded-2xl p-3.5 border border-cyan-500/40 cyan-glow flex flex-col justify-between gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-[11px] font-bold tracking-wider text-white">AI VOICE</span>
+          <span id="voiceStatusPill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">Ready</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="speakDailyBriefing()" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-[11px] font-bold text-cyan-300 transition flex items-center justify-center gap-1">
+            <span>🔊</span> Briefing
+          </button>
+          <button onclick="startVoiceLeadCapture()" class="px-2 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black text-[11px] font-bold transition flex items-center justify-center gap-1">
+            <span>🎙</span> Add Lead
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Priority Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button data-priority="Daily" onclick="setPriorityFilter('Daily')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🔥 Daily Focus</button>
+          <button data-priority="Weekly" onclick="setPriorityFilter('Weekly')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📅 Weekly</button>
+          <button data-priority="Monthly" onclick="setPriorityFilter('Monthly')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🗓 Monthly</button>
+          <button data-priority="All" onclick="setPriorityFilter('All')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">All Entries</button>
+        </div>
+
+        <!-- Search & Source -->
+        <div class="flex items-center gap-2 w-full lg:w-auto">
+          <div class="relative flex-1 lg:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="searchInput" type="text" oninput="renderLeads()" placeholder="Search client, part, note..." class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-carbon-900 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/60" />
+          </div>
+          <select id="sourceFilter" onchange="renderLeads()" class="px-3 py-1.5 rounded-xl bg-carbon-900 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60">
+            <option value="All">All Sources</option>
+            <option value="Gmail">Gmail</option>
+            <option value="Formspree">Formspree</option>
+            <option value="FB Marketplace">FB Marketplace</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Voice">Voice</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Status Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-white/5">
+        <span class="text-[11px] uppercase tracking-widest font-bold text-slate-500 mr-1 shrink-0">Status:</span>
+        <button data-status="All" onclick="setStatusFilter('All')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">All</button>
+        <button data-status="New" onclick="setStatusFilter('New')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">New</button>
+        <button data-status="Quoted" onclick="setStatusFilter('Quoted')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Quoted</button>
+        <button data-status="In Production" onclick="setStatusFilter('In Production')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">In Production</button>
+        <button data-status="Waiting" onclick="setStatusFilter('Waiting')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Waiting</button>
+        <button data-status="Completed" onclick="setStatusFilter('Completed')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Completed</button>
+      </div>
+    </section>
+
+    <!-- LEADS GRID -->
+    <section id="leadsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden glass-panel rounded-2xl p-10 text-center space-y-3">
+      <div class="text-4xl">◈</div>
+      <h3 class="font-display text-lg text-white">No matching leads found</h3>
+      <p class="text-sm text-slate-400">Try switching filters, or click <strong class="text-cyan-400">+ Add Entry</strong> / use <strong class="text-cyan-400">Voice Add Lead</strong> to create one.</p>
+    </div>
+  </main>
+
+  <!-- FLOATING CYAN MIC BUTTON -->
+  <button id="floatingMicBtn" onclick="startVoiceLeadCapture()" title="Voice Add Lead" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center cyan-glow transition transform active:scale-95">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8"/>
+    </svg>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-carbon-800 border border-cyan-500/50 text-sm font-semibold text-white cyan-glow opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
+
+  <!-- ADD / EDIT ENTRY MODAL -->
+  <div id="entryModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl border border-cyan-500/30 w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 id="entryModalTitle" class="font-display text-base sm:text-lg font-bold text-white">Add New Lead</h2>
+        <button onclick="closeEntryModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <form id="entryForm" onsubmit="saveEntry(event)" class="space-y-3">
+        <input type="hidden" id="entryId" />
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Job / Part Title *</label>
+          <input id="entryTitle" required type="text" placeholder="e.g. Land Rover Intake Spacer" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Client Name *</label>
+            <input id="entryClient" required type="text" placeholder="e.g. Marcus Vance" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Est. Value (Rand R)</label>
+            <input id="entryValue" type="number" min="0" step="50" placeholder="2500" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Phone (for WhatsApp)</label>
+            <input id="entryPhone" type="tel" placeholder="+27 82 123 4567" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Email</label>
+            <input id="entryEmail" type="email" placeholder="client@company.co.za" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Priority</label>
+            <select id="entryPriority" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
+              <option value="Daily">Daily</option>
+              <option value="Weekly" selected>Weekly</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Source</label>
+            <select id="entrySource" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
+              <option value="Gmail">Gmail</option>
+              <option value="Formspree">Formspree</option>
+              <option value="FB Marketplace">FB Marketplace</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Voice">Voice</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Status</label>
+            <select id="entryStatus" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
+              <option value="New">New</option>
+              <option value="Quoted">Quoted</option>
+              <option value="In Production">In Production</option>
+              <option value="Waiting">Waiting</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Waiting For / Blocker</label>
+          <input id="entryWaitingFor" type="text" placeholder="e.g. Measurements, deposit, scan booking..." class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Notes / Technical Specs</label>
+          <textarea id="entryNotes" rows="3" placeholder="Material, tolerances, Creality Raptor scan details, 3DGS site scope..." class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl bg-carbon-800 text-slate-300 font-semibold hover:bg-carbon-700">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold cyan-glow">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI DRAFT REPLY MODAL -->
+  <div id="draftModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl border border-cyan-500/40 w-full max-w-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h2 class="font-display text-base font-bold text-cyan-400">AI Draft Reply Generator</h2>
+          <p id="draftLeadSubtitle" class="text-xs text-slate-400"></p>
+        </div>
+        <button onclick="closeDraftModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Tone Switcher -->
+      <div class="flex items-center gap-2">
+        <button onclick="setDraftTone('quote')" id="tone-quote" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Quick Quote</button>
+        <button onclick="setDraftTone('info')" id="tone-info" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Request Info</button>
+        <button onclick="setDraftTone('followup')" id="tone-followup" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Follow-Up</button>
+      </div>
+
+      <textarea id="draftTextarea" rows="8" class="w-full p-3 rounded-xl bg-carbon-900 border border-white/10 text-sm text-slate-100 leading-relaxed focus:border-cyan-500 outline-none"></textarea>
+
+      <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
+        <div class="flex gap-2">
+          <button onclick="launchDraftWhatsApp()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold">Send via WhatsApp</button>
+          <button onclick="launchDraftEmail()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold">Open Email</button>
+        </div>
+        <button onclick="copyDraft()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs cyan-glow">Copy Draft</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES & SETUP MODAL -->
+  <div id="rulesModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl border border-cyan-500/30 w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 class="font-display text-base font-bold text-white">Firestore Rules &amp; Schema</h2>
+        <button onclick="closeRulesModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="text-sm text-slate-300 space-y-2">
+        <p>Collection: <code class="text-cyan-400 font-semibold">fic_leads</code> &bull; Restricted to <code class="text-cyan-400 font-semibold">neels.dutoit74@gmail.com</code></p>
+        <p class="text-xs text-slate-400">Fields expected from Make.com (`Google Gemini AI → Create a Document`):</p>
+        <div class="p-3 rounded-xl bg-carbon-900 border border-white/10 font-mono text-xs text-cyan-300 overflow-x-auto">
+client, source, title, priority, status, waitingFor, notes, phone, email, value, createdAt
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Security Rules</div>
+        <pre class="p-3 rounded-xl bg-carbon-900 border border-white/10 text-[11px] text-emerald-300 overflow-x-auto">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /fic_leads/{leadId} {
-      allow read, write: if request.auth != null && (
-        request.auth.token.email == 'neels.dutoit74@gmail.com' ||
-        request.auth.token.email == 'neels@fic-3d.co.za'
-      );
+    match /fic_leads/{docId} {
+      allow read, write: if request.auth != null
+        &amp;&amp; request.auth.token.email == "neels.dutoit74@gmail.com";
     }
   }
 }</pre>
-                </div>
+      </div>
 
-                <!-- GitHub & Mobile Instructions -->
-                <div class="p-4 rounded-xl bg-carbon-900 border border-carbon-700 space-y-2 text-xs text-slate-300">
-                    <h3 class="font-semibold text-white text-sm mb-1"><i class="fa-brands fa-github text-cyan-electric mr-1.5"></i>2. Deploy to GitHub Pages & Phone</h3>
-                    <ol class="list-decimal list-inside space-y-1.5 text-slate-400">
-                        <li>Upload this exact file into the root folder of your <code class="text-cyan-electric">fic-3d.co.za</code> GitHub repo named <code class="text-cyan-electric">assistant.html</code>.</li>
-                        <li>Wait 1–2 minutes for GitHub Pages to finish building, then open <code class="text-cyan-electric">https://www.fic-3d.co.za/assistant.html</code>.</li>
-                        <li>Sign in with <code class="text-white">neels.dutoit74@gmail.com</code> or <code class="text-white">neels@fic-3d.co.za</code>.</li>
-                        <li>On your phone: tap browser menu &rarr; <strong>Add to Home Screen</strong> for a full-screen Forged in Carbon app icon.</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/25">Reset Sample Leads</button>
+        <button onclick="closeRulesModal()" class="px-4 py-2 rounded-xl bg-cyan-500 text-black text-xs font-bold">Done</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Toast Container -->
-    <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <script>
+    // =========================================================
+    // FIREBASE FIRESTORE CONFIGURATION STUB (Ready to connect)
+    // =========================================================
+    const FIREBASE_CONFIG = {
+      projectId: "fic-assistant",
+      collection: "fic_leads",
+      authorizedEmail: "neels.dutoit74@gmail.com"
+    };
 
-    <!-- ==================== FIREBASE v10.12.2 MODULAR APP LOGIC ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { 
-            getAuth, 
-            GoogleAuthProvider, 
-            signInWithPopup, 
-            signOut, 
-            onAuthStateChanged 
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { 
-            getFirestore, 
-            collection, 
-            addDoc, 
-            updateDoc, 
-            deleteDoc, 
-            doc, 
-            onSnapshot, 
-            query, 
-            orderBy, 
-            serverTimestamp 
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    const STORAGE_KEY = "fic_leads_v2";
+    const STALE_HOURS = 48;
 
-        // EXACT Firebase Configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyBJKDgAr-GMiAmk_hOD_tkWA_WgK0lbkQ0",
-            authDomain: "fic-assistant.firebaseapp.com",
-            projectId: "fic-assistant",
-            storageBucket: "fic-assistant.firebasestorage.app",
-            messagingSenderId: "425270383678",
-            appId: "1:425270383678:web:cce27eb7b53a4c3c8eed6f",
-            measurementId: "G-W4RCJRF32Z"
-        };
+    // Default realistic sample leads so all features work immediately
+    const now = Date.now();
+    const hoursAgo = (h) => new Date(now - h * 3600 * 1000).toISOString();
 
-        const ALLOWED_EMAILS = ['neels.dutoit74@gmail.com', 'neels@fic-3d.co.za'];
-        const COLLECTION_NAME = 'fic_leads';
+    const DEFAULT_LEADS = [
+      {
+        id: "lead-1",
+        title: "3DGS Civil Site Drainage Capture",
+        client: "Ruan Kruger (Apex Civil)",
+        email: "ruan.kruger@apexcivil.co.za",
+        phone: "+27825551042",
+        source: "Gmail",
+        priority: "Weekly",
+        status: "New",
+        value: 14500,
+        waitingFor: "Site access coordinates",
+        notes: "3D Gaussian Splatting site capture for storm drainage redesign & volumetric analysis.",
+        createdAt: hoursAgo(6)
+      },
+      {
+        id: "lead-2",
+        title: "Land Rover Intake Spacer",
+        client: "Marcus Vance",
+        email: "marcus@vanceauto.co.za",
+        phone: "+27834449910",
+        source: "Formspree",
+        priority: "Daily",
+        status: "Waiting",
+        value: 2800,
+        waitingFor: "Bolt-hole measurements & photos",
+        notes: "Needs reverse-engineered spacer scanned with Creality Raptor and printed in heat-resistant PETG-CF.",
+        createdAt: hoursAgo(74) // > 48h -> triggers STALE badge
+      },
+      {
+        id: "lead-3",
+        title: "Forged Carbon Motorcycle Heel Guards",
+        client: "Tyler Govender",
+        email: "tyler.g@gmail.com",
+        phone: "+27762228831",
+        source: "FB Marketplace",
+        priority: "Daily",
+        status: "Quoted",
+        value: 4200,
+        waitingFor: "Deposit confirmation",
+        notes: "Custom Yamaha MT-09 forged carbon heel guard set. Gloss UV resin finish.",
+        createdAt: hoursAgo(58) // > 48h -> Quoted (not stale)
+      },
+      {
+        id: "lead-4",
+        title: "CAD Reverse Engineering - Pump Impeller",
+        client: "KZN Hydro Systems",
+        email: "ops@kznhydro.co.za",
+        phone: "+27813337712",
+        source: "Gmail",
+        priority: "Monthly",
+        status: "In Production",
+        value: 9500,
+        waitingFor: "",
+        notes: "High-precision Creality Raptor scan converted to STEP solid for CNC machining.",
+        createdAt: hoursAgo(120)
+      }
+    ];
 
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const googleProvider = new GoogleAuthProvider();
+    let leads = [];
+    let currentPriority = "All";
+    let currentStatus = "All";
+    let activeDraftLead = null;
+    let activeDraftTone = "quote";
 
-        // App State
-        let currentTab = 'Daily';
-        let leads = [];
-        let isDemoMode = false;
-        let unsubscribeLeads = null;
-        let recognition = null;
-        let isListening = false;
+    // =========================================================
+    // PERSISTENCE & INITIALIZATION
+    // =========================================================
+    function loadLeads() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        leads = saved ? JSON.parse(saved) : [...DEFAULT_LEADS];
+      } catch (e) {
+        leads = [...DEFAULT_LEADS];
+      }
+    }
 
-        // 4 Sample Leads (for initial empty Firestore or Offline Demo)
-        const SAMPLE_LEADS = [
-            {
-                title: 'Turbo Intake Elbow 3D Scan',
-                client: 'Johan Botha (Botha Motorsport)',
-                contact: 'johan@bothamotorsport.co.za | 082 441 9023',
-                source: 'Formspree',
-                priority: 'Daily',
-                status: 'Waiting on Client',
-                waitingFor: 'Client to drop off broken intake sample before 3pm today.',
-                notes: 'Website quote request (fic-3d.co.za). Reverse engineering & PA-CF (Nylon Carbon Fiber) prototype print.'
-            },
-            {
-                title: 'VW Golf 7R Forged Carbon Center Caps',
-                client: 'Thabo Mokoena',
-                contact: 'Facebook Messenger',
-                source: 'FB Marketplace',
-                priority: 'Daily',
-                status: 'New',
-                waitingFor: 'Exact outer & clip diameter measurements from Thabo.',
-                notes: 'Set of 4 custom 3D printed wheel center caps with embossed forged carbon look finish.'
-            },
-            {
-                title: '3DGS Civil Site Drainage Capture',
-                client: 'Ruan Kruger (Apex Civil)',
-                contact: 'ruan.kruger@apexcivil.co.za',
-                source: 'Gmail',
-                priority: 'Weekly',
-                status: 'Quoted',
-                waitingFor: 'Signed PO & 50% deposit invoice approval.',
-                notes: '3D Gaussian Splatting site capture for storm drainage redesign & volumetric analysis.'
-            },
-            {
-                title: 'Audi RS3 Interior Trim Overlays',
-                client: 'Kieran Pillay',
-                contact: 'kieran.p@gmail.com',
-                source: 'Manual',
-                priority: 'Monthly',
-                status: 'In Progress',
-                waitingFor: 'Confirming gloss vs. matte clearcoat preference.',
-                notes: 'Forged carbon fiber interior trim restoration project.'
-            }
-        ];
+    function persistLeads() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+      } catch (e) {
+        showToast("Could not save to local storage");
+      }
+    }
 
-        // ==================== AUTHENTICATION LOGIC ====================
-        const authScreen = document.getElementById('authScreen');
-        const appShell = document.getElementById('appShell');
-        const authMessage = document.getElementById('authMessage');
-        const unauthorizedSignOutBtn = document.getElementById('unauthorizedSignOutBtn');
+    function resetDemoData() {
+      leads = [...DEFAULT_LEADS];
+      persistLeads();
+      renderLeads();
+      closeRulesModal();
+      showToast("Sample leads restored");
+    }
 
-        function showAuthMessage(text, type = 'error') {
-            authMessage.classList.remove('hidden', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-200', 'bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-200');
-            if (type === 'error') {
-                authMessage.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-200');
-            } else {
-                authMessage.classList.add('bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-200');
-            }
-            authMessage.innerHTML = text;
+    // =========================================================
+    // HELPERS: STALE, CURRENCY, WHATSAPP, EMAIL
+    // =========================================================
+    function getAgeHours(isoDate) {
+      const diff = Date.now() - new Date(isoDate || Date.now()).getTime();
+      return Math.max(0, diff / (1000 * 60 * 60));
+    }
+
+    function isLeadStale(lead) {
+      const openStatuses = ["New", "Waiting"];
+      return openStatuses.includes(lead.status) && getAgeHours(lead.createdAt) >= STALE_HOURS;
+    }
+
+    function formatStaleAge(isoDate) {
+      const hrs = getAgeHours(isoDate);
+      const days = Math.floor(hrs / 24);
+      return days >= 2 ? `${days}d` : `${Math.floor(hrs)}h`;
+    }
+
+    function formatRand(num) {
+      const val = Number(num) || 0;
+      return "R " + val.toLocaleString("en-ZA");
+    }
+
+    function cleanPhoneForWA(phone) {
+      if (!phone) return "";
+      let digits = phone.replace(/[^\d+]/g, "");
+      if (digits.startsWith("0")) digits = "27" + digits.slice(1);
+      return digits.replace("+", "");
+    }
+
+    function openWhatsApp(id) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      const num = cleanPhoneForWA(lead.phone);
+      const msg = encodeURIComponent(
+        `Hi ${lead.client.split(" ")[0]}, this is Neels from Forged in Carbon following up on your "${lead.title}" inquiry. Let me know when you have a moment to chat!`
+      );
+      const url = num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, "_blank");
+    }
+
+    function openEmail(id) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      const subject = encodeURIComponent(`Forged in Carbon | ${lead.title}`);
+      const body = encodeURIComponent(
+        `Hi ${lead.client.split(" ")[0]},\n\nThank you for reaching out to Forged in Carbon regarding "${lead.title}".\n\nCould you share any dimensions, reference photos, or preferred turnaround time so we can finalize your quote?\n\nBest regards,\nNeels du Toit\nForged in Carbon | fic-3d.co.za`
+      );
+      window.location.href = `mailto:${lead.email || ""}?subject=${subject}&body=${body}`;
+    }
+
+    // =========================================================
+    // RENDER KPIs, FILTERS & CARDS
+    // =========================================================
+    function setPriorityFilter(priority) {
+      currentPriority = priority;
+      updateFilterStyles();
+      renderLeads();
+    }
+
+    function setStatusFilter(status) {
+      currentStatus = status;
+      updateFilterStyles();
+      renderLeads();
+    }
+
+    function updateFilterStyles() {
+      document.querySelectorAll(".priority-tab").forEach(btn => {
+        const active = btn.dataset.priority === currentPriority;
+        btn.className = `priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+          active
+            ? "bg-cyan-500 text-black cyan-glow"
+            : "bg-carbon-900/60 text-slate-400 hover:text-white border border-white/5"
+        }`;
+      });
+
+      document.querySelectorAll(".status-pill").forEach(btn => {
+        const active = btn.dataset.status === currentStatus;
+        btn.className = `status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap ${
+          active
+            ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50"
+            : "bg-carbon-900/50 text-slate-400 border border-white/10 hover:text-white"
+        }`;
+      });
+    }
+
+    function renderKPIs() {
+      const openLeads = leads.filter(l => l.status !== "Completed");
+      const dailyUrgent = openLeads.filter(l => l.priority === "Daily");
+      const staleCount = leads.filter(isLeadStale).length;
+      const totalPipeline = openLeads.reduce((sum, l) => sum + (Number(l.value) || 0), 0);
+
+      document.getElementById("kpiActive").textContent = openLeads.length;
+      document.getElementById("kpiDaily").textContent = dailyUrgent.length;
+      document.getElementById("kpiStale").textContent = staleCount;
+      document.getElementById("kpiValue").textContent = formatRand(totalPipeline);
+    }
+
+    function getPriorityBadgeClass(priority) {
+      if (priority === "Daily") return "bg-cyan-500/15 text-cyan-300 border-cyan-500/40";
+      if (priority === "Weekly") return "bg-indigo-500/15 text-indigo-300 border-indigo-500/40";
+      return "bg-slate-500/15 text-slate-300 border-slate-500/40";
+    }
+
+    function renderLeads() {
+      renderKPIs();
+
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const source = document.getElementById("sourceFilter").value;
+
+      const filtered = leads.filter(lead => {
+        if (currentPriority !== "All" && lead.priority !== currentPriority) return false;
+        if (currentStatus !== "All" && lead.status !== currentStatus) return false;
+        if (source !== "All" && lead.source !== source) return false;
+        if (query) {
+          const hay = `${lead.title} ${lead.client} ${lead.notes} ${lead.email} ${lead.waitingFor}`.toLowerCase();
+          if (!hay.includes(query)) return false;
         }
+        return true;
+      });
 
-        function enterAppShell(user, demo = false) {
-            isDemoMode = demo;
-            authScreen.classList.add('hidden');
-            appShell.classList.remove('hidden');
+      const grid = document.getElementById("leadsGrid");
+      const empty = document.getElementById("emptyState");
 
-            const dot = document.getElementById('syncStatusDot');
-            const label = document.getElementById('syncStatusText');
-            const avatar = document.getElementById('userAvatar');
-            const emailLabel = document.getElementById('userEmailLabel');
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
 
-            if (demo) {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-                label.textContent = 'Offline Demo Mode';
-                emailLabel.textContent = 'Demo Preview';
-                avatar.classList.add('hidden');
-                leads = SAMPLE_LEADS.map((item, idx) => ({ id: 'demo-' + idx, ...item, createdAt: Date.now() - idx * 1000 }));
-                setPriorityTab('Daily');
-            } else {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-                label.textContent = 'Firestore Live Sync';
-                emailLabel.textContent = user.email;
-                if (user.photoURL) {
-                    avatar.src = user.photoURL;
-                    avatar.classList.remove('hidden');
-                }
-                startFirestoreListener();
-            }
-        }
+      empty.classList.add("hidden");
 
-        onAuthStateChanged(auth, (user) => {
-            if (isDemoMode) return;
-            if (!user) {
-                authScreen.classList.remove('hidden');
-                appShell.classList.add('hidden');
-                unauthorizedSignOutBtn.classList.add('hidden');
-                if (unsubscribeLeads) { unsubscribeLeads(); unsubscribeLeads = null; }
-                return;
-            }
+      grid.innerHTML = filtered.map(lead => {
+        const stale = isLeadStale(lead);
+        const ageText = formatStaleAge(lead.createdAt);
 
-            const email = (user.email || '').toLowerCase();
-            if (ALLOWED_EMAILS.includes(email)) {
-                authMessage.classList.add('hidden');
-                unauthorizedSignOutBtn.classList.add('hidden');
-                enterAppShell(user, false);
-            } else {
-                appShell.classList.add('hidden');
-                authScreen.classList.remove('hidden');
-                showAuthMessage(`<strong>Access Denied:</strong> <code>${escapeHtml(user.email)}</code> is not authorized to view Forged in Carbon leads. Please sign in with <code>neels.dutoit74@gmail.com</code> or <code>neels@fic-3d.co.za</code>.`, 'error');
-                unauthorizedSignOutBtn.classList.remove('hidden');
-            }
+        return `
+        <article class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${stale ? "border-amber-500/50 amber-glow" : "border-white/10 hover:border-cyan-500/35"} transition">
+          <!-- Top Badges -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${getPriorityBadgeClass(lead.priority)}">
+                ${lead.priority}
+              </span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                ${escapeHtml(lead.source)}
+              </span>
+              ${stale ? `
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/50 animate-pulse">
+                  STALE &bull; ${ageText}
+                </span>` : ""}
+            </div>
+            <span class="font-display text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md">
+              ${formatRand(lead.value)}
+            </span>
+          </div>
+
+          <!-- Title & Client -->
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(lead.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
+              👤 ${escapeHtml(lead.client)}
+              ${lead.email ? ` &bull; <span class="text-slate-500">${escapeHtml(lead.email)}</span>` : ""}
+            </p>
+            ${lead.waitingFor ? `
+              <p class="text-xs text-amber-300/90 mt-1.5 font-semibold">⧗ Waiting on: ${escapeHtml(lead.waitingFor)}</p>
+            ` : ""}
+          </div>
+
+          <!-- Notes -->
+          <div class="p-3 rounded-xl bg-carbon-950/80 border border-white/5 text-sm text-slate-300 leading-relaxed min-h-[60px]">
+            ${escapeHtml(lead.notes || "No technical notes added yet.")}
+          </div>
+
+          <!-- Quick Reply Bar -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="openWhatsApp('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1">
+              WhatsApp
+            </button>
+            <button onclick="openEmail('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1">
+              Email
+            </button>
+            <button onclick="openDraftModal('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition flex items-center justify-center gap-1">
+              ✨ Draft
+            </button>
+          </div>
+
+          <!-- Status & Actions -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <select onchange="updateLeadStatus('${lead.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-carbon-900 border border-white/15 text-xs font-bold text-white focus:border-cyan-500 outline-none">
+              ${["New", "Quoted", "In Production", "Waiting", "Completed"].map(st =>
+                `<option value="${st}" ${lead.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+
+            <div class="flex items-center gap-1">
+              <button onclick="openEntryModal('${lead.id}')" title="Edit Lead" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-cyan-400 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+              <button onclick="deleteLead('${lead.id}')" title="Delete Lead" class="p-2 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-400 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // =========================================================
+    // CRUD OPERATIONS
+    // =========================================================
+    function updateLeadStatus(id, newStatus) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      lead.status = newStatus;
+      persistLeads();
+      renderLeads();
+      showToast(`Status updated to ${newStatus}`);
+    }
+
+    function deleteLead(id) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      leads = leads.filter(l => l.id !== id);
+      persistLeads();
+      renderLeads();
+      showToast(`Removed "${lead.title}"`);
+    }
+
+    function openEntryModal(id = null) {
+      const form = document.getElementById("entryForm");
+      form.reset();
+      document.getElementById("entryId").value = id || "";
+
+      if (id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+        document.getElementById("entryModalTitle").textContent = "Edit Lead";
+        document.getElementById("entryTitle").value = lead.title || "";
+        document.getElementById("entryClient").value = lead.client || "";
+        document.getElementById("entryValue").value = lead.value || 0;
+        document.getElementById("entryPhone").value = lead.phone || "";
+        document.getElementById("entryEmail").value = lead.email || "";
+        document.getElementById("entryPriority").value = lead.priority || "Weekly";
+        document.getElementById("entrySource").value = lead.source || "Gmail";
+        document.getElementById("entryStatus").value = lead.status || "New";
+        document.getElementById("entryWaitingFor").value = lead.waitingFor || "";
+        document.getElementById("entryNotes").value = lead.notes || "";
+      } else {
+        document.getElementById("entryModalTitle").textContent = "Add New Lead";
+      }
+
+      const modal = document.getElementById("entryModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeEntryModal() {
+      const modal = document.getElementById("entryModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveEntry(e) {
+      e.preventDefault();
+      const id = document.getElementById("entryId").value;
+      const payload = {
+        title: document.getElementById("entryTitle").value.trim(),
+        client: document.getElementById("entryClient").value.trim(),
+        value: Number(document.getElementById("entryValue").value) || 0,
+        phone: document.getElementById("entryPhone").value.trim(),
+        email: document.getElementById("entryEmail").value.trim(),
+        priority: document.getElementById("entryPriority").value,
+        source: document.getElementById("entrySource").value,
+        status: document.getElementById("entryStatus").value,
+        waitingFor: document.getElementById("entryWaitingFor").value.trim(),
+        notes: document.getElementById("entryNotes").value.trim(),
+      };
+
+      if (id) {
+        const idx = leads.findIndex(l => l.id === id);
+        if (idx !== -1) leads[idx] = { ...leads[idx], ...payload };
+        showToast("Lead updated");
+      } else {
+        leads.unshift({
+          id: "lead-" + Date.now(),
+          ...payload,
+          createdAt: new Date().toISOString()
         });
+        showToast("New lead added");
+      }
 
-        document.getElementById('googleSignInBtn').addEventListener('click', async () => {
-            try {
-                await signInWithPopup(auth, googleProvider);
-            } catch (err) {
-                console.error('Sign in error:', err);
-                if (err.code === 'auth/unauthorized-domain') {
-                    showAuthMessage(`<strong>Domain not authorized yet:</strong> Upload this file to <code>fic-3d.co.za</code> (or add this preview domain in Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains). You can also use <strong>Preview Mode</strong> below.`, 'info');
-                } else {
-                    showAuthMessage(`Sign-in cancelled or failed (${escapeHtml(err.code || err.message)}).`, 'error');
-                }
-            }
-        });
+      persistLeads();
+      closeEntryModal();
+      renderLeads();
+    }
 
-        async function handleSignOut() {
-            if (isDemoMode) {
-                isDemoMode = false;
-                appShell.classList.add('hidden');
-                authScreen.classList.remove('hidden');
-                leads = [];
-                return;
-            }
-            if (unsubscribeLeads) { unsubscribeLeads(); unsubscribeLeads = null; }
-            await signOut(auth);
-            showToast('Signed out safely.', 'info');
-        }
+    // =========================================================
+    // AI DRAFT REPLY GENERATOR
+    // =========================================================
+    function openDraftModal(id) {
+      activeDraftLead = leads.find(l => l.id === id);
+      if (!activeDraftLead) return;
+      document.getElementById("draftLeadSubtitle").textContent = `${activeDraftLead.client} • ${activeDraftLead.title}`;
+      setDraftTone("quote");
+      const modal = document.getElementById("draftModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
 
-        document.getElementById('signOutBtn').addEventListener('click', handleSignOut);
-        unauthorizedSignOutBtn.addEventListener('click', handleSignOut);
+    function closeDraftModal() {
+      const modal = document.getElementById("draftModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-        // Collapsible Preview Mode Link
-        document.getElementById('togglePreviewLink').addEventListener('click', () => {
-            const panel = document.getElementById('previewPanel');
-            const chevron = document.getElementById('previewChevron');
-            panel.classList.toggle('hidden');
-            chevron.classList.toggle('fa-chevron-up');
-        });
-        document.getElementById('enterDemoBtn').addEventListener('click', () => {
-            enterAppShell(null, true);
-            showToast('Entered Offline Demo Mode', 'info');
-        });
+    function setDraftTone(tone) {
+      activeDraftTone = tone;
+      document.querySelectorAll(".tone-btn").forEach(btn => {
+        const isCurrent = btn.id === `tone-${tone}`;
+        btn.className = `tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition ${
+          isCurrent
+            ? "bg-cyan-500 text-black cyan-glow"
+            : "bg-carbon-900 text-slate-400 border border-white/10 hover:text-white"
+        }`;
+      });
+      if (!activeDraftLead) return;
+      document.getElementById("draftTextarea").value = generateDraftText(activeDraftLead, tone);
+    }
 
-        // ==================== FIRESTORE REAL-TIME SYNC ====================
-        function startFirestoreListener() {
-            if (unsubscribeLeads) unsubscribeLeads();
-            const q = query(collection(db, COLLECTION_NAME), orderBy('createdAt', 'desc'));
-            unsubscribeLeads = onSnapshot(q, (snapshot) => {
-                leads = snapshot.docs.map(docSnap => ({
-                    id: docSnap.id,
-                    ...docSnap.data()
-                }));
-                renderLeads();
-            }, (error) => {
-                console.error('Firestore listener error:', error);
-                showToast('Firestore sync error: ' + error.message, 'warning');
-            });
-            setPriorityTab('Daily');
-        }
+    function generateDraftText(lead, tone) {
+      const firstName = lead.client.split(" ")[0] || "there";
+      const valText = lead.value > 0 ? formatRand(lead.value) : "TBC once confirmed";
+      const isScan = /scan|3dgs|splat|drainage|raptor|cad|reverse/i.test(lead.title + " " + lead.notes);
 
-        async function createLeadInDb(data) {
-            if (isDemoMode) {
-                leads.unshift({ id: 'demo-' + Date.now(), ...data, createdAt: Date.now() });
-                renderLeads();
-                return;
-            }
-            await addDoc(collection(db, COLLECTION_NAME), {
-                ...data,
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp()
-            });
-        }
+      if (tone === "quote") {
+        return `Hi ${firstName},
 
-        async function updateLeadInDb(id, updates) {
-            if (isDemoMode) {
-                const idx = leads.findIndex(l => l.id === id);
-                if (idx !== -1) leads[idx] = { ...leads[idx], ...updates };
-                renderLeads();
-                return;
-            }
-            await updateDoc(doc(db, COLLECTION_NAME, id), {
-                ...updates,
-                updatedAt: serverTimestamp()
-            });
-        }
+Thanks for reaching out to Forged in Carbon regarding "${lead.title}".
 
-        async function deleteLeadInDb(id) {
-            if (isDemoMode) {
-                leads = leads.filter(l => l.id !== id);
-                renderLeads();
-                return;
-            }
-            await deleteDoc(doc(db, COLLECTION_NAME, id));
-        }
+Based on the scope so far, our estimated starting quote is ${valText} (excl. courier if applicable).
+${isScan
+  ? "We can schedule a high-precision Creality Raptor 3D scan at our Westville workshop, or arrange an on-site capture depending on location."
+  : "We'll confirm material specs (e.g., PETG-CF / Nylon / Forged Carbon) and lead time before kicking off production."}
 
-        // Load 4 Sample Leads button
-        document.getElementById('loadSamplesBtn').addEventListener('click', async () => {
-            const btn = document.getElementById('loadSamplesBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading samples...';
-            try {
-                for (const item of SAMPLE_LEADS) {
-                    await createLeadInDb(item);
-                }
-                showToast('4 Forged in Carbon sample leads added!', 'success');
-            } catch (err) {
-                showToast('Failed to add samples: ' + err.message, 'warning');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Load 4 Sample Leads';
-            }
-        });
+Let me know if you'd like to proceed and I'll send over the booking details!
 
-        // ==================== UI RENDERING ====================
-        function updateStats() {
-            const active = leads.filter(l => l.status !== 'Completed').length;
-            const daily = leads.filter(l => l.priority === 'Daily' && l.status !== 'Completed').length;
-            const waiting = leads.filter(l => l.status !== 'Completed' && (l.status === 'Waiting on Client' || (l.waitingFor && l.waitingFor.trim() !== ''))).length;
+Best regards,
+Neels du Toit
+Forged in Carbon | fic-3d.co.za`;
+      }
 
-            document.getElementById('statActive').textContent = active;
-            document.getElementById('statDaily').textContent = daily;
-            document.getElementById('statWaiting').textContent = waiting;
-        }
+      if (tone === "info") {
+        return `Hi ${firstName},
 
-        function setPriorityTab(tab) {
-            currentTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                if (btn.dataset.tab === tab) {
-                    btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cyan-electric text-carbon-950 cyan-glow';
-                } else {
-                    btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-400 hover:text-white hover:bg-carbon-800';
-                }
-            });
-            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
-                if (btn.dataset.mobTab === tab) {
-                    btn.classList.add('text-cyan-electric');
-                    btn.classList.remove('text-slate-400');
-                } else {
-                    btn.classList.remove('text-cyan-electric');
-                    btn.classList.add('text-slate-400');
-                }
-            });
-            renderLeads();
-        }
+Thank you for your inquiry on "${lead.title}"!
 
-        function getSourceBadge(source) {
-            const styles = {
-                'Formspree': 'bg-cyan-500/15 text-cyan-electric border-cyan-500/30',
-                'FB Marketplace': 'bg-blue-500/15 text-blue-400 border-blue-500/30',
-                'Gmail': 'bg-rose-500/15 text-rose-400 border-rose-500/30',
-                'Manual': 'bg-slate-500/15 text-slate-300 border-slate-500/30'
-            };
-            const icons = {
-                'Formspree': 'fa-globe',
-                'FB Marketplace': 'fa-brands fa-facebook-messenger',
-                'Gmail': 'fa-envelope',
-                'Manual': 'fa-pen-nib'
-            };
-            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${styles[source] || styles['Manual']}"><i class="fa-solid ${icons[source] || 'fa-tag'} text-[10px]"></i>${escapeHtml(source)}</span>`;
-        }
+To give you an accurate quote and turnaround time, could you please share:
+1. Clear photos of the part / area from a few angles
+2. Approximate overall dimensions
+${isScan ? "3. Whether you can drop the part off in Westville for a Creality Raptor 3D scan" : "3. Any specific strength, heat-resistance, or surface finish requirements"}
 
-        function getPriorityBadge(priority) {
-            const styles = {
-                'Daily': 'bg-cyan-electric/20 text-cyan-electric border-cyan-electric/40',
-                'Weekly': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
-                'Monthly': 'bg-slate-600/25 text-slate-300 border-slate-500/30'
-            };
-            return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-display tracking-wider uppercase border ${styles[priority] || styles['Weekly']}">${escapeHtml(priority)}</span>`;
-        }
+Looking forward to helping you get this built!
 
-        function renderLeads() {
-            updateStats();
-            const container = document.getElementById('leadsContainer');
-            const emptyDb = document.getElementById('emptyDatabaseBanner');
-            const emptyFilter = document.getElementById('emptyFilterState');
+Cheers,
+Neels du Toit
+Forged in Carbon | fic-3d.co.za`;
+      }
 
-            if (leads.length === 0) {
-                container.innerHTML = '';
-                emptyFilter.classList.add('hidden');
-                emptyDb.classList.remove('hidden');
-                return;
-            }
-            emptyDb.classList.add('hidden');
+      return `Hi ${firstName},
 
-            const sourceFilter = document.getElementById('sourceFilter').value;
-            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+Just checking in quickly on your "${lead.title}" project${lead.waitingFor ? ` — we're still waiting on ${lead.waitingFor.toLowerCase()} whenever you're ready` : ""}.
 
-            const filtered = leads.filter(lead => {
-                const matchTab = currentTab === 'All' || lead.priority === currentTab;
-                const matchSource = sourceFilter === 'All' || lead.source === sourceFilter;
-                const matchSearch = !search ||
-                    (lead.title || '').toLowerCase().includes(search) ||
-                    (lead.client || '').toLowerCase().includes(search) ||
-                    (lead.notes || '').toLowerCase().includes(search) ||
-                    (lead.waitingFor || '').toLowerCase().includes(search);
-                return matchTab && matchSource && matchSearch;
-            });
+No rush at all, just let me know if you'd like us to keep a slot open in our workshop schedule this week!
 
-            if (filtered.length === 0) {
-                container.innerHTML = '';
-                emptyFilter.classList.remove('hidden');
-                return;
-            }
-            emptyFilter.classList.add('hidden');
+Best,
+Neels du Toit
+Forged in Carbon | fic-3d.co.za`;
+    }
 
-            container.innerHTML = filtered.map(lead => {
-                const isCompleted = lead.status === 'Completed';
-                const hasWaiting = lead.waitingFor && lead.waitingFor.trim() !== '';
+    function copyDraft() {
+      const textarea = document.getElementById("draftTextarea");
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Draft copied to clipboard!");
+      } catch (e) {
+        showToast("Please select and copy manually");
+      }
+    }
 
-                return `
-                <article data-id="${escapeHtml(lead.id)}" class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition card-hover ${isCompleted ? 'opacity-60' : ''}">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                ${getPriorityBadge(lead.priority)}
-                                ${getSourceBadge(lead.source)}
-                            </div>
-                            <h3 class="font-semibold text-white text-base leading-snug ${isCompleted ? 'line-through text-slate-400' : ''}">${escapeHtml(lead.title || 'Untitled Job')}</h3>
-                            <p class="text-xs text-slate-400 mt-0.5 truncate"><i class="fa-regular fa-user mr-1 text-slate-500"></i>${escapeHtml(lead.client)} ${lead.contact ? '&bull; ' + escapeHtml(lead.contact) : ''}</p>
-                        </div>
-                    </div>
+    function launchDraftWhatsApp() {
+      if (!activeDraftLead) return;
+      const num = cleanPhoneForWA(activeDraftLead.phone);
+      const msg = encodeURIComponent(document.getElementById("draftTextarea").value);
+      window.open(num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
+    }
 
-                    <p class="text-sm text-slate-300 leading-relaxed bg-carbon-900/60 border border-carbon-700/60 rounded-xl p-3">
-                        ${escapeHtml(lead.notes || '')}
-                    </p>
+    function launchDraftEmail() {
+      if (!activeDraftLead) return;
+      const subject = encodeURIComponent(`Forged in Carbon | ${activeDraftLead.title}`);
+      const body = encodeURIComponent(document.getElementById("draftTextarea").value);
+      window.location.href = `mailto:${activeDraftLead.email || ""}?subject=${subject}&body=${body}`;
+    }
 
-                    <!-- Highlighted Waiting For / Blocker Box -->
-                    ${hasWaiting ? `
-                    <div class="flex items-start gap-2.5 bg-amber-500/10 border border-amber-500/35 rounded-xl px-3 py-2.5 text-xs text-amber-200">
-                        <i class="fa-solid fa-hourglass-half text-amber-400 mt-0.5 shrink-0"></i>
-                        <div class="min-w-0 flex-1">
-                            <span class="font-semibold text-amber-400 uppercase tracking-wider text-[10px] block">Waiting For / Blocker</span>
-                            <span>${escapeHtml(lead.waitingFor)}</span>
-                        </div>
-                    </div>` : ''}
+    // =========================================================
+    // AI VOICE: DAILY BRIEFING & VOICE ADD LEAD
+    // =========================================================
+    function speakDailyBriefing() {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis not supported on this browser");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const openLeads = leads.filter(l => l.status !== "Completed");
+      const daily = openLeads.filter(l => l.priority === "Daily");
+      const stale = leads.filter(isLeadStale);
+      const total = openLeads.reduce((s, l) => s + (Number(l.value) || 0), 0);
 
-                    <!-- Inline Status & Action Row -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-carbon-700/80 mt-auto">
-                        <select data-action="status" data-id="${escapeHtml(lead.id)}" class="bg-carbon-900 border border-carbon-600 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-electric">
-                            ${['New', 'In Progress', 'Waiting on Client', 'Quoted', 'Completed'].map(st =>
-                                `<option value="${st}" ${lead.status === st ? 'selected' : ''}>${st}</option>`
-                            ).join('')}
-                        </select>
+      const text = `Good day Neels. You have ${openLeads.length} active leads in your Forged in Carbon pipeline totaling ${total} Rand. ${daily.length} are marked as Daily Focus${daily.length ? ", including " + daily[0].title + " for " + daily[0].client : ""}. ${stale.length > 0 ? `Heads up: ${stale.length} lead${stale.length > 1 ? "s have" : " has"} been waiting over 48 hours and need a follow-up.` : "All leads are currently fresh with no stale alerts."}`;
 
-                        <div class="flex items-center gap-1">
-                            <button data-action="edit" data-id="${escapeHtml(lead.id)}" class="p-2 rounded-lg text-slate-400 hover:text-cyan-electric hover:bg-carbon-700/70 transition" title="Quick Edit">
-                                <i class="fa-solid fa-pen-to-square text-sm"></i>
-                            </button>
-                            <button data-action="delete" data-id="${escapeHtml(lead.id)}" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-carbon-700/70 transition" title="Delete Entry">
-                                <i class="fa-solid fa-trash-can text-sm"></i>
-                            </button>
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
-        }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1.02;
+      utter.pitch = 1.0;
+      document.getElementById("voiceStatusPill").textContent = "Speaking";
+      utter.onend = () => { document.getElementById("voiceStatusPill").textContent = "Ready"; };
+      window.speechSynthesis.speak(utter);
+      showToast("Playing AI Daily Briefing...");
+    }
 
-        // Event delegation for lead cards
-        document.getElementById('leadsContainer').addEventListener('change', async (e) => {
-            if (e.target.dataset.action === 'status') {
-                const id = e.target.dataset.id;
-                const val = e.target.value;
-                await updateLeadInDb(id, { status: val });
-                showToast(`Status updated to "${val}"`, 'info');
-            }
-        });
-        document.getElementById('leadsContainer').addEventListener('click', async (e) => {
-            const btn = e.target.closest('button[data-action]');
-            if (!btn) return;
-            const id = btn.dataset.id;
-            if (btn.dataset.action === 'edit') {
-                openEditModal(id);
-            } else if (btn.dataset.action === 'delete') {
-                await deleteLeadInDb(id);
-                showToast('Entry deleted.', 'warning');
-            }
-        });
+    function startVoiceLeadCapture() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Voice recognition not supported here — use + Add Entry");
+        return;
+      }
 
-        // ==================== MODALS & FORMS ====================
-        function openModal(id) {
-            const el = document.getElementById(id);
-            el.classList.remove('hidden');
-            el.classList.add('flex');
-        }
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-        }
-        document.querySelectorAll('[data-close-modal]').forEach(btn => {
-            btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-        });
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-ZA";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
 
-        function openAddModal() {
-            document.getElementById('modalTitle').textContent = 'NEW BUSINESS ENTRY';
-            document.getElementById('entryForm').reset();
-            document.getElementById('entryId').value = '';
-            document.getElementById('entryPriority').value = currentTab === 'All' ? 'Daily' : currentTab;
-            openModal('entryModal');
-        }
+      const micBtn = document.getElementById("floatingMicBtn");
+      const pill = document.getElementById("voiceStatusPill");
 
-        function openEditModal(id) {
-            const lead = leads.find(l => l.id === id);
-            if (!lead) return;
-            document.getElementById('modalTitle').textContent = 'EDIT ENTRY';
-            document.getElementById('entryId').value = lead.id;
-            document.getElementById('entryTitle').value = lead.title || '';
-            document.getElementById('entryClient').value = lead.client || '';
-            document.getElementById('entryContact').value = lead.contact || '';
-            document.getElementById('entrySource').value = lead.source || 'Manual';
-            document.getElementById('entryPriority').value = lead.priority || 'Daily';
-            document.getElementById('entryStatus').value = lead.status || 'New';
-            document.getElementById('entryWaiting').value = lead.waitingFor || '';
-            document.getElementById('entryNotes').value = lead.notes || '';
-            openModal('entryModal');
-        }
+      micBtn.classList.add("listening-ring");
+      pill.textContent = "Listening...";
+      showToast('Say e.g. "Add a daily lead for John, Land Rover spacer, waiting on measurements, R2500"');
 
-        document.getElementById('entryForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('entryId').value;
-            const payload = {
-                title: document.getElementById('entryTitle').value.trim(),
-                client: document.getElementById('entryClient').value.trim(),
-                contact: document.getElementById('entryContact').value.trim(),
-                source: document.getElementById('entrySource').value,
-                priority: document.getElementById('entryPriority').value,
-                status: document.getElementById('entryStatus').value,
-                waitingFor: document.getElementById('entryWaiting').value.trim(),
-                notes: document.getElementById('entryNotes').value.trim()
-            };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        parseAndAddVoiceLead(transcript);
+      };
 
-            const btn = document.getElementById('saveEntryBtn');
-            btn.disabled = true;
-            try {
-                if (id) {
-                    await updateLeadInDb(id, payload);
-                    showToast(`Updated "${payload.title}"`, 'success');
-                } else {
-                    await createLeadInDb(payload);
-                    showToast(`Saved "${payload.title}" to Firestore`, 'success');
-                }
-                closeModal('entryModal');
-            } catch (err) {
-                showToast('Error saving entry: ' + err.message, 'warning');
-            } finally {
-                btn.disabled = false;
-            }
-        });
+      recognition.onerror = () => {
+        showToast("Could not hear clearly. Please try again.");
+      };
 
-        // Navigation & Filter bindings
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => setPriorityTab(btn.dataset.tab));
-        });
-        document.querySelectorAll('.mob-tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => setPriorityTab(btn.dataset.mobTab));
-        });
-        document.getElementById('statDailyCard').addEventListener('click', () => setPriorityTab('Daily'));
-        document.getElementById('searchInput').addEventListener('input', renderLeads);
-        document.getElementById('sourceFilter').addEventListener('change', renderLeads);
-        document.getElementById('headerAddBtn').addEventListener('click', openAddModal);
-        document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
-        document.getElementById('mobAddBtn').addEventListener('click', openAddModal);
-        document.getElementById('openRulesBtn').addEventListener('click', () => openModal('rulesModal'));
+      recognition.onend = () => {
+        micBtn.classList.remove("listening-ring");
+        pill.textContent = "Ready";
+      };
 
-        // Copy Firestore Rules
-        document.getElementById('copyRulesBtn').addEventListener('click', () => {
-            const text = document.getElementById('firestoreRulesCode').textContent;
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            showToast('Firestore Security Rules copied!', 'success');
-        });
+      recognition.start();
+    }
 
-        // ==================== VOICE ASSISTANT (WEB SPEECH API) ====================
-        function setupSpeech() {
-            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SR) return;
-            recognition = new SR();
-            recognition.lang = 'en-ZA';
-            recognition.interimResults = false;
-            recognition.onresult = (event) => {
-                const transcript = event.results[0][0].transcript;
-                document.getElementById('voiceStatus').textContent = `Heard: "${transcript}"`;
-                processVoiceCommand(transcript);
-            };
-            recognition.onerror = () => {
-                stopListeningUI();
-                document.getElementById('voiceStatus').textContent = 'Mic unavailable. Use text box below.';
-            };
-            recognition.onend = stopListeningUI;
-        }
+    function parseAndAddVoiceLead(transcript) {
+      const text = transcript.trim();
+      let priority = "Weekly";
+      if (/daily|urgent/i.test(text)) priority = "Daily";
+      else if (/monthly/i.test(text)) priority = "Monthly";
 
-        function stopListeningUI() {
-            isListening = false;
-            document.getElementById('micOrb').classList.remove('listening-ring', 'bg-cyan-electric/20');
-        }
+      const valueMatch = text.match(/r\s*(\d[\d\s,]*)/i) || text.match(/(\d{3,6})\s*rand/i);
+      const value = valueMatch ? Number(valueMatch[1].replace(/[\s,]/g, "")) : 0;
 
-        function speakReply(text) {
-            document.getElementById('voiceOutput').textContent = text;
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(text);
-                u.rate = 1.02;
-                window.speechSynthesis.speak(u);
-            }
-        }
+      const waitingMatch = text.match(/waiting\s+(?:on|for)\s+([^,.]+)/i);
+      const waitingFor = waitingMatch ? waitingMatch[1].trim() : "";
 
-        async function processVoiceCommand(rawText) {
-            const text = rawText.toLowerCase();
+      const clientMatch = text.match(/for\s+([a-zA-Z ]+?)(?:,|$|\s+waiting|\s+r\s*\d)/i);
+      const client = clientMatch ? clientMatch[1].trim() : "Voice Client";
 
-            // 1. Daily Briefing
-            if (text.includes('briefing') || text.includes('focus') || text.includes('today')) {
-                const daily = leads.filter(l => l.priority === 'Daily' && l.status !== 'Completed');
-                if (daily.length === 0) {
-                    speakReply('Your daily focus list is clear! No urgent items right now.');
-                    return;
-                }
-                const list = daily.map(l => l.title || l.client).join(', ');
-                speakReply(`You have ${daily.length} Daily Focus leads today: ${list}.`);
-                setPriorityTab('Daily');
-                return;
-            }
+      const parts = text.split(",").map(p => p.trim()).filter(Boolean);
+      let title = parts.length >= 2 ? parts[1] : text.replace(/add\s+(a\s+)?(daily|weekly|monthly)?\s*lead/i, "").trim();
+      if (!title) title = "Voice Captured Lead";
 
-            // 2. What am I waiting for?
-            if (text.includes('waiting') || text.includes('blocker') || text.includes('hold')) {
-                const blocked = leads.filter(l => l.status !== 'Completed' && l.waitingFor && l.waitingFor.trim() !== '');
-                if (blocked.length === 0) {
-                    speakReply('You are not waiting on anything right now.');
-                    return;
-                }
-                const summary = blocked.map(l => `${l.client}: ${l.waitingFor}`).join('. ');
-                speakReply(`You are waiting on ${blocked.length} items. ${summary}`);
-                return;
-            }
+      const newLead = {
+        id: "lead-" + Date.now(),
+        title: title.charAt(0).toUpperCase() + title.slice(1),
+        client: client.charAt(0).toUpperCase() + client.slice(1),
+        email: "",
+        phone: "",
+        source: "Voice",
+        priority,
+        status: waitingFor ? "Waiting" : "New",
+        value,
+        waitingFor,
+        notes: `Captured via Voice: "${text}"`,
+        createdAt: new Date().toISOString()
+      };
 
-            // 3. Add Entry
-            if (text.startsWith('add entry') || text.startsWith('add lead') || text.startsWith('new entry')) {
-                const desc = rawText.replace(/^(add entry|add lead|new entry)\s*/i, '').trim() || 'Voice captured lead';
-                await createLeadInDb({
-                    title: desc,
-                    client: 'Voice Entry',
-                    contact: 'Captured via AI Voice',
-                    source: 'Manual',
-                    priority: 'Daily',
-                    status: 'New',
-                    waitingFor: '',
-                    notes: desc
-                });
-                setPriorityTab('Daily');
-                speakReply(`Done! I added "${desc}" to your Daily Focus list in Firestore.`);
-                return;
-            }
+      leads.unshift(newLead);
+      persistLeads();
+      renderLeads();
+      showToast(`Added "${newLead.title}" (${formatRand(value)})`);
+    }
 
-            speakReply(`I heard "${rawText}". Try saying "Daily briefing", "What am I waiting for?", or "Add entry" followed by details.`);
-        }
+    // =========================================================
+    // RULES MODAL & TOAST
+    // =========================================================
+    function openRulesModal() {
+      const modal = document.getElementById("rulesModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
 
-        function openVoice() { openModal('voiceModal'); }
-        document.getElementById('openVoiceCardBtn').addEventListener('click', openVoice);
-        document.getElementById('fabMicBtn').addEventListener('click', openVoice);
-        document.getElementById('mobMicBtn').addEventListener('click', openVoice);
-        document.getElementById('closeVoiceBtn').addEventListener('click', () => {
-            if (recognition && isListening) recognition.stop();
-            window.speechSynthesis && window.speechSynthesis.cancel();
-        });
-        document.getElementById('micOrb').addEventListener('click', () => {
-            if (!recognition) {
-                document.getElementById('voiceStatus').textContent = 'Speech not supported in this browser. Type below!';
-                return;
-            }
-            if (isListening) {
-                recognition.stop();
-                stopListeningUI();
-            } else {
-                try {
-                    recognition.start();
-                    isListening = true;
-                    document.getElementById('micOrb').classList.add('listening-ring', 'bg-cyan-electric/20');
-                    document.getElementById('voiceStatus').textContent = 'Listening... speak now';
-                } catch (e) { stopListeningUI(); }
-            }
-        });
-        document.getElementById('voiceTextForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const inp = document.getElementById('voiceTextInput');
-            const val = inp.value.trim();
-            if (!val) return;
-            inp.value = '';
-            processVoiceCommand(val);
-        });
-        document.querySelectorAll('[data-voice-chip]').forEach(btn => {
-            btn.addEventListener('click', () => processVoiceCommand(btn.dataset.voiceChip));
-        });
+    function closeRulesModal() {
+      const modal = document.getElementById("rulesModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-        // Toast Helper
-        function showToast(message, type = 'info') {
-            const c = document.getElementById('toastContainer');
-            const styles = {
-                success: 'border-emerald-500/50 bg-carbon-850 text-emerald-300',
-                warning: 'border-amber-500/50 bg-carbon-850 text-amber-300',
-                info: 'border-cyan-electric/50 bg-carbon-850 text-cyan-electric'
-            };
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
-            el.textContent = message;
-            c.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
-        }
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 3200);
+    }
 
-        function escapeHtml(str) {
-            return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
-
-        setupSpeech();
-    </script>
+    // Init
+    loadLeads();
+    updateFilterStyles();
+    renderLeads();
+  </script>
 </body>
 </html>
