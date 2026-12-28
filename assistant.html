@@ -534,6 +534,29 @@
                     <label for="jarvisServerUrl" class="block font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 mb-1">Token Server URL <span class="text-slate-500 normal-case tracking-normal">(blank = same host)</span></label>
                     <input id="jarvisServerUrl" type="url" placeholder="https://your-tunnel-or-cloud-run-url" class="w-full px-2.5 py-2 bg-carbon-900 border border-carbon-600 rounded-lg text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-electric">
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="jarvisMicSelect" class="block font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 mb-1">Microphone Input</label>
+                        <select id="jarvisMicSelect" class="w-full px-2.5 py-2 bg-carbon-900 border border-carbon-600 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-cyan-electric">
+                            <option value="">System Default Mic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jarvisMicMode" class="block font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 mb-1">Mic Processing</label>
+                        <select id="jarvisMicMode" class="w-full px-2.5 py-2 bg-carbon-900 border border-carbon-600 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-cyan-electric">
+                            <option value="nahimic_safe">Clean / Bypass NS+AGC (Realtek Fix)</option>
+                            <option value="enhanced">Browser Enhanced (NS + AGC + EC)</option>
+                            <option value="pure_raw">Pure Raw (Headset Only, All Off)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label for="jarvisMicGain" class="font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 whitespace-nowrap">Mic Boost <span id="jarvisMicGainVal" class="text-white tabular-nums ml-1">1.5×</span></label>
+                    <input id="jarvisMicGain" type="range" min="1" max="5" step="0.25" value="1.5" class="flex-1 accent-cyan-400">
+                    <button type="button" id="jarvisTestMicBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-300 text-[11px] font-semibold whitespace-nowrap transition">
+                        <i class="fa-solid fa-ear-listen mr-1"></i>Test Mic (3s)
+                    </button>
+                </div>
                 <div class="flex items-center justify-between gap-3 pt-0.5">
                     <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
                         <input id="jarvisStrictAirlock" type="checkbox" class="accent-amber-400 w-4 h-4 rounded">
@@ -568,6 +591,15 @@
                         <span id="jarvisVoiceBadge" class="font-tech text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-carbon-900 border border-carbon-700 text-slate-400">EN-GB</span>
                     </div>
                     <p id="voiceStatus" class="text-xs text-slate-300 mt-1.5 text-center min-h-[1.25rem]">Tap the reactor core to establish a live two-way voice link.</p>
+                    <!-- Live Mic Input Level Meter + WebRTC Diagnostics -->
+                    <div id="jarvisMicMeterWrap" class="hidden flex items-center gap-2 mt-1.5" title="Live microphone level (RMS)">
+                        <span class="font-tech text-[10px] tracking-widest uppercase text-slate-400">MIC</span>
+                        <div class="w-36 h-1.5 rounded-full bg-carbon-900 border border-carbon-700 overflow-hidden">
+                            <div id="jarvisMicMeter" class="h-full w-0 bg-gradient-to-r from-cyan-electric to-emerald-400 transition-[width] duration-75"></div>
+                        </div>
+                        <span id="jarvisMicPct" class="font-tech text-[10px] text-cyan-electric/90 tabular-nums w-8 text-right">0%</span>
+                    </div>
+                    <p id="jarvisDiagLine" class="hidden font-tech text-[10px] tracking-wider text-slate-500 mt-1 tabular-nums"></p>
                 </div>
 
                 <!-- Airlock Safety Approval Card (hidden until a gated tool fires) -->
@@ -591,7 +623,7 @@
                 <div id="jarvisActivityBar" class="hidden flex-wrap gap-1.5"></div>
 
                 <!-- Two-Way Rolling Transcript -->
-                <div id="voiceOutput" class="bg-carbon-950/75 border border-cyan-electric/20 rounded-2xl p-3 text-left text-xs sm:text-[13px] text-slate-200 min-h-[104px] max-h-44 overflow-y-auto space-y-2" aria-live="polite">
+                <div id="voiceOutput" class="shrink-0 bg-carbon-950/75 border border-cyan-electric/20 rounded-2xl p-3 text-left text-xs sm:text-[13px] text-slate-200 min-h-[116px] max-h-48 overflow-y-auto space-y-2" aria-live="polite">
                     <div class="text-slate-400 text-xs leading-relaxed">
                         <span class="font-display text-[10px] tracking-widest text-cyan-electric uppercase block mb-0.5">J.A.R.V.I.S.</span>
                         Ready when you are, sir. Tap the core above and ask for your <span class="text-cyan-electric font-medium">daily briefing</span>, check <span class="text-cyan-electric font-medium">blockers</span>, or instruct me to <span class="text-cyan-electric font-medium">add or update a lead</span>.
@@ -624,8 +656,8 @@
                 </div>
             </div>
 
-            <!-- Hidden Remote WebRTC Audio Sink (playsinline required for iOS Safari) -->
-            <audio id="jarvisRemoteAudio" autoplay playsinline class="hidden"></audio>
+            <!-- Remote WebRTC Audio Sink (playsinline required for iOS Safari; keep out of display:none) -->
+            <audio id="jarvisRemoteAudio" autoplay playsinline class="sr-only"></audio>
         </div>
     </dialog>
 
@@ -1238,25 +1270,33 @@ service cloud.firestore {
             serverUrl: localStorage.getItem('fic_jarvis_server') || '',
             strictAirlock: localStorage.getItem('fic_jarvis_strict_airlock') === '1',
             sfxEnabled: localStorage.getItem('fic_jarvis_sfx') !== '0',
+            micDeviceId: localStorage.getItem('fic_jarvis_mic_id') || '',
+            micMode: localStorage.getItem('fic_jarvis_mic_mode') || 'nahimic_safe',
+            micGain: Number(localStorage.getItem('fic_jarvis_mic_gain') || '1.5'),
         };
 
         const jarvis = {
             state: 'standby', // standby | connecting | listening | speaking | thinking | airlock | error
             pc: null,
             dc: null,
+            rawMicStream: null,
             localStream: null,
+            micGainNode: null,
             remoteStream: null,
             audioCtx: null,
             micAnalyser: null,
             outAnalyser: null,
             micBins: null,
+            micTimeBuf: null,
             outBins: null,
             interactionId: null,
             authToken: null,
             muted: false,
             serverOnline: false,
+            testingMic: false,
             sessionStartedAt: 0,
             timerInterval: null,
+            statsInterval: null,
             rafId: null,
             transcriptMap: new Map(),
             pendingAirlock: null,
@@ -1270,9 +1310,18 @@ service cloud.firestore {
         const jarvisCanvas = document.getElementById('jarvisCanvas');
         const jarvisCtx = jarvisCanvas.getContext('2d');
         const jarvisRemoteAudio = document.getElementById('jarvisRemoteAudio');
+        const jarvisMicMeterWrap = document.getElementById('jarvisMicMeterWrap');
+        const jarvisMicMeter = document.getElementById('jarvisMicMeter');
+        const jarvisMicPct = document.getElementById('jarvisMicPct');
+        const jarvisDiagLine = document.getElementById('jarvisDiagLine');
         const jarvisVoiceSelect = document.getElementById('jarvisVoiceSelect');
         const jarvisModelSelect = document.getElementById('jarvisModelSelect');
         const jarvisServerUrlInput = document.getElementById('jarvisServerUrl');
+        const jarvisMicSelect = document.getElementById('jarvisMicSelect');
+        const jarvisMicMode = document.getElementById('jarvisMicMode');
+        const jarvisMicGain = document.getElementById('jarvisMicGain');
+        const jarvisMicGainVal = document.getElementById('jarvisMicGainVal');
+        const jarvisTestMicBtn = document.getElementById('jarvisTestMicBtn');
         const jarvisStrictAirlockInput = document.getElementById('jarvisStrictAirlock');
         const jarvisServerHint = document.getElementById('jarvisServerHint');
         const jarvisActivityBar = document.getElementById('jarvisActivityBar');
@@ -1319,7 +1368,135 @@ service cloud.firestore {
             jarvisModelSelect.value = jarvisPrefs.model;
             jarvisServerUrlInput.value = jarvisPrefs.serverUrl;
             jarvisStrictAirlockInput.checked = jarvisPrefs.strictAirlock;
+            jarvisMicMode.value = jarvisPrefs.micMode;
+            jarvisMicGain.value = String(jarvisPrefs.micGain);
+            jarvisMicGainVal.textContent = `${Number(jarvisPrefs.micGain).toFixed(2).replace(/\.00$/, '')}×`;
             updateSfxIcon();
+            refreshMicDeviceList();
+        }
+
+        function getMicConstraints() {
+            const audio = {};
+            if (jarvisPrefs.micDeviceId) {
+                audio.deviceId = { exact: jarvisPrefs.micDeviceId };
+            }
+            if (jarvisPrefs.micMode === 'enhanced') {
+                audio.echoCancellation = true;
+                audio.noiseSuppression = true;
+                audio.autoGainControl = true;
+            } else if (jarvisPrefs.micMode === 'pure_raw') {
+                audio.echoCancellation = false;
+                audio.noiseSuppression = false;
+                audio.autoGainControl = false;
+            } else {
+                // nahimic_safe: keep echo cancellation on, bypass Chrome's extra NS/AGC that fights Realtek/Nahimic
+                audio.echoCancellation = true;
+                audio.noiseSuppression = false;
+                audio.autoGainControl = false;
+            }
+            return { audio };
+        }
+
+        async function refreshMicDeviceList() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const inputs = devices.filter(d => d.kind === 'audioinput');
+                jarvisMicSelect.innerHTML = '<option value="">System Default Mic</option>' + inputs.map((d, i) =>
+                    `<option value="${escapeHtml(d.deviceId)}">${escapeHtml(d.label || `Microphone ${i + 1}`)}</option>`
+                ).join('');
+                if ([...jarvisMicSelect.options].some(o => o.value === jarvisPrefs.micDeviceId)) {
+                    jarvisMicSelect.value = jarvisPrefs.micDeviceId;
+                }
+            } catch {}
+        }
+
+        async function captureProcessedMicStream() {
+            let rawStream;
+            try {
+                rawStream = await navigator.mediaDevices.getUserMedia(getMicConstraints());
+            } catch (err) {
+                // If saved deviceId vanished, retry system default
+                if (jarvisPrefs.micDeviceId) {
+                    jarvisPrefs.micDeviceId = '';
+                    localStorage.removeItem('fic_jarvis_mic_id');
+                    rawStream = await navigator.mediaDevices.getUserMedia(getMicConstraints());
+                } else {
+                    throw err;
+                }
+            }
+            await refreshMicDeviceList();
+            const ctx = ensureAudioCtx();
+            if (!ctx) {
+                return { rawStream, outStream: rawStream, gainNode: null, analyser: null };
+            }
+            const src = ctx.createMediaStreamSource(rawStream);
+            const gainNode = ctx.createGain();
+            gainNode.gain.value = Number(jarvisPrefs.micGain) || 1.5;
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.78;
+            const dest = ctx.createMediaStreamDestination();
+            src.connect(gainNode);
+            gainNode.connect(analyser);
+            gainNode.connect(dest);
+            return { rawStream, outStream: dest.stream, gainNode, analyser };
+        }
+
+        async function runMicLoopbackTest() {
+            if (jarvis.testingMic) return;
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Microphone requires HTTPS or localhost.', 'warning');
+                return;
+            }
+            if (jarvis.pc) {
+                showToast('End the live call first, then test your mic.', 'info');
+                return;
+            }
+            jarvis.testingMic = true;
+            jarvisTestMicBtn.disabled = true;
+            jarvisTestMicBtn.innerHTML = '<i class="fa-solid fa-circle text-rose-400 animate-pulse mr-1"></i>Recording 3s...';
+            let testBundle = null;
+            try {
+                testBundle = await captureProcessedMicStream();
+                jarvis.micAnalyser = testBundle.analyser;
+                jarvis.micBins = new Uint8Array(testBundle.analyser.frequencyBinCount);
+                jarvis.micTimeBuf = new Uint8Array(testBundle.analyser.fftSize);
+                const recorder = new MediaRecorder(testBundle.outStream);
+                const chunks = [];
+                recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+                await new Promise((resolve, reject) => {
+                    recorder.onstop = resolve;
+                    recorder.onerror = reject;
+                    recorder.start();
+                    setTimeout(() => { if (recorder.state !== 'inactive') recorder.stop(); }, 3000);
+                });
+                const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+                const url = URL.createObjectURL(blob);
+                const audio = new Audio(url);
+                jarvisTestMicBtn.innerHTML = '<i class="fa-solid fa-volume-high mr-1"></i>Playing back...';
+                setJarvisState('standby', 'Playing back what J.A.R.V.I.S. hears from your mic...');
+                audio.onended = () => URL.revokeObjectURL(url);
+                await audio.play().catch(() => {});
+                await new Promise(r => setTimeout(r, 3200));
+                setJarvisState('standby', 'Mic test complete. Adjust Mic Boost or Processing if quiet/noisy.');
+            } catch (err) {
+                showToast('Mic test failed: ' + (err.message || err), 'warning');
+                setJarvisState('error', 'Mic test failed: ' + (err.message || err));
+            } finally {
+                if (testBundle) {
+                    testBundle.rawStream.getTracks().forEach(t => t.stop());
+                    testBundle.outStream.getTracks().forEach(t => t.stop());
+                }
+                if (!jarvis.pc) {
+                    jarvis.micAnalyser = null;
+                    jarvis.micBins = null;
+                    jarvis.micTimeBuf = null;
+                }
+                jarvis.testingMic = false;
+                jarvisTestMicBtn.disabled = false;
+                jarvisTestMicBtn.innerHTML = '<i class="fa-solid fa-ear-listen mr-1"></i>Test Mic (3s)';
+            }
         }
 
         function updateSfxIcon() {
@@ -1411,6 +1588,17 @@ service cloud.firestore {
             return Math.min(1, sum / (count * 135));
         }
 
+        function sampleMicRms(analyser, buf) {
+            if (!analyser || !buf) return 0;
+            analyser.getByteTimeDomainData(buf);
+            let sq = 0;
+            for (let i = 0; i < buf.length; i++) {
+                const v = (buf[i] - 128) / 128;
+                sq += v * v;
+            }
+            return Math.min(1, Math.sqrt(sq / buf.length) * 3.0);
+        }
+
         function startJarvisCanvasLoop() {
             if (jarvis.rafId !== null) return;
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1432,7 +1620,21 @@ service cloud.firestore {
                 const time = reduced ? 0 : t * 0.001;
 
                 const micLevel = jarvis.muted ? 0 : sampleLevel(jarvis.micAnalyser, jarvis.micBins);
+                const micRms = jarvis.muted ? 0 : sampleMicRms(jarvis.micAnalyser, jarvis.micTimeBuf);
                 const outLevel = sampleLevel(jarvis.outAnalyser, jarvis.outBins);
+                if (jarvis.micAnalyser) {
+                    const pct = Math.min(100, Math.round(micRms * 100));
+                    jarvisMicMeterWrap.classList.remove('hidden');
+                    jarvisMicMeter.style.width = `${pct}%`;
+                    jarvisMicPct.textContent = `${pct}%`;
+                    jarvisMicMeter.className = pct > 88
+                        ? 'h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-[width] duration-75'
+                        : 'h-full bg-gradient-to-r from-cyan-electric to-emerald-400 transition-[width] duration-75';
+                } else {
+                    jarvisMicMeterWrap.classList.add('hidden');
+                    jarvisMicMeter.style.width = '0%';
+                    jarvisMicPct.textContent = '0%';
+                }
                 const activeEnergy = jarvis.state === 'speaking'
                     ? Math.max(outLevel, 0.22)
                     : jarvis.state === 'listening'
@@ -1620,17 +1822,20 @@ service cloud.firestore {
                 jarvisVoiceOutput.innerHTML = '';
                 jarvisVoiceOutput.dataset.started = '1';
             }
-            let el = key ? jarvis.transcriptMap.get(key) : null;
-            if (!el) {
-                el = document.createElement('div');
-                el.className = source === 'user'
+            let entry = key ? jarvis.transcriptMap.get(key) : null;
+            if (!entry) {
+                const el = document.createElement('div');
+                const resolvedSource = source === 'user' ? 'user' : 'model';
+                el.className = resolvedSource === 'user'
                     ? 'ml-6 rounded-xl bg-carbon-800 border border-carbon-700 px-3 py-2 text-right'
                     : 'mr-4 rounded-xl bg-cyan-electric/10 border border-cyan-electric/25 px-3 py-2';
-                el.innerHTML = `<span class="font-display text-[9px] tracking-[0.16em] uppercase block mb-0.5 ${source === 'user' ? 'text-slate-400' : 'text-cyan-electric'}">${source === 'user' ? 'YOU' : 'J.A.R.V.I.S.'}</span><span class="jarvis-bubble-text text-slate-100 leading-relaxed"></span>`;
+                el.innerHTML = `<span class="font-display text-[9px] tracking-[0.16em] uppercase block mb-0.5 ${resolvedSource === 'user' ? 'text-slate-400' : 'text-cyan-electric'}">${resolvedSource === 'user' ? 'YOU' : 'J.A.R.V.I.S.'}</span><span class="jarvis-bubble-text text-slate-100 leading-relaxed"></span>`;
                 jarvisVoiceOutput.appendChild(el);
-                if (key) jarvis.transcriptMap.set(key, el);
+                entry = { source: resolvedSource, el, text: '' };
+                if (key) jarvis.transcriptMap.set(key, entry);
             }
-            el.querySelector('.jarvis-bubble-text').textContent = text;
+            entry.text = text;
+            entry.el.querySelector('.jarvis-bubble-text').textContent = text;
             jarvisVoiceOutput.scrollTop = jarvisVoiceOutput.scrollHeight;
         }
 
@@ -1825,15 +2030,39 @@ service cloud.firestore {
             return false;
         }
 
-        function handleServerEvent(raw) {
+        async function handleServerEvent(raw) {
+            let textPayload = '';
+            try {
+                if (typeof raw === 'string') {
+                    textPayload = raw;
+                } else if (raw instanceof ArrayBuffer) {
+                    textPayload = new TextDecoder().decode(raw);
+                } else if (raw && typeof raw.text === 'function') {
+                    textPayload = await raw.text();
+                } else if (ArrayBuffer.isView(raw)) {
+                    textPayload = new TextDecoder().decode(raw);
+                } else {
+                    return;
+                }
+            } catch {
+                return;
+            }
             let ev;
-            try { ev = JSON.parse(raw); } catch { return; }
+            try { ev = JSON.parse(textPayload); } catch { return; }
             jarvis.lastEventTs = performance.now();
 
             switch (ev.event_type) {
                 case 'interaction.connected':
                     setJarvisState('listening', 'Link established. Speak naturally, sir.');
                     playHudChime('powerup');
+                    if (jarvisPrefs.model === 'gemini-live-1' && !jarvis.greetedOnce) {
+                        jarvis.greetedOnce = true;
+                        sendDataChannelEvent({
+                            event_type: 'input',
+                            content: [{ type: 'text', text: 'Give a crisp one-sentence British greeting confirming J.A.R.V.I.S. is online for Forged in Carbon and ask how you can help.' }],
+                            mode: 'immediate',
+                        });
+                    }
                     break;
                 case 'interaction.status_update':
                     if (ev.status === 'idle' && jarvis.state === 'thinking') {
@@ -1844,18 +2073,45 @@ service cloud.firestore {
                         setJarvisState('error', 'Live session reported a failure.');
                     }
                     break;
-                case 'output.transcript.start':
-                case 'output.transcript.delta':
-                case 'output.transcript.stop': {
-                    const key = `${ev.source || 'model'}:${ev.transcript_id || 'default'}`;
-                    const prev = jarvis.transcriptMap.get(key);
-                    const prevText = prev ? prev.querySelector('.jarvis-bubble-text').textContent : '';
+                case 'output.transcript.start': {
+                    const key = ev.transcript_id || `tr_${Date.now()}`;
+                    const src = ev.source === 'user' ? 'user' : 'model';
+                    jarvis.transcriptMap.set(key, {
+                        source: src,
+                        el: null,
+                        text: ev.text || '',
+                    });
+                    if (ev.text) {
+                        const existing = jarvis.transcriptMap.get(key);
+                        jarvis.transcriptMap.delete(key);
+                        appendTranscriptBubble(src, ev.text, key);
+                        if (existing && !jarvis.transcriptMap.has(key)) jarvis.transcriptMap.set(key, existing);
+                    }
+                    break;
+                }
+                case 'output.transcript.delta': {
+                    const key = ev.transcript_id || 'default';
+                    const entry = jarvis.transcriptMap.get(key);
+                    const src = ev.source || entry?.source || 'model';
+                    const prevText = entry?.text || '';
                     const incoming = ev.text || '';
-                    const nextText = ev.event_type === 'output.transcript.delta'
-                        ? (ev.transcription_type === 'interim' ? incoming : prevText + incoming)
-                        : (incoming || prevText);
+                    const nextText = ev.transcription_type === 'interim' ? incoming : prevText + incoming;
+                    if (!entry || !entry.el) {
+                        jarvis.transcriptMap.delete(key);
+                    }
                     if (nextText) {
-                        appendTranscriptBubble(ev.source === 'user' ? 'user' : 'model', nextText, key);
+                        appendTranscriptBubble(src, nextText, key);
+                    }
+                    break;
+                }
+                case 'output.transcript.stop': {
+                    const key = ev.transcript_id || 'default';
+                    const entry = jarvis.transcriptMap.get(key);
+                    const src = ev.source || entry?.source || 'model';
+                    const finalText = ev.text || entry?.text || '';
+                    if (finalText) {
+                        if (!entry || !entry.el) jarvis.transcriptMap.delete(key);
+                        appendTranscriptBubble(src, finalText, key);
                     }
                     break;
                 }
@@ -1891,11 +2147,27 @@ service cloud.firestore {
             jarvis.sessionStartedAt = Date.now();
             jarvisTimerEl.classList.remove('hidden');
             jarvisTimerEl.textContent = '00:00';
+            jarvisDiagLine.classList.remove('hidden');
+            jarvisDiagLine.textContent = 'ICE: checking · DC: opening · TX: 0 · RX: 0';
             jarvis.timerInterval = setInterval(() => {
                 const secs = Math.floor((Date.now() - jarvis.sessionStartedAt) / 1000);
                 const mm = String(Math.floor(secs / 60)).padStart(2, '0');
                 const ss = String(secs % 60).padStart(2, '0');
                 jarvisTimerEl.textContent = `${mm}:${ss}`;
+            }, 1000);
+            jarvis.statsInterval = setInterval(async () => {
+                if (!jarvis.pc) return;
+                try {
+                    const stats = await jarvis.pc.getStats();
+                    let tx = 0, rx = 0;
+                    stats.forEach((s) => {
+                        if (s.type === 'outbound-rtp' && s.kind === 'audio') tx = s.packetsSent || 0;
+                        if (s.type === 'inbound-rtp' && s.kind === 'audio') rx = s.packetsReceived || 0;
+                    });
+                    const ice = jarvis.pc.iceConnectionState || '?';
+                    const dcState = jarvis.dc ? jarvis.dc.readyState : 'none';
+                    jarvisDiagLine.textContent = `ICE: ${ice} · DC: ${dcState} · TX: ${tx} pkts · RX: ${rx} pkts`;
+                } catch {}
             }, 1000);
         }
 
@@ -1904,7 +2176,12 @@ service cloud.firestore {
                 clearInterval(jarvis.timerInterval);
                 jarvis.timerInterval = null;
             }
+            if (jarvis.statsInterval) {
+                clearInterval(jarvis.statsInterval);
+                jarvis.statsInterval = null;
+            }
             jarvisTimerEl.classList.add('hidden');
+            jarvisDiagLine.classList.add('hidden');
         }
 
         function waitForIceGathering(pc, timeoutMs = 2500) {
@@ -1933,20 +2210,56 @@ service cloud.firestore {
             });
             jarvis.pc = pc;
 
+            const attachDataChannel = (channel) => {
+                if (!channel) return;
+                jarvis.dc = channel;
+                channel.binaryType = 'arraybuffer';
+                channel.onopen = () => {
+                    if (jarvis.state === 'connecting') {
+                        setJarvisState('listening', 'J.A.R.V.I.S. online. Speaking greeting...');
+                        playHudChime('powerup');
+                    }
+                    if (jarvisPrefs.model === 'gemini-live-1' && !jarvis.greetedOnce) {
+                        jarvis.greetedOnce = true;
+                        setTimeout(() => {
+                            if (jarvis.dc && jarvis.dc.readyState === 'open') {
+                                sendDataChannelEvent({
+                                    event_type: 'input',
+                                    content: [{ type: 'text', text: 'Give a crisp one-sentence British greeting confirming J.A.R.V.I.S. is online for Forged in Carbon and ask how you can help.' }],
+                                    mode: 'immediate',
+                                });
+                            }
+                        }, 150);
+                    }
+                };
+                channel.onmessage = (e) => handleServerEvent(e.data);
+                channel.onerror = () => {
+                    if (!jarvis.manualClose) {
+                        setJarvisState('error', 'WebRTC data channel error.');
+                    }
+                };
+                channel.onclose = () => {
+                    if (!jarvis.manualClose && jarvis.state !== 'standby' && jarvis.state !== 'error') {
+                        setJarvisState('standby', 'Voice channel closed.');
+                    }
+                };
+            };
+
             const dc = pc.createDataChannel('events');
-            jarvis.dc = dc;
-            dc.onopen = () => {
-                if (jarvis.state === 'connecting') {
-                    setJarvisState('listening', 'J.A.R.V.I.S. online. How may I assist you, sir?');
-                    playHudChime('powerup');
+            attachDataChannel(dc);
+            pc.addEventListener('datachannel', (ev) => {
+                if (ev.channel && (!ev.channel.label || ev.channel.label === 'events')) {
+                    attachDataChannel(ev.channel);
                 }
-            };
-            dc.onmessage = (e) => handleServerEvent(e.data);
-            dc.onclose = () => {
-                if (!jarvis.manualClose && jarvis.state !== 'standby' && jarvis.state !== 'error') {
-                    setJarvisState('standby', 'Voice channel closed.');
+            });
+            pc.addEventListener('connectionstatechange', () => {
+                if (jarvis.manualClose) return;
+                if (pc.connectionState === 'failed') {
+                    setJarvisState('error', 'WebRTC peer connection failed. Check firewall/network or tap RETRY.');
+                } else if (pc.connectionState === 'disconnected') {
+                    addActivityChip('Network interrupted', 'amber');
                 }
-            };
+            });
 
             pc.ontrack = (event) => {
                 const stream = event.streams[0] || new MediaStream([event.track]);
@@ -2025,23 +2338,15 @@ service cloud.firestore {
             }
 
             try {
-                // 1. Capture microphone
-                jarvis.localStream = await navigator.mediaDevices.getUserMedia({
-                    audio: {
-                        echoCancellation: true,
-                        noiseSuppression: true,
-                        autoGainControl: true,
-                    },
-                });
-                const ctx = ensureAudioCtx();
-                if (ctx) {
-                    const micSrc = ctx.createMediaStreamSource(jarvis.localStream);
-                    const micAnalyser = ctx.createAnalyser();
-                    micAnalyser.fftSize = 256;
-                    micAnalyser.smoothingTimeConstant = 0.78;
-                    micSrc.connect(micAnalyser);
-                    jarvis.micAnalyser = micAnalyser;
-                    jarvis.micBins = new Uint8Array(micAnalyser.frequencyBinCount);
+                // 1. Capture microphone with selectable processing & Web Audio GainNode boost
+                const micBundle = await captureProcessedMicStream();
+                jarvis.rawMicStream = micBundle.rawStream;
+                jarvis.localStream = micBundle.outStream;
+                jarvis.micGainNode = micBundle.gainNode;
+                if (micBundle.analyser) {
+                    jarvis.micAnalyser = micBundle.analyser;
+                    jarvis.micBins = new Uint8Array(micBundle.analyser.frequencyBinCount);
+                    jarvis.micTimeBuf = new Uint8Array(micBundle.analyser.fftSize);
                 }
 
                 // 2. Request ephemeral Live Interaction + auth token from local/remote backend
@@ -2064,6 +2369,7 @@ service cloud.firestore {
 
                 jarvis.interactionId = data.interactionId;
                 jarvis.authToken = data.authToken;
+                jarvis.greetedOnce = false;
                 jarvis.muted = false;
                 jarvisMuteBtn.disabled = false;
                 jarvisEndBtn.disabled = false;
@@ -2102,15 +2408,21 @@ service cloud.firestore {
                 try { jarvis.pc.close(); } catch {}
                 jarvis.pc = null;
             }
+            if (jarvis.rawMicStream) {
+                for (const track of jarvis.rawMicStream.getTracks()) track.stop();
+                jarvis.rawMicStream = null;
+            }
             if (jarvis.localStream) {
                 for (const track of jarvis.localStream.getTracks()) track.stop();
                 jarvis.localStream = null;
             }
+            jarvis.micGainNode = null;
             jarvisRemoteAudio.srcObject = null;
             jarvis.remoteStream = null;
             jarvis.micAnalyser = null;
             jarvis.outAnalyser = null;
             jarvis.micBins = null;
+            jarvis.micTimeBuf = null;
             jarvis.outBins = null;
             jarvis.muted = false;
             jarvisMuteBtn.disabled = true;
@@ -2127,10 +2439,16 @@ service cloud.firestore {
         }
 
         function toggleMute() {
-            if (!jarvis.localStream) return;
+            if (!jarvis.localStream && !jarvis.rawMicStream) return;
             jarvis.muted = !jarvis.muted;
-            for (const track of jarvis.localStream.getAudioTracks()) {
-                track.enabled = !jarvis.muted;
+            if (jarvis.rawMicStream) {
+                for (const track of jarvis.rawMicStream.getAudioTracks()) track.enabled = !jarvis.muted;
+            }
+            if (jarvis.localStream) {
+                for (const track of jarvis.localStream.getAudioTracks()) track.enabled = !jarvis.muted;
+            }
+            if (jarvis.micGainNode) {
+                jarvis.micGainNode.gain.value = jarvis.muted ? 0 : (Number(jarvisPrefs.micGain) || 1.5);
             }
             jarvisMuteBtn.innerHTML = jarvis.muted
                 ? '<i class="fa-solid fa-microphone-slash text-rose-400"></i><span class="text-rose-300">Unmute</span>'
@@ -2282,6 +2600,25 @@ service cloud.firestore {
             localStorage.setItem('fic_jarvis_strict_airlock', jarvisPrefs.strictAirlock ? '1' : '0');
             showToast(jarvisPrefs.strictAirlock ? 'Strict Airlock engaged.' : 'Standard Airlock active.', 'info');
         });
+        jarvisMicSelect.addEventListener('change', () => {
+            jarvisPrefs.micDeviceId = jarvisMicSelect.value;
+            localStorage.setItem('fic_jarvis_mic_id', jarvisPrefs.micDeviceId);
+            showToast('Microphone updated — applies on next link.', 'info');
+        });
+        jarvisMicMode.addEventListener('change', () => {
+            jarvisPrefs.micMode = jarvisMicMode.value;
+            localStorage.setItem('fic_jarvis_mic_mode', jarvisPrefs.micMode);
+            showToast('Mic processing updated — applies on next link.', 'info');
+        });
+        jarvisMicGain.addEventListener('input', () => {
+            jarvisPrefs.micGain = Number(jarvisMicGain.value);
+            jarvisMicGainVal.textContent = `${jarvisPrefs.micGain.toFixed(2).replace(/\.00$/, '')}×`;
+            localStorage.setItem('fic_jarvis_mic_gain', String(jarvisPrefs.micGain));
+            if (jarvis.micGainNode && !jarvis.muted) {
+                jarvis.micGainNode.gain.value = jarvisPrefs.micGain;
+            }
+        });
+        jarvisTestMicBtn.addEventListener('click', runMicLoopbackTest);
         document.getElementById('jarvisTestServerBtn').addEventListener('click', checkJarvisServer);
         document.getElementById('voiceTextForm').addEventListener('submit', (e) => {
             e.preventDefault();
