@@ -1,1128 +1,2322 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070a0f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Forged in Carbon | AI Business Assistant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Forged in Carbon | AI Business Assistant</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Rajdhani & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Orbitron & Rajdhani -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Orbitron', 'sans-serif'],
-            sans: ['Rajdhani', 'sans-serif'],
-          },
-          colors: {
-            cyan: {
-              400: '#33f3ff',
-              500: '#00f0ff',
-              600: '#00c4d1',
-            },
-            carbon: {
-              950: '#06090e',
-              900: '#0b1017',
-              800: '#121923',
-              700: '#1b2635',
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        carbon: {
+                            950: '#07090d',
+                            900: '#0b0d10',
+                            850: '#0f1217',
+                            800: '#12151a',
+                            700: '#1c222b',
+                            600: '#28313e',
+                        },
+                        cyan: {
+                            electric: '#00e5ff',
+                            glow: '#00b8cc',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                    }
+                }
             }
-          }
         }
-      }
-    };
-  </script>
+    </script>
 
-  <style>
-    /* Carbon Fiber Micro-Texture Background */
-    body {
-      background-color: #06090e;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 90%, rgba(0, 240, 255, 0.06), transparent 35%),
-        linear-gradient(27deg, #0b1017 5px, transparent 5px),
-        linear-gradient(207deg, #0b1017 5px, transparent 5px),
-        linear-gradient(27deg, #101620 5px, transparent 5px),
-        linear-gradient(207deg, #101620 5px, transparent 5px),
-        linear-gradient(90deg, #080c12 10px, transparent 10px),
-        linear-gradient(#090d14 25%, #070a0f 25%, #070a0f 50%, transparent 50%, transparent 75%, #0d131c 75%, #0d131c);
-      background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
-      background-position: 0 0, 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
-      color: #e6f1f5;
-      font-family: 'Rajdhani', sans-serif;
-      min-height: 100vh;
-    }
+    <style>
+        /* Subtle Carbon Fiber Weave Background */
+        body {
+            background-color: #0b0d10;
+            background-image: 
+                radial-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 0),
+                linear-gradient(45deg, rgba(255,255,255,0.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.018) 75%, rgba(255,255,255,0.018)), 
+                linear-gradient(45deg, rgba(255,255,255,0.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.018) 75%, rgba(255,255,255,0.018));
+            background-size: 40px 40px, 12px 12px, 12px 12px;
+            background-position: 0 0, 0 0, 6px 6px;
+            color: #e2e8f0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .glass-panel {
-      background: rgba(11, 16, 23, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0d10; }
+        ::-webkit-scrollbar-thumb { background: #28313e; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
 
-    .cyan-glow {
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
-    }
+        /* Electric Cyan Glows */
+        .cyan-glow { box-shadow: 0 0 20px rgba(0, 229, 255, 0.22); }
+        .cyan-glow-strong { box-shadow: 0 0 26px rgba(0, 229, 255, 0.45); }
+        .card-hover:hover {
+            border-color: rgba(0, 229, 255, 0.45);
+            box-shadow: 0 8px 30px -10px rgba(0, 229, 255, 0.14);
+        }
 
-    .amber-glow {
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
-    }
+        /* Voice Assistant Pulse */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.85; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+        .listening-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #00e5ff;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
 
-    @keyframes pulse-ring {
-      0% { transform: scale(0.92); opacity: 0.9; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
-    }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .listening-ring::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 9999px;
-      border: 2px solid #00f0ff;
-      animation: pulse-ring 1.3s ease-out infinite;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #06090e; }
-    ::-webkit-scrollbar-thumb { background: #1f2d40; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
-  </style>
+        /* Native <dialog> J.A.R.V.I.S. HUD Shell */
+        dialog.jarvis-dialog {
+            padding: 0;
+            border: none;
+            background: transparent;
+            max-width: min(96vw, 540px);
+            width: 100%;
+            color: #e2e8f0;
+            overflow: visible;
+        }
+        dialog.jarvis-dialog[open] {
+            display: flex;
+            flex-direction: column;
+        }
+        dialog.jarvis-dialog:modal {
+            overscroll-behavior: contain;
+        }
+        dialog.jarvis-dialog::backdrop {
+            background: radial-gradient(circle at center, rgba(0, 40, 56, 0.78) 0%, rgba(3, 6, 11, 0.94) 75%);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            dialog.jarvis-dialog[open] .jarvis-panel {
+                animation: jarvis-materialize 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+        }
+        @keyframes jarvis-materialize {
+            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .jarvis-panel {
+            background: linear-gradient(165deg, rgba(10, 17, 26, 0.97) 0%, rgba(6, 10, 16, 0.98) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.42);
+            box-shadow:
+                0 0 0 1px rgba(0, 229, 255, 0.08) inset,
+                0 0 42px rgba(0, 229, 255, 0.16),
+                0 28px 60px rgba(0, 0, 0, 0.75);
+            max-height: 92dvh;
+        }
+        .jarvis-panel.state-airlock {
+            border-color: rgba(245, 158, 11, 0.75);
+            box-shadow:
+                0 0 0 1px rgba(245, 158, 11, 0.14) inset,
+                0 0 48px rgba(245, 158, 11, 0.22),
+                0 28px 60px rgba(0, 0, 0, 0.75);
+        }
+        .jarvis-hud-grid {
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .jarvis-corner::before,
+        .jarvis-corner::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            border-color: rgba(0, 229, 255, 0.7);
+        }
+        .jarvis-corner-tl::before { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 6px; }
+        .jarvis-corner-tl::after { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 6px; }
+        .jarvis-corner-bl::before { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 6px; }
+        .jarvis-corner-bl::after { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 6px; }
+        .jarvis-orb-btn:focus-visible {
+            outline: 2px solid #00e5ff;
+            outline-offset: 4px;
+        }
+    </style>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:text-black pb-24">
+<body class="min-h-screen flex flex-col selection:bg-cyan-electric selection:text-carbon-950">
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-carbon-800 border border-cyan-500/40 flex items-center justify-center cyan-glow shrink-0">
-          <!-- Inline SVG Carbon Layers Icon -->
-          <svg class="w-6 h-6 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 12 12 17 22 12"></polyline>
-            <polyline points="2 17 12 22 22 17"></polyline>
-          </svg>
-        </div>
-        <div>
-          <h1 class="font-display text-sm sm:text-base font-bold tracking-wider text-white leading-tight">
-            FORGED IN <span class="text-cyan-500">CARBON</span>
-          </h1>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-widest uppercase">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-emerald-400" id="syncStatusText">Firestore Live Sync</span>
-          </div>
-        </div>
-      </div>
+    <!-- ==================== AUTH / LOGIN GATE ==================== -->
+    <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-carbon-950/95 backdrop-blur-md">
+        <div class="w-full max-w-md bg-carbon-800 border border-carbon-600 rounded-3xl p-8 text-center shadow-2xl cyan-glow relative overflow-hidden">
+            <!-- Top accent line -->
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-electric to-transparent"></div>
 
-      <!-- Actions & Auth Badge -->
-      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-        <button onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-xs sm:text-sm font-semibold text-slate-300 hover:text-cyan-400 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span class="hidden sm:inline">Rules &amp; Setup</span>
+            <!-- Brand Logo -->
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-carbon-900 border border-cyan-electric/50 flex items-center justify-center cyan-glow">
+                <svg class="w-9 h-9 text-cyan-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+
+            <h1 class="font-display font-bold text-xl tracking-wider text-white">FORGED IN <span class="text-cyan-electric">CARBON</span></h1>
+            <p class="font-tech text-xs text-slate-400 tracking-[0.2em] uppercase mt-1 mb-6">fic-3d.co.za &bull; AI Lead Assistant</p>
+
+            <!-- Status / Error Message Box -->
+            <div id="authMessage" class="hidden mb-5 p-3 rounded-xl border text-xs text-left leading-relaxed"></div>
+
+            <!-- Primary Google Sign-In Button -->
+            <button id="googleSignInBtn" class="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition shadow-lg active:scale-[0.98]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span>Sign in with Google</span>
+            </button>
+
+            <!-- Unauthorized Account Sign Out Button -->
+            <button id="unauthorizedSignOutBtn" class="hidden mt-3 w-full px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">
+                Sign out and switch Google account
+            </button>
+
+            <p class="text-[11px] text-slate-500 mt-5">
+                <i class="fa-solid fa-lock mr-1 text-cyan-electric/70"></i>
+                Restricted to authorized <span class="text-slate-400">fic-3d.co.za</span> accounts.
+            </p>
+
+            <!-- Collapsible Preview / Offline Demo Fallback -->
+            <div class="mt-6 pt-4 border-t border-carbon-700/80">
+                <button id="togglePreviewLink" class="text-[11px] text-slate-400 hover:text-cyan-electric transition flex items-center justify-center gap-1 mx-auto">
+                    <span>Preview Mode (Offline Demo)</span>
+                    <i class="fa-solid fa-chevron-down text-[9px]" id="previewChevron"></i>
+                </button>
+                <div id="previewPanel" class="hidden mt-3 p-3 rounded-xl bg-carbon-900 border border-carbon-700 text-left">
+                    <p class="text-[11px] text-slate-400 mb-2.5">Previewing locally before uploading to <code class="text-cyan-electric">fic-3d.co.za</code>? Launch with sample local data (won't affect your live Firestore database).</p>
+                    <button id="enterDemoBtn" class="w-full py-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-cyan-electric/40 text-cyan-electric text-xs font-semibold transition">
+                        Enter Offline Demo Mode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+    <div id="appShell" class="hidden flex-1 flex flex-col pb-24 md:pb-8">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 bg-carbon-900/90 backdrop-blur-md border-b border-carbon-700/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <!-- Brand -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-carbon-800 border border-cyan-electric/40 flex items-center justify-center cyan-glow shrink-0">
+                        <svg class="w-5 h-5 text-cyan-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight truncate">
+                        <h1 class="font-display font-bold text-xs sm:text-sm tracking-wider text-white">FORGED IN <span class="text-cyan-electric">CARBON</span></h1>
+                        <div class="flex items-center gap-1.5">
+                            <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <p id="syncStatusText" class="font-tech text-[11px] text-slate-400 tracking-widest uppercase truncate">Cloud Sync Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Rules, Add Entry, User Profile -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="openRulesBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 text-xs font-medium text-slate-300 transition active:scale-95" title="Setup & Firestore Rules">
+                        <i class="fa-solid fa-shield-halved text-cyan-electric"></i>
+                        <span class="hidden lg:inline">Rules & Setup</span>
+                    </button>
+                    <button id="headerAddBtn" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-electric hover:bg-cyan-glow text-carbon-950 font-semibold text-xs sm:text-sm transition cyan-glow active:scale-95">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Add Entry</span>
+                    </button>
+
+                    <!-- User Profile & Sign Out -->
+                    <div class="flex items-center gap-2 pl-2 ml-1 border-l border-carbon-700">
+                        <img id="userAvatar" src="" alt="User" class="hidden sm:block w-8 h-8 rounded-full border border-cyan-electric/40 object-cover bg-carbon-800">
+                        <div class="hidden xl:flex flex-col leading-none">
+                            <span id="userEmailLabel" class="text-[11px] font-medium text-slate-200 max-w-[140px] truncate"></span>
+                            <span class="text-[10px] text-cyan-electric/80 font-tech uppercase">Authorized</span>
+                        </div>
+                        <button id="signOutBtn" class="p-2 rounded-xl bg-carbon-800 hover:bg-rose-500/20 border border-carbon-600 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 transition" title="Sign Out">
+                            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+            <!-- KPI Stats & Voice Assistant Card -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
+                        <span>Active Leads</span>
+                        <i class="fa-solid fa-layer-group text-cyan-electric/70"></i>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="statActive" class="font-display text-2xl sm:text-3xl font-bold text-white">0</span>
+                        <span class="text-xs text-slate-400">open</span>
+                    </div>
+                </div>
+
+                <div id="statDailyCard" class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 flex flex-col justify-between cursor-pointer hover:border-cyan-electric/40 transition">
+                    <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
+                        <span>Daily Focus</span>
+                        <i class="fa-solid fa-bolt text-cyan-electric"></i>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="statDaily" class="font-display text-2xl sm:text-3xl font-bold text-cyan-electric">0</span>
+                        <span class="text-xs text-slate-400">urgent</span>
+                    </div>
+                </div>
+
+                <div class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
+                        <span>Waiting On</span>
+                        <i class="fa-solid fa-hourglass-half text-amber-400"></i>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="statWaiting" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">blockers</span>
+                    </div>
+                </div>
+
+                <!-- Voice Assistant Launch Button -->
+                <button id="openVoiceCardBtn" class="group relative overflow-hidden bg-gradient-to-br from-carbon-800 to-carbon-700 border border-cyan-electric/50 hover:border-cyan-electric rounded-2xl p-4 flex items-center gap-3 text-left transition cyan-glow active:scale-[0.98]">
+                    <div class="w-11 h-11 rounded-full bg-cyan-electric/15 border border-cyan-electric/70 flex items-center justify-center shrink-0 group-hover:bg-cyan-electric group-hover:text-carbon-950 text-cyan-electric transition relative">
+                        <span class="w-5 h-5 rounded-full border-2 border-current border-dashed flex items-center justify-center">
+                            <span class="w-2 h-2 rounded-full bg-current"></span>
+                        </span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-display text-xs sm:text-sm font-bold text-white tracking-wider">J.A.R.V.I.S.</div>
+                        <div class="text-[11px] text-cyan-electric/90 truncate">Live Voice HUD</div>
+                    </div>
+                </button>
+            </section>
+
+            <!-- Priority Tabs + Search + Source Filter -->
+            <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-carbon-850/90 border border-carbon-700/80 rounded-2xl p-2 sm:p-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="priorityTabs">
+                    <button data-tab="Daily" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+                        <i class="fa-solid fa-fire mr-1.5"></i>Daily Focus
+                    </button>
+                    <button data-tab="Weekly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+                        <i class="fa-solid fa-calendar-week mr-1.5"></i>Weekly
+                    </button>
+                    <button data-tab="Monthly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+                        <i class="fa-solid fa-calendar-days mr-1.5"></i>Monthly
+                    </button>
+                    <button data-tab="All" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+                        All Entries
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 md:w-52">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <input id="searchInput" type="text" placeholder="Search client, part, note..." class="w-full pl-8 pr-3 py-2 bg-carbon-900 border border-carbon-700 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-electric transition">
+                    </div>
+                    <select id="sourceFilter" class="bg-carbon-900 border border-carbon-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-electric transition">
+                        <option value="All">All Sources</option>
+                        <option value="Formspree">Formspree (fic-3d.co.za)</option>
+                        <option value="FB Marketplace">FB Marketplace</option>
+                        <option value="Gmail">Gmail</option>
+                        <option value="Manual">Manual</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Empty Firestore Helper Banner (shows when database has 0 total docs) -->
+            <div id="emptyDatabaseBanner" class="hidden bg-carbon-800/80 border border-dashed border-cyan-electric/40 rounded-2xl p-8 text-center">
+                <div class="w-14 h-14 mx-auto rounded-full bg-cyan-electric/10 border border-cyan-electric/30 flex items-center justify-center text-cyan-electric mb-3">
+                    <i class="fa-solid fa-database text-2xl"></i>
+                </div>
+                <h3 class="font-display text-sm sm:text-base font-bold text-white tracking-wide">Your Firestore Database is Ready</h3>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mt-1 mb-5">No leads are saved in <code class="text-cyan-electric">fic_leads</code> yet. Add your first entry manually or load 4 realistic Forged in Carbon sample leads to test the workflow.</p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button id="loadSamplesBtn" class="px-4 py-2.5 rounded-xl bg-cyan-electric hover:bg-cyan-glow text-carbon-950 font-semibold text-xs sm:text-sm transition cyan-glow">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Load 4 Sample Leads
+                    </button>
+                    <button id="emptyAddBtn" class="px-4 py-2.5 rounded-xl bg-carbon-700 hover:bg-carbon-600 text-white font-medium text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-plus mr-1.5"></i>Add First Entry
+                    </button>
+                </div>
+            </div>
+
+            <!-- Leads Grid -->
+            <section id="leadsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+            <!-- Filtered Empty State -->
+            <div id="emptyFilterState" class="hidden bg-carbon-800/50 border border-dashed border-carbon-600 rounded-2xl p-10 text-center">
+                <i class="fa-solid fa-filter text-2xl text-slate-500 mb-2"></i>
+                <h3 class="text-slate-200 font-semibold text-sm">No entries match this filter</h3>
+                <p class="text-slate-400 text-xs mt-1">Switch priority tabs, clear your search, or add a new entry.</p>
+            </div>
+        </main>
+
+        <!-- Desktop Floating Cyan Mic Button -->
+        <button id="fabMicBtn" class="hidden md:flex fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-cyan-electric hover:bg-cyan-glow text-carbon-950 items-center justify-center shadow-2xl cyan-glow-strong transition hover:scale-105 active:scale-95" title="Open AI Voice Assistant">
+            <i class="fa-solid fa-microphone text-xl"></i>
         </button>
 
-        <button onclick="openEntryModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs sm:text-sm tracking-wide transition cyan-glow flex items-center gap-1.5">
-          <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-          </svg>
-          <span>Add Entry</span>
-        </button>
-
-        <div class="hidden md:flex items-center gap-2 pl-2 border-l border-white/10">
-          <div class="w-8 h-8 rounded-full bg-carbon-700 border border-cyan-500/40 flex items-center justify-center font-display text-xs font-bold text-cyan-400">N</div>
-          <div class="leading-tight">
-            <div class="text-xs font-semibold text-white">neels.dutoit74@gmail.com</div>
-            <div class="text-[10px] tracking-widest uppercase text-cyan-500/90">Authorized</div>
-          </div>
-        </div>
-      </div>
+        <!-- Mobile Thumb-Friendly Bottom Nav -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-carbon-900/95 backdrop-blur-lg border-t border-carbon-700 px-3 py-2 flex items-center justify-around">
+            <button data-mob-tab="Daily" class="mob-tab-btn flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
+                <i class="fa-solid fa-bolt text-base"></i>
+                <span class="text-[10px] font-medium">Daily</span>
+            </button>
+            <button data-mob-tab="Weekly" class="mob-tab-btn flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
+                <i class="fa-solid fa-calendar-week text-base"></i>
+                <span class="text-[10px] font-medium">Weekly</span>
+            </button>
+            <button id="mobMicBtn" class="flex items-center justify-center -mt-7 w-14 h-14 rounded-full bg-cyan-electric text-carbon-950 shadow-lg cyan-glow-strong border-4 border-carbon-900">
+                <i class="fa-solid fa-microphone text-xl"></i>
+            </button>
+            <button data-mob-tab="All" class="mob-tab-btn flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
+                <i class="fa-solid fa-list text-base"></i>
+                <span class="text-[10px] font-medium">All</span>
+            </button>
+            <button id="mobAddBtn" class="flex flex-col items-center gap-1 text-slate-400 hover:text-cyan-electric px-3 py-1">
+                <i class="fa-solid fa-plus-circle text-base"></i>
+                <span class="text-[10px] font-medium">Add</span>
+            </button>
+        </nav>
     </div>
-  </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 space-y-5">
+    <!-- ==================== ADD / EDIT ENTRY MODAL ==================== -->
+    <div id="entryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-carbon-850 border border-carbon-600 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-carbon-700 sticky top-0 bg-carbon-850">
+                <h2 id="modalTitle" class="font-display text-sm sm:text-base font-bold text-white tracking-wide">NEW BUSINESS ENTRY</h2>
+                <button data-close-modal="entryModal" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="entryForm" class="p-6 space-y-4">
+                <input type="hidden" id="entryId">
 
-    <!-- KPI ROW -->
-    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-      <!-- Active Leads -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Active Leads</span>
-          <span class="text-cyan-500">◈</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiActive" class="font-display text-2xl sm:text-3xl font-bold text-white">0</span>
-          <span class="text-xs text-slate-400 font-medium">open</span>
-        </div>
-      </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Title / Job Name *</label>
+                        <input type="text" id="entryTitle" required placeholder="e.g. Turbo Intake Elbow Scan" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Client / Lead Name *</label>
+                        <input type="text" id="entryClient" required placeholder="e.g. Johan Botha" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
+                    </div>
+                </div>
 
-      <!-- Daily Focus -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-cyan-500/20">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Daily Focus</span>
-          <span class="text-cyan-400">⚡</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiDaily" class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">0</span>
-          <span class="text-xs text-slate-400 font-medium">urgent</span>
-        </div>
-      </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Contact (Phone / Email / Messenger)</label>
+                    <input type="text" id="entryContact" placeholder="e.g. 082 555 1234 or email" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
+                </div>
 
-      <!-- Waiting / Stale -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-amber-500/20">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Waiting / Stale</span>
-          <span class="text-amber-400">⧗</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiStale" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0</span>
-          <span id="kpiStaleSub" class="text-xs text-amber-300/80 font-medium">alert &gt;48h</span>
-        </div>
-      </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Source</label>
+                        <select id="entrySource" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
+                            <option value="Formspree">Formspree</option>
+                            <option value="FB Marketplace">FB Marketplace</option>
+                            <option value="Gmail">Gmail</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Priority</label>
+                        <select id="entryPriority" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
+                            <option value="Daily">Daily</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="Monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Status</label>
+                        <select id="entryStatus" class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric">
+                            <option value="New">New</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Waiting on Client">Waiting on Client</option>
+                            <option value="Quoted">Quoted</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
 
-      <!-- Pipeline Total (R) -->
-      <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border-emerald-500/20">
-        <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-slate-400">
-          <span>Pipeline Value</span>
-          <span class="text-emerald-400 font-display text-xs">ZAR</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-1.5">
-          <span id="kpiValue" class="font-display text-xl sm:text-2xl font-bold text-emerald-400 truncate">R 0</span>
-        </div>
-      </div>
+                <div>
+                    <label class="block text-xs font-medium text-amber-400 mb-1"><i class="fa-solid fa-hourglass-half mr-1"></i>Waiting For / Blocker</label>
+                    <input type="text" id="entryWaiting" placeholder="e.g. Client to drop off broken sample part or send STEP file" class="w-full px-3 py-2.5 bg-carbon-900 border border-amber-500/40 rounded-xl text-sm text-amber-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                </div>
 
-      <!-- AI Voice Card -->
-      <div class="col-span-2 lg:col-span-1 glass-panel rounded-2xl p-3.5 border border-cyan-500/40 cyan-glow flex flex-col justify-between gap-2">
-        <div class="flex items-center justify-between">
-          <span class="font-display text-[11px] font-bold tracking-wider text-white">AI VOICE</span>
-          <span id="voiceStatusPill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">Ready</span>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Notes / Summary *</label>
+                    <textarea id="entryNotes" required rows="3" placeholder="e.g. Reverse engineering, PA-CF print, estimated material cost..." class="w-full px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-electric"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" data-close-modal="entryModal" class="px-4 py-2.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-slate-300 text-sm font-medium transition">Cancel</button>
+                    <button type="submit" id="saveEntryBtn" class="px-5 py-2.5 rounded-xl bg-cyan-electric hover:bg-cyan-glow text-carbon-950 font-semibold text-sm transition cyan-glow">Save Entry</button>
+                </div>
+            </form>
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="speakDailyBriefing()" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-[11px] font-bold text-cyan-300 transition flex items-center justify-center gap-1">
-            <span>🔊</span> Briefing
-          </button>
-          <button onclick="startVoiceLeadCapture()" class="px-2 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black text-[11px] font-bold transition flex items-center justify-center gap-1">
-            <span>🎙</span> Add Lead
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- FILTER BAR -->
-    <section class="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Priority Tabs -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-          <button data-priority="Daily" onclick="setPriorityFilter('Daily')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🔥 Daily Focus</button>
-          <button data-priority="Weekly" onclick="setPriorityFilter('Weekly')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📅 Weekly</button>
-          <button data-priority="Monthly" onclick="setPriorityFilter('Monthly')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🗓 Monthly</button>
-          <button data-priority="All" onclick="setPriorityFilter('All')" class="priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">All Entries</button>
-        </div>
-
-        <!-- Search & Source -->
-        <div class="flex items-center gap-2 w-full lg:w-auto">
-          <div class="relative flex-1 lg:w-64">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input id="searchInput" type="text" oninput="renderLeads()" placeholder="Search client, part, note..." class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-carbon-900 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/60" />
-          </div>
-          <select id="sourceFilter" onchange="renderLeads()" class="px-3 py-1.5 rounded-xl bg-carbon-900 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60">
-            <option value="All">All Sources</option>
-            <option value="Gmail">Gmail</option>
-            <option value="Formspree">Formspree</option>
-            <option value="FB Marketplace">FB Marketplace</option>
-            <option value="WhatsApp">WhatsApp</option>
-            <option value="Voice">Voice</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Status Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-white/5">
-        <span class="text-[11px] uppercase tracking-widest font-bold text-slate-500 mr-1 shrink-0">Status:</span>
-        <button data-status="All" onclick="setStatusFilter('All')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">All</button>
-        <button data-status="New" onclick="setStatusFilter('New')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">New</button>
-        <button data-status="Quoted" onclick="setStatusFilter('Quoted')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Quoted</button>
-        <button data-status="In Production" onclick="setStatusFilter('In Production')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">In Production</button>
-        <button data-status="Waiting" onclick="setStatusFilter('Waiting')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Waiting</button>
-        <button data-status="Completed" onclick="setStatusFilter('Completed')" class="status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap">Completed</button>
-      </div>
-    </section>
-
-    <!-- LEADS GRID -->
-    <section id="leadsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
-
-    <!-- EMPTY STATE -->
-    <div id="emptyState" class="hidden glass-panel rounded-2xl p-10 text-center space-y-3">
-      <div class="text-4xl">◈</div>
-      <h3 class="font-display text-lg text-white">No matching leads found</h3>
-      <p class="text-sm text-slate-400">Try switching filters, or click <strong class="text-cyan-400">+ Add Entry</strong> / use <strong class="text-cyan-400">Voice Add Lead</strong> to create one.</p>
     </div>
-  </main>
 
-  <!-- FLOATING CYAN MIC BUTTON -->
-  <button id="floatingMicBtn" onclick="startVoiceLeadCapture()" title="Voice Add Lead" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center cyan-glow transition transform active:scale-95">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-      <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8"/>
-    </svg>
-  </button>
+    <!-- ==================== J.A.R.V.I.S. LIVE VOICE HUD (NATIVE DIALOG) ==================== -->
+    <dialog id="voiceModal" class="jarvis-dialog" aria-labelledby="jarvisTitle">
+        <div id="jarvisPanel" class="jarvis-panel jarvis-hud-grid rounded-3xl w-full flex flex-col overflow-hidden relative jarvis-corner jarvis-corner-tl">
+            <div class="pointer-events-none absolute inset-0 jarvis-corner jarvis-corner-bl"></div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-carbon-800 border border-cyan-500/50 text-sm font-semibold text-white cyan-glow opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
+            <!-- Top accent line -->
+            <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-electric to-transparent shrink-0"></div>
 
-  <!-- ADD / EDIT ENTRY MODAL -->
-  <div id="entryModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl border border-cyan-500/30 w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 id="entryModalTitle" class="font-display text-base sm:text-lg font-bold text-white">Add New Lead</h2>
-        <button onclick="closeEntryModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
+            <!-- HUD Header -->
+            <div class="px-5 pt-4 pb-2 flex items-center justify-between gap-2 relative z-10 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="jarvisLiveDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                        <h1 id="jarvisTitle" class="font-display text-sm sm:text-base font-bold tracking-[0.2em] text-white">J.A.R.V.I.S.</h1>
+                        <span id="jarvisTimer" class="hidden font-tech text-xs text-cyan-electric/80 tabular-nums px-1.5 py-0.5 rounded bg-cyan-electric/10 border border-cyan-electric/25">00:00</span>
+                    </div>
+                    <p id="jarvisSubtitle" class="font-tech text-[11px] tracking-[0.16em] text-slate-400 uppercase mt-0.5 truncate">Forged in Carbon &bull; Live Voice Protocol</p>
+                </div>
 
-      <form id="entryForm" onsubmit="saveEntry(event)" class="space-y-3">
-        <input type="hidden" id="entryId" />
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="jarvisSfxBtn" class="w-9 h-9 rounded-xl bg-carbon-900/80 hover:bg-carbon-700 border border-carbon-600/80 text-cyan-electric text-xs flex items-center justify-center transition" title="Toggle HUD Sound Effects" aria-pressed="true">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button type="button" id="jarvisConfigBtn" class="w-9 h-9 rounded-xl bg-carbon-900/80 hover:bg-carbon-700 border border-carbon-600/80 text-slate-300 hover:text-cyan-electric text-xs flex items-center justify-center transition" title="Voice & Server Settings" aria-expanded="false" aria-controls="jarvisConfigDrawer">
+                        <i class="fa-solid fa-sliders"></i>
+                    </button>
+                    <button type="button" id="closeVoiceBtn" class="w-9 h-9 rounded-xl bg-carbon-900/80 hover:bg-rose-500/20 border border-carbon-600/80 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-sm flex items-center justify-center transition" title="Close HUD" aria-label="Close J.A.R.V.I.S. HUD">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
 
-        <div>
-          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Job / Part Title *</label>
-          <input id="entryTitle" required type="text" placeholder="e.g. Land Rover Intake Spacer" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
+            <!-- Collapsible Voice & Server Configuration Drawer -->
+            <div id="jarvisConfigDrawer" class="hidden px-5 py-3 bg-carbon-950/85 border-y border-cyan-electric/25 space-y-3 text-left relative z-10 shrink-0">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="jarvisVoiceSelect" class="block font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 mb-1">Voice Persona (EN-GB)</label>
+                        <select id="jarvisVoiceSelect" class="w-full px-2.5 py-2 bg-carbon-900 border border-carbon-600 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-cyan-electric"></select>
+                    </div>
+                    <div>
+                        <label for="jarvisModelSelect" class="block font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 mb-1">Live Engine</label>
+                        <select id="jarvisModelSelect" class="w-full px-2.5 py-2 bg-carbon-900 border border-carbon-600 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-cyan-electric">
+                            <option value="gemini-live-1">gemini-live-1 (Recommended)</option>
+                            <option value="gemini-live-duplex-1">gemini-live-duplex-1 (Full-Duplex Beta)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="jarvisServerUrl" class="block font-tech text-[10px] tracking-widest uppercase text-cyan-electric/80 mb-1">Token Server URL <span class="text-slate-500 normal-case tracking-normal">(blank = same host)</span></label>
+                    <input id="jarvisServerUrl" type="url" placeholder="https://your-tunnel-or-cloud-run-url" class="w-full px-2.5 py-2 bg-carbon-900 border border-carbon-600 rounded-lg text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-electric">
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-0.5">
+                    <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                        <input id="jarvisStrictAirlock" type="checkbox" class="accent-amber-400 w-4 h-4 rounded">
+                        <span>Strict Airlock <span class="text-[11px] text-slate-400">(confirm all writes, not just deletes)</span></span>
+                    </label>
+                    <button type="button" id="jarvisTestServerBtn" class="px-2.5 py-1 rounded-lg bg-cyan-electric/15 hover:bg-cyan-electric/25 border border-cyan-electric/40 text-cyan-electric text-[11px] font-semibold whitespace-nowrap transition">
+                        Test Link
+                    </button>
+                </div>
+                <p id="jarvisServerHint" class="text-[11px] text-slate-400 leading-snug"></p>
+            </div>
+
+            <!-- Scrollable Core HUD Body -->
+            <div class="flex-1 overflow-y-auto px-5 pb-4 pt-1 flex flex-col gap-3 relative z-10">
+
+                <!-- Holographic Arc Reactor Canvas + Clickable Engage Core -->
+                <div class="relative flex flex-col items-center justify-center py-1">
+                    <div class="relative w-[224px] h-[224px] sm:w-[248px] sm:h-[248px] flex items-center justify-center">
+                        <canvas id="jarvisCanvas" width="248" height="248" class="w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+                        <button type="button" id="micOrb" class="jarvis-orb-btn absolute w-24 h-24 rounded-full bg-transparent flex flex-col items-center justify-center text-cyan-electric cursor-pointer transition active:scale-95" aria-label="Start or stop J.A.R.V.I.S. live voice session">
+                            <span id="micOrbIcon" class="text-xl drop-shadow-[0_0_8px_rgba(0,229,255,0.85)]">
+                                <i class="fa-solid fa-power-off"></i>
+                            </span>
+                            <span id="micOrbLabel" class="font-display text-[9px] tracking-[0.2em] uppercase mt-1 text-white/90">ENGAGE</span>
+                        </button>
+                    </div>
+
+                    <!-- Telemetry Pill Strip -->
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 -mt-1">
+                        <span id="jarvisStatePill" class="font-display text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-carbon-900 border border-cyan-electric/35 text-cyan-electric">STANDBY</span>
+                        <span id="jarvisLinkBadge" class="font-tech text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-carbon-900 border border-carbon-700 text-slate-400">WEBRTC &bull; IDLE</span>
+                        <span id="jarvisVoiceBadge" class="font-tech text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-carbon-900 border border-carbon-700 text-slate-400">EN-GB</span>
+                    </div>
+                    <p id="voiceStatus" class="text-xs text-slate-300 mt-1.5 text-center min-h-[1.25rem]">Tap the reactor core to establish a live two-way voice link.</p>
+                </div>
+
+                <!-- Airlock Safety Approval Card (hidden until a gated tool fires) -->
+                <div id="jarvisAirlockCard" class="hidden rounded-2xl bg-amber-500/10 border border-amber-400/70 p-3.5 text-left space-y-2.5 shadow-[0_0_24px_rgba(245,158,11,0.18)]">
+                    <div class="flex items-center gap-2 text-amber-300">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                        <span class="font-display text-[11px] tracking-[0.16em] uppercase font-bold">Airlock Approval Required</span>
+                    </div>
+                    <p id="jarvisAirlockSummary" class="text-xs text-amber-100 leading-relaxed"></p>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="jarvisAirlockAllow" class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-carbon-950 font-display text-[11px] font-bold tracking-wider uppercase transition active:scale-[0.98]">
+                            <i class="fa-solid fa-check mr-1"></i>Allow
+                        </button>
+                        <button type="button" id="jarvisAirlockDeny" class="flex-1 py-2 rounded-xl bg-carbon-900 hover:bg-rose-500/20 border border-rose-500/50 text-rose-300 font-display text-[11px] font-bold tracking-wider uppercase transition active:scale-[0.98]">
+                            <i class="fa-solid fa-ban mr-1"></i>Deny
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Tool Activity Chips -->
+                <div id="jarvisActivityBar" class="hidden flex-wrap gap-1.5"></div>
+
+                <!-- Two-Way Rolling Transcript -->
+                <div id="voiceOutput" class="bg-carbon-950/75 border border-cyan-electric/20 rounded-2xl p-3 text-left text-xs sm:text-[13px] text-slate-200 min-h-[104px] max-h-44 overflow-y-auto space-y-2" aria-live="polite">
+                    <div class="text-slate-400 text-xs leading-relaxed">
+                        <span class="font-display text-[10px] tracking-widest text-cyan-electric uppercase block mb-0.5">J.A.R.V.I.S.</span>
+                        Ready when you are, sir. Tap the core above and ask for your <span class="text-cyan-electric font-medium">daily briefing</span>, check <span class="text-cyan-electric font-medium">blockers</span>, or instruct me to <span class="text-cyan-electric font-medium">add or update a lead</span>.
+                    </div>
+                </div>
+
+                <!-- Call Controls Row -->
+                <div class="flex items-center gap-2">
+                    <button type="button" id="jarvisMuteBtn" disabled class="flex-1 py-2.5 rounded-xl bg-carbon-900 hover:bg-carbon-800 border border-carbon-600 text-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-microphone"></i>
+                        <span>Mute Mic</span>
+                    </button>
+                    <button type="button" id="jarvisEndBtn" disabled class="flex-1 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/45 text-rose-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-phone-slash"></i>
+                        <span>End Link</span>
+                    </button>
+                </div>
+
+                <!-- Inline Text Barge-In Input -->
+                <form id="voiceTextForm" class="flex gap-2">
+                    <input id="voiceTextInput" type="text" placeholder="Type command or interrupt J.A.R.V.I.S. mid-sentence..." class="flex-1 px-3 py-2.5 bg-carbon-900 border border-carbon-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-electric">
+                    <button type="submit" class="px-4 py-2.5 bg-cyan-electric text-carbon-950 rounded-xl font-semibold text-xs hover:bg-cyan-glow transition active:scale-95">Send</button>
+                </form>
+
+                <!-- Quick Briefing Chips -->
+                <div class="flex flex-wrap justify-center gap-1.5">
+                    <button type="button" data-voice-chip="Give me my daily briefing, Jarvis." class="px-2.5 py-1 rounded-lg bg-carbon-900 hover:bg-carbon-800 border border-carbon-700 hover:border-cyan-electric/40 text-[11px] text-slate-300 transition">Daily briefing</button>
+                    <button type="button" data-voice-chip="What am I waiting on right now?" class="px-2.5 py-1 rounded-lg bg-carbon-900 hover:bg-carbon-800 border border-carbon-700 hover:border-cyan-electric/40 text-[11px] text-slate-300 transition">Blockers?</button>
+                    <button type="button" data-voice-chip="Add a Daily lead to call Pieter about a forged carbon spoiler." class="px-2.5 py-1 rounded-lg bg-carbon-900 hover:bg-carbon-800 border border-carbon-700 hover:border-cyan-electric/40 text-[11px] text-slate-300 transition">+ Quick Lead</button>
+                </div>
+            </div>
+
+            <!-- Hidden Remote WebRTC Audio Sink (playsinline required for iOS Safari) -->
+            <audio id="jarvisRemoteAudio" autoplay playsinline class="hidden"></audio>
         </div>
+    </dialog>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Client Name *</label>
-            <input id="entryClient" required type="text" placeholder="e.g. Marcus Vance" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Est. Value (Rand R)</label>
-            <input id="entryValue" type="number" min="0" step="50" placeholder="2500" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Phone (for WhatsApp)</label>
-            <input id="entryPhone" type="tel" placeholder="+27 82 123 4567" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Email</label>
-            <input id="entryEmail" type="email" placeholder="client@company.co.za" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Priority</label>
-            <select id="entryPriority" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
-              <option value="Daily">Daily</option>
-              <option value="Weekly" selected>Weekly</option>
-              <option value="Monthly">Monthly</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Source</label>
-            <select id="entrySource" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
-              <option value="Gmail">Gmail</option>
-              <option value="Formspree">Formspree</option>
-              <option value="FB Marketplace">FB Marketplace</option>
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="Voice">Voice</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Status</label>
-            <select id="entryStatus" class="w-full px-2.5 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white text-sm focus:border-cyan-500 outline-none">
-              <option value="New">New</option>
-              <option value="Quoted">Quoted</option>
-              <option value="In Production">In Production</option>
-              <option value="Waiting">Waiting</option>
-              <option value="Completed">Completed</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Waiting For / Blocker</label>
-            <input id="entryWaitingFor" type="text" placeholder="e.g. Measurements, deposit, scan booking..." class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Gmail Message ID (optional)</label>
-            <input id="entryEmailId" type="text" placeholder="Auto-filled by Make.com" class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs uppercase tracking-wider font-bold text-slate-400 mb-1">Notes / Technical Specs</label>
-          <textarea id="entryNotes" rows="3" placeholder="Material, tolerances, Creality Raptor scan details, 3DGS site scope..." class="w-full px-3 py-2 rounded-xl bg-carbon-900 border border-white/10 text-white focus:border-cyan-500 outline-none"></textarea>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl bg-carbon-800 text-slate-300 font-semibold hover:bg-carbon-700">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold cyan-glow">Save Lead</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- AI DRAFT REPLY MODAL -->
-  <div id="draftModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl border border-cyan-500/40 w-full max-w-lg p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h2 class="font-display text-base font-bold text-cyan-400">AI Draft Reply Generator</h2>
-          <p id="draftLeadSubtitle" class="text-xs text-slate-400"></p>
-        </div>
-        <button onclick="closeDraftModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-
-      <!-- Tone Switcher -->
-      <div class="flex items-center gap-2">
-        <button onclick="setDraftTone('quote')" id="tone-quote" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Quick Quote</button>
-        <button onclick="setDraftTone('info')" id="tone-info" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Request Info</button>
-        <button onclick="setDraftTone('followup')" id="tone-followup" class="tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition">Follow-Up</button>
-      </div>
-
-      <textarea id="draftTextarea" rows="8" class="w-full p-3 rounded-xl bg-carbon-900 border border-white/10 text-sm text-slate-100 leading-relaxed focus:border-cyan-500 outline-none"></textarea>
-
-      <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-        <div class="flex gap-2">
-          <button onclick="launchDraftWhatsApp()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold">Send via WhatsApp</button>
-          <button onclick="launchDraftEmail()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold">Open Email</button>
-        </div>
-        <button onclick="copyDraft()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs cyan-glow">Copy Draft</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- RULES & SETUP MODAL -->
-  <div id="rulesModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl border border-cyan-500/30 w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 class="font-display text-base font-bold text-white">Firestore Rules &amp; Schema</h2>
-        <button onclick="closeRulesModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-
-      <div class="text-sm text-slate-300 space-y-2">
-        <p>Collection: <code class="text-cyan-400 font-semibold">fic_leads</code> &bull; Restricted to <code class="text-cyan-400 font-semibold">neels.dutoit74@gmail.com</code></p>
-        <p class="text-xs text-slate-400">Fields expected from Make.com (`Google Gemini AI → Create a Document`):</p>
-        <div class="p-3 rounded-xl bg-carbon-900 border border-white/10 font-mono text-xs text-cyan-300 overflow-x-auto">
-client, source, title, priority, status, waitingFor, notes, phone, email, emailId, value, createdAt
-        </div>
-      </div>
-
-      <div class="space-y-1">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Security Rules</div>
-        <pre class="p-3 rounded-xl bg-carbon-900 border border-white/10 text-[11px] text-emerald-300 overflow-x-auto">rules_version = '2';
+    <!-- ==================== SETUP & FIRESTORE RULES MODAL ==================== -->
+    <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-carbon-850 border border-carbon-600 rounded-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-carbon-700 sticky top-0 bg-carbon-850">
+                <h2 class="font-display text-sm sm:text-base font-bold text-white tracking-wide"><i class="fa-solid fa-shield-halved text-cyan-electric mr-2"></i>FIRESTORE RULES & GITHUB SETUP</h2>
+                <button data-close-modal="rulesModal" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 text-sm text-slate-300 leading-relaxed">
+                <!-- Firestore Rules -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-semibold text-white text-xs sm:text-sm">1. Lock Firestore strictly to your emails</h3>
+                        <button id="copyRulesBtn" class="px-3 py-1.5 rounded-lg bg-cyan-electric/15 hover:bg-cyan-electric/25 border border-cyan-electric/40 text-cyan-electric text-xs font-semibold transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy Rules
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-2">In Firebase Console &rarr; <strong>Firestore Database</strong> &rarr; <strong>Rules</strong>, replace the rules with this and click <strong>Publish</strong>:</p>
+                    <pre id="firestoreRulesCode" class="bg-carbon-950 border border-carbon-700 rounded-xl p-4 text-[11px] sm:text-xs text-cyan-300 overflow-x-auto leading-relaxed">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /fic_leads/{docId} {
-      allow read, write: if request.auth != null
-        &amp;&amp; request.auth.token.email == "neels.dutoit74@gmail.com";
+    match /fic_leads/{leadId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.email == 'neels.dutoit74@gmail.com' ||
+        request.auth.token.email == 'neels@fic-3d.co.za'
+      );
     }
   }
 }</pre>
-      </div>
+                </div>
 
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/25">Reset Sample Leads</button>
-        <button onclick="closeRulesModal()" class="px-4 py-2 rounded-xl bg-cyan-500 text-black text-xs font-bold">Done</button>
-      </div>
+                <!-- GitHub & Mobile Instructions -->
+                <div class="p-4 rounded-xl bg-carbon-900 border border-carbon-700 space-y-2 text-xs text-slate-300">
+                    <h3 class="font-semibold text-white text-sm mb-1"><i class="fa-brands fa-github text-cyan-electric mr-1.5"></i>2. Deploy to GitHub Pages & Phone</h3>
+                    <ol class="list-decimal list-inside space-y-1.5 text-slate-400">
+                        <li>Upload <code class="text-cyan-electric">assistant.html</code> to the root folder of your <code class="text-cyan-electric">fic-3d.co.za</code> GitHub repo.</li>
+                        <li><strong>Never upload <code class="text-rose-300">gemini api.txt</code> or <code class="text-rose-300">.env</code> to GitHub!</strong> Keep your key strictly on your local PC or cloud server running <code class="text-cyan-electric">server.js</code>.</li>
+                        <li>On Windows, double-click <code class="text-cyan-electric">start-jarvis.bat</code> to launch the J.A.R.V.I.S. Live Voice server at <code class="text-cyan-electric">http://localhost:3000/assistant.html</code>.</li>
+                        <li><strong>Use live voice from your phone:</strong> Phone browsers require <strong>HTTPS</strong> for microphone/WebRTC. Expose port 3000 privately with <strong>Cloudflare Tunnel</strong> (<code class="text-cyan-electric">cloudflared tunnel --url http://localhost:3000</code>) or <strong>Tailscale Serve</strong>, then open that HTTPS URL (or paste it into J.A.R.V.I.S. Settings &rarr; Token Server URL on <code class="text-cyan-electric">fic-3d.co.za/assistant.html</code>) and tap <strong>Add to Home Screen</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <script>
-    // =========================================================
-    // FIREBASE FIRESTORE CONFIGURATION STUB (Ready to connect)
-    // =========================================================
-    const FIREBASE_CONFIG = {
-      projectId: "fic-assistant",
-      collection: "fic_leads",
-      authorizedEmail: "neels.dutoit74@gmail.com"
-    };
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-    const STORAGE_KEY = "fic_leads_v2";
-    const STALE_HOURS = 48;
+    <!-- ==================== FIREBASE v10.12.2 MODULAR APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            doc, 
+            onSnapshot, 
+            query, 
+            orderBy, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Default realistic sample leads so all features work immediately
-    const now = Date.now();
-    const hoursAgo = (h) => new Date(now - h * 3600 * 1000).toISOString();
+        // EXACT Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBJKDgAr-GMiAmk_hOD_tkWA_WgK0lbkQ0",
+            authDomain: "fic-assistant.firebaseapp.com",
+            projectId: "fic-assistant",
+            storageBucket: "fic-assistant.firebasestorage.app",
+            messagingSenderId: "425270383678",
+            appId: "1:425270383678:web:cce27eb7b53a4c3c8eed6f",
+            measurementId: "G-W4RCJRF32Z"
+        };
 
-    const DEFAULT_LEADS = [
-      {
-        id: "lead-1",
-        title: "3DGS Civil Site Drainage Capture",
-        client: "Ruan Kruger (Apex Civil)",
-        email: "ruan.kruger@apexcivil.co.za",
-        phone: "+27825551042",
-        emailId: "",
-        source: "Gmail",
-        priority: "Weekly",
-        status: "New",
-        value: 14500,
-        waitingFor: "Site access coordinates",
-        notes: "3D Gaussian Splatting site capture for storm drainage redesign & volumetric analysis.",
-        createdAt: hoursAgo(6)
-      },
-      {
-        id: "lead-2",
-        title: "Land Rover Intake Spacer",
-        client: "Marcus Vance",
-        email: "marcus@vanceauto.co.za",
-        phone: "+27834449910",
-        emailId: "",
-        source: "Formspree",
-        priority: "Daily",
-        status: "Waiting",
-        value: 2800,
-        waitingFor: "Bolt-hole measurements & photos",
-        notes: "Needs reverse-engineered spacer scanned with Creality Raptor and printed in heat-resistant PETG-CF.",
-        createdAt: hoursAgo(74) // > 48h -> triggers STALE badge
-      },
-      {
-        id: "lead-3",
-        title: "Forged Carbon Motorcycle Heel Guards",
-        client: "Tyler Govender",
-        email: "tyler.g@gmail.com",
-        phone: "+27762228831",
-        emailId: "",
-        source: "FB Marketplace",
-        priority: "Daily",
-        status: "Quoted",
-        value: 4200,
-        waitingFor: "Deposit confirmation",
-        notes: "Custom Yamaha MT-09 forged carbon heel guard set. Gloss UV resin finish.",
-        createdAt: hoursAgo(58) // > 48h -> Quoted (not stale)
-      },
-      {
-        id: "lead-4",
-        title: "CAD Reverse Engineering - Pump Impeller",
-        client: "KZN Hydro Systems",
-        email: "ops@kznhydro.co.za",
-        phone: "+27813337712",
-        emailId: "",
-        source: "Gmail",
-        priority: "Monthly",
-        status: "In Production",
-        value: 9500,
-        waitingFor: "",
-        notes: "High-precision Creality Raptor scan converted to STEP solid for CNC machining.",
-        createdAt: hoursAgo(120)
-      }
-    ];
+        const ALLOWED_EMAILS = ['neels.dutoit74@gmail.com', 'neels@fic-3d.co.za'];
+        const COLLECTION_NAME = 'fic_leads';
 
-    let leads = [];
-    let currentPriority = "All";
-    let currentStatus = "All";
-    let activeDraftLead = null;
-    let activeDraftTone = "quote";
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
 
-    // =========================================================
-    // PERSISTENCE & INITIALIZATION
-    // =========================================================
-    function loadLeads() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        leads = saved ? JSON.parse(saved) : [...DEFAULT_LEADS];
-      } catch (e) {
-        leads = [...DEFAULT_LEADS];
-      }
-    }
+        // App State
+        let currentTab = 'Daily';
+        let leads = [];
+        let isDemoMode = false;
+        let currentUserEmail = '';
+        let unsubscribeLeads = null;
+        let recognition = null;
+        let isListening = false;
 
-    function persistLeads() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
-      } catch (e) {
-        showToast("Could not save to local storage");
-      }
-    }
+        // 4 Sample Leads (for initial empty Firestore or Offline Demo)
+        const SAMPLE_LEADS = [
+            {
+                title: 'Turbo Intake Elbow 3D Scan',
+                client: 'Johan Botha (Botha Motorsport)',
+                contact: 'johan@bothamotorsport.co.za | 082 441 9023',
+                source: 'Formspree',
+                priority: 'Daily',
+                status: 'Waiting on Client',
+                waitingFor: 'Client to drop off broken intake sample before 3pm today.',
+                notes: 'Website quote request (fic-3d.co.za). Reverse engineering & PA-CF (Nylon Carbon Fiber) prototype print.'
+            },
+            {
+                title: 'VW Golf 7R Forged Carbon Center Caps',
+                client: 'Thabo Mokoena',
+                contact: 'Facebook Messenger',
+                source: 'FB Marketplace',
+                priority: 'Daily',
+                status: 'New',
+                waitingFor: 'Exact outer & clip diameter measurements from Thabo.',
+                notes: 'Set of 4 custom 3D printed wheel center caps with embossed forged carbon look finish.'
+            },
+            {
+                title: '3DGS Civil Site Drainage Capture',
+                client: 'Ruan Kruger (Apex Civil)',
+                contact: 'ruan.kruger@apexcivil.co.za',
+                source: 'Gmail',
+                priority: 'Weekly',
+                status: 'Quoted',
+                waitingFor: 'Signed PO & 50% deposit invoice approval.',
+                notes: '3D Gaussian Splatting site capture for storm drainage redesign & volumetric analysis.'
+            },
+            {
+                title: 'Audi RS3 Interior Trim Overlays',
+                client: 'Kieran Pillay',
+                contact: 'kieran.p@gmail.com',
+                source: 'Manual',
+                priority: 'Monthly',
+                status: 'In Progress',
+                waitingFor: 'Confirming gloss vs. matte clearcoat preference.',
+                notes: 'Forged carbon fiber interior trim restoration project.'
+            }
+        ];
 
-    function resetDemoData() {
-      leads = [...DEFAULT_LEADS];
-      persistLeads();
-      renderLeads();
-      closeRulesModal();
-      showToast("Sample leads restored");
-    }
+        // ==================== AUTHENTICATION LOGIC ====================
+        const authScreen = document.getElementById('authScreen');
+        const appShell = document.getElementById('appShell');
+        const authMessage = document.getElementById('authMessage');
+        const unauthorizedSignOutBtn = document.getElementById('unauthorizedSignOutBtn');
 
-    // =========================================================
-    // HELPERS: STALE, CURRENCY, WHATSAPP, EMAIL, OPEN ORIGINAL
-    // =========================================================
-    function getAgeHours(isoDate) {
-      const diff = Date.now() - new Date(isoDate || Date.now()).getTime();
-      return Math.max(0, diff / (1000 * 60 * 60));
-    }
-
-    function isLeadStale(lead) {
-      const openStatuses = ["New", "Waiting"];
-      return openStatuses.includes(lead.status) && getAgeHours(lead.createdAt) >= STALE_HOURS;
-    }
-
-    function formatStaleAge(isoDate) {
-      const hrs = getAgeHours(isoDate);
-      const days = Math.floor(hrs / 24);
-      return days >= 2 ? `${days}d` : `${Math.floor(hrs)}h`;
-    }
-
-    function formatRand(num) {
-      const val = Number(num) || 0;
-      return "R " + val.toLocaleString("en-ZA");
-    }
-
-    function cleanPhoneForWA(phone) {
-      if (!phone) return "";
-      let digits = phone.replace(/[^\d+]/g, "");
-      if (digits.startsWith("0")) digits = "27" + digits.slice(1);
-      return digits.replace("+", "");
-    }
-
-    function openWhatsApp(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      const num = cleanPhoneForWA(lead.phone);
-      const msg = encodeURIComponent(
-        `Hi ${lead.client.split(" ")[0]}, this is Neels from Forged in Carbon following up on your "${lead.title}" inquiry. Let me know when you have a moment to chat!`
-      );
-      const url = num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`;
-      window.open(url, "_blank");
-    }
-
-    function openEmail(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      const subject = encodeURIComponent(`Forged in Carbon | ${lead.title}`);
-      const body = encodeURIComponent(
-        `Hi ${lead.client.split(" ")[0]},\n\nThank you for reaching out to Forged in Carbon regarding "${lead.title}".\n\nCould you share any dimensions, reference photos, or preferred turnaround time so we can finalize your quote?\n\nBest regards,\nNeels du Toit\nForged in Carbon | fic-3d.co.za`
-      );
-      window.location.href = `mailto:${lead.email || ""}?subject=${subject}&body=${body}`;
-    }
-
-    function getOriginalEmailUrl(lead) {
-      if (lead.emailId && lead.emailId.trim()) {
-        return `https://mail.google.com/mail/u/0/#inbox/${encodeURIComponent(lead.emailId.trim())}`;
-      }
-      const query = lead.title || lead.client || "";
-      return `https://mail.google.com/mail/u/0/#search/${encodeURIComponent(query)}`;
-    }
-
-    // =========================================================
-    // RENDER KPIs, FILTERS & CARDS
-    // =========================================================
-    function setPriorityFilter(priority) {
-      currentPriority = priority;
-      updateFilterStyles();
-      renderLeads();
-    }
-
-    function setStatusFilter(status) {
-      currentStatus = status;
-      updateFilterStyles();
-      renderLeads();
-    }
-
-    function updateFilterStyles() {
-      document.querySelectorAll(".priority-tab").forEach(btn => {
-        const active = btn.dataset.priority === currentPriority;
-        btn.className = `priority-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
-          active
-            ? "bg-cyan-500 text-black cyan-glow"
-            : "bg-carbon-900/60 text-slate-400 hover:text-white border border-white/5"
-        }`;
-      });
-
-      document.querySelectorAll(".status-pill").forEach(btn => {
-        const active = btn.dataset.status === currentStatus;
-        btn.className = `status-pill px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap ${
-          active
-            ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50"
-            : "bg-carbon-900/50 text-slate-400 border border-white/10 hover:text-white"
-        }`;
-      });
-    }
-
-    function renderKPIs() {
-      const openLeads = leads.filter(l => l.status !== "Completed");
-      const dailyUrgent = openLeads.filter(l => l.priority === "Daily");
-      const staleCount = leads.filter(isLeadStale).length;
-      const totalPipeline = openLeads.reduce((sum, l) => sum + (Number(l.value) || 0), 0);
-
-      document.getElementById("kpiActive").textContent = openLeads.length;
-      document.getElementById("kpiDaily").textContent = dailyUrgent.length;
-      document.getElementById("kpiStale").textContent = staleCount;
-      document.getElementById("kpiValue").textContent = formatRand(totalPipeline);
-    }
-
-    function getPriorityBadgeClass(priority) {
-      if (priority === "Daily") return "bg-cyan-500/15 text-cyan-300 border-cyan-500/40";
-      if (priority === "Weekly") return "bg-indigo-500/15 text-indigo-300 border-indigo-500/40";
-      return "bg-slate-500/15 text-slate-300 border-slate-500/40";
-    }
-
-    function renderLeads() {
-      renderKPIs();
-
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const source = document.getElementById("sourceFilter").value;
-
-      const filtered = leads.filter(lead => {
-        if (currentPriority !== "All" && lead.priority !== currentPriority) return false;
-        if (currentStatus !== "All" && lead.status !== currentStatus) return false;
-        if (source !== "All" && lead.source !== source) return false;
-        if (query) {
-          const hay = `${lead.title} ${lead.client} ${lead.notes} ${lead.email} ${lead.waitingFor}`.toLowerCase();
-          if (!hay.includes(query)) return false;
+        function showAuthMessage(text, type = 'error') {
+            authMessage.classList.remove('hidden', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-200', 'bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-200');
+            if (type === 'error') {
+                authMessage.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-200');
+            } else {
+                authMessage.classList.add('bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-200');
+            }
+            authMessage.innerHTML = text;
         }
-        return true;
-      });
 
-      const grid = document.getElementById("leadsGrid");
-      const empty = document.getElementById("emptyState");
+        function enterAppShell(user, demo = false) {
+            isDemoMode = demo;
+            authScreen.classList.add('hidden');
+            appShell.classList.remove('hidden');
 
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
+            const dot = document.getElementById('syncStatusDot');
+            const label = document.getElementById('syncStatusText');
+            const avatar = document.getElementById('userAvatar');
+            const emailLabel = document.getElementById('userEmailLabel');
 
-      empty.classList.add("hidden");
+            if (demo) {
+                currentUserEmail = '';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+                label.textContent = 'Offline Demo Mode';
+                emailLabel.textContent = 'Demo Preview';
+                avatar.classList.add('hidden');
+                leads = SAMPLE_LEADS.map((item, idx) => ({ id: 'demo-' + idx, ...item, createdAt: Date.now() - idx * 1000 }));
+                setPriorityTab('Daily');
+            } else {
+                currentUserEmail = user.email || '';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+                label.textContent = 'Firestore Live Sync';
+                emailLabel.textContent = user.email;
+                if (user.photoURL) {
+                    avatar.src = user.photoURL;
+                    avatar.classList.remove('hidden');
+                }
+                startFirestoreListener();
+            }
+        }
 
-      grid.innerHTML = filtered.map(lead => {
-        const stale = isLeadStale(lead);
-        const ageText = formatStaleAge(lead.createdAt);
-        const originalEmailUrl = getOriginalEmailUrl(lead);
+        onAuthStateChanged(auth, (user) => {
+            if (isDemoMode) return;
+            if (!user) {
+                authScreen.classList.remove('hidden');
+                appShell.classList.add('hidden');
+                unauthorizedSignOutBtn.classList.add('hidden');
+                if (unsubscribeLeads) { unsubscribeLeads(); unsubscribeLeads = null; }
+                return;
+            }
 
-        return `
-        <article class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${stale ? "border-amber-500/50 amber-glow" : "border-white/10 hover:border-cyan-500/35"} transition">
-          <!-- Top Badges -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${getPriorityBadgeClass(lead.priority)}">
-                ${lead.priority}
-              </span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                ${escapeHtml(lead.source)}
-              </span>
-              ${stale ? `
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/50 animate-pulse">
-                  STALE &bull; ${ageText}
-                </span>` : ""}
-            </div>
-            <span class="font-display text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md">
-              ${formatRand(lead.value)}
-            </span>
-          </div>
-
-          <!-- Title & Client -->
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(lead.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
-              👤 ${escapeHtml(lead.client)}
-              ${lead.email ? ` &bull; <span class="text-slate-500">${escapeHtml(lead.email)}</span>` : ""}
-            </p>
-            ${lead.waitingFor ? `
-              <p class="text-xs text-amber-300/90 mt-1.5 font-semibold">⧗ Waiting on: ${escapeHtml(lead.waitingFor)}</p>
-            ` : ""}
-          </div>
-
-          <!-- Notes -->
-          <div class="p-3 rounded-xl bg-carbon-950/80 border border-white/5 text-sm text-slate-300 leading-relaxed min-h-[60px]">
-            ${escapeHtml(lead.notes || "No technical notes added yet.")}
-          </div>
-
-          <!-- Quick Reply Bar -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <button onclick="openWhatsApp('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              WhatsApp
-            </button>
-            <button onclick="openEmail('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              Email
-            </button>
-            <a href="${originalEmailUrl}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              Open Email
-            </a>
-            <button onclick="openDraftModal('${lead.id}')" class="py-1.5 px-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-cyan-300 text-xs font-bold transition flex items-center justify-center gap-1">
-              ✨ Draft
-            </button>
-          </div>
-
-          <!-- Status & Actions -->
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-            <select onchange="updateLeadStatus('${lead.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-carbon-900 border border-white/15 text-xs font-bold text-white focus:border-cyan-500 outline-none">
-              ${["New", "Quoted", "In Production", "Waiting", "Completed"].map(st =>
-                `<option value="${st}" ${lead.status === st ? "selected" : ""}>${st}</option>`
-              ).join("")}
-            </select>
-
-            <div class="flex items-center gap-1">
-              <button onclick="openEntryModal('${lead.id}')" title="Edit Lead" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-cyan-400 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                </svg>
-              </button>
-              <button onclick="deleteLead('${lead.id}')" title="Delete Lead" class="p-2 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-400 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </article>`;
-      }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    // =========================================================
-    // CRUD OPERATIONS
-    // =========================================================
-    function updateLeadStatus(id, newStatus) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      lead.status = newStatus;
-      persistLeads();
-      renderLeads();
-      showToast(`Status updated to ${newStatus}`);
-    }
-
-    function deleteLead(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      leads = leads.filter(l => l.id !== id);
-      persistLeads();
-      renderLeads();
-      showToast(`Removed "${lead.title}"`);
-    }
-
-    function openEntryModal(id = null) {
-      const form = document.getElementById("entryForm");
-      form.reset();
-      document.getElementById("entryId").value = id || "";
-
-      if (id) {
-        const lead = leads.find(l => l.id === id);
-        if (!lead) return;
-        document.getElementById("entryModalTitle").textContent = "Edit Lead";
-        document.getElementById("entryTitle").value = lead.title || "";
-        document.getElementById("entryClient").value = lead.client || "";
-        document.getElementById("entryValue").value = lead.value || 0;
-        document.getElementById("entryPhone").value = lead.phone || "";
-        document.getElementById("entryEmail").value = lead.email || "";
-        document.getElementById("entryEmailId").value = lead.emailId || "";
-        document.getElementById("entryPriority").value = lead.priority || "Weekly";
-        document.getElementById("entrySource").value = lead.source || "Gmail";
-        document.getElementById("entryStatus").value = lead.status || "New";
-        document.getElementById("entryWaitingFor").value = lead.waitingFor || "";
-        document.getElementById("entryNotes").value = lead.notes || "";
-      } else {
-        document.getElementById("entryModalTitle").textContent = "Add New Lead";
-      }
-
-      const modal = document.getElementById("entryModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeEntryModal() {
-      const modal = document.getElementById("entryModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function saveEntry(e) {
-      e.preventDefault();
-      const id = document.getElementById("entryId").value;
-      const payload = {
-        title: document.getElementById("entryTitle").value.trim(),
-        client: document.getElementById("entryClient").value.trim(),
-        value: Number(document.getElementById("entryValue").value) || 0,
-        phone: document.getElementById("entryPhone").value.trim(),
-        email: document.getElementById("entryEmail").value.trim(),
-        emailId: document.getElementById("entryEmailId").value.trim(),
-        priority: document.getElementById("entryPriority").value,
-        source: document.getElementById("entrySource").value,
-        status: document.getElementById("entryStatus").value,
-        waitingFor: document.getElementById("entryWaitingFor").value.trim(),
-        notes: document.getElementById("entryNotes").value.trim(),
-      };
-
-      if (id) {
-        const idx = leads.findIndex(l => l.id === id);
-        if (idx !== -1) leads[idx] = { ...leads[idx], ...payload };
-        showToast("Lead updated");
-      } else {
-        leads.unshift({
-          id: "lead-" + Date.now(),
-          ...payload,
-          createdAt: new Date().toISOString()
+            const email = (user.email || '').toLowerCase();
+            if (ALLOWED_EMAILS.includes(email)) {
+                authMessage.classList.add('hidden');
+                unauthorizedSignOutBtn.classList.add('hidden');
+                enterAppShell(user, false);
+            } else {
+                appShell.classList.add('hidden');
+                authScreen.classList.remove('hidden');
+                showAuthMessage(`<strong>Access Denied:</strong> <code>${escapeHtml(user.email)}</code> is not authorized to view Forged in Carbon leads. Please sign in with <code>neels.dutoit74@gmail.com</code> or <code>neels@fic-3d.co.za</code>.`, 'error');
+                unauthorizedSignOutBtn.classList.remove('hidden');
+            }
         });
-        showToast("New lead added");
-      }
 
-      persistLeads();
-      closeEntryModal();
-      renderLeads();
-    }
+        document.getElementById('googleSignInBtn').addEventListener('click', async () => {
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                console.error('Sign in error:', err);
+                if (err.code === 'auth/unauthorized-domain') {
+                    showAuthMessage(`<strong>Domain not authorized yet:</strong> Upload this file to <code>fic-3d.co.za</code> (or add this preview domain in Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains). You can also use <strong>Preview Mode</strong> below.`, 'info');
+                } else {
+                    showAuthMessage(`Sign-in cancelled or failed (${escapeHtml(err.code || err.message)}).`, 'error');
+                }
+            }
+        });
 
-    // =========================================================
-    // AI DRAFT REPLY GENERATOR
-    // =========================================================
-    function openDraftModal(id) {
-      activeDraftLead = leads.find(l => l.id === id);
-      if (!activeDraftLead) return;
-      document.getElementById("draftLeadSubtitle").textContent = `${activeDraftLead.client} • ${activeDraftLead.title}`;
-      setDraftTone("quote");
-      const modal = document.getElementById("draftModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
+        async function handleSignOut() {
+            if (isDemoMode) {
+                isDemoMode = false;
+                appShell.classList.add('hidden');
+                authScreen.classList.remove('hidden');
+                leads = [];
+                return;
+            }
+            if (unsubscribeLeads) { unsubscribeLeads(); unsubscribeLeads = null; }
+            await signOut(auth);
+            showToast('Signed out safely.', 'info');
+        }
 
-    function closeDraftModal() {
-      const modal = document.getElementById("draftModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
+        document.getElementById('signOutBtn').addEventListener('click', handleSignOut);
+        unauthorizedSignOutBtn.addEventListener('click', handleSignOut);
 
-    function setDraftTone(tone) {
-      activeDraftTone = tone;
-      document.querySelectorAll(".tone-btn").forEach(btn => {
-        const isCurrent = btn.id === `tone-${tone}`;
-        btn.className = `tone-btn flex-1 py-1.5 rounded-xl text-xs font-bold transition ${
-          isCurrent
-            ? "bg-cyan-500 text-black cyan-glow"
-            : "bg-carbon-900 text-slate-400 border border-white/10 hover:text-white"
-        }`;
-      });
-      if (!activeDraftLead) return;
-      document.getElementById("draftTextarea").value = generateDraftText(activeDraftLead, tone);
-    }
+        // Collapsible Preview Mode Link
+        document.getElementById('togglePreviewLink').addEventListener('click', () => {
+            const panel = document.getElementById('previewPanel');
+            const chevron = document.getElementById('previewChevron');
+            panel.classList.toggle('hidden');
+            chevron.classList.toggle('fa-chevron-up');
+        });
+        document.getElementById('enterDemoBtn').addEventListener('click', () => {
+            enterAppShell(null, true);
+            showToast('Entered Offline Demo Mode', 'info');
+        });
 
-    function generateDraftText(lead, tone) {
-      const firstName = lead.client.split(" ")[0] || "there";
-      const valText = lead.value > 0 ? formatRand(lead.value) : "TBC once confirmed";
-      const isScan = /scan|3dgs|splat|drainage|raptor|cad|reverse/i.test(lead.title + " " + lead.notes);
+        // ==================== FIRESTORE REAL-TIME SYNC ====================
+        function startFirestoreListener() {
+            if (unsubscribeLeads) unsubscribeLeads();
+            const q = query(collection(db, COLLECTION_NAME), orderBy('createdAt', 'desc'));
+            unsubscribeLeads = onSnapshot(q, (snapshot) => {
+                leads = snapshot.docs.map(docSnap => ({
+                    id: docSnap.id,
+                    ...docSnap.data()
+                }));
+                renderLeads();
+            }, (error) => {
+                console.error('Firestore listener error:', error);
+                showToast('Firestore sync error: ' + error.message, 'warning');
+            });
+            setPriorityTab('Daily');
+        }
 
-      if (tone === "quote") {
-        return `Hi ${firstName},
+        async function createLeadInDb(data) {
+            if (isDemoMode) {
+                leads.unshift({ id: 'demo-' + Date.now(), ...data, createdAt: Date.now() });
+                renderLeads();
+                return;
+            }
+            await addDoc(collection(db, COLLECTION_NAME), {
+                ...data,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            });
+        }
 
-Thanks for reaching out to Forged in Carbon regarding "${lead.title}".
+        async function updateLeadInDb(id, updates) {
+            if (isDemoMode) {
+                const idx = leads.findIndex(l => l.id === id);
+                if (idx !== -1) leads[idx] = { ...leads[idx], ...updates };
+                renderLeads();
+                return;
+            }
+            await updateDoc(doc(db, COLLECTION_NAME, id), {
+                ...updates,
+                updatedAt: serverTimestamp()
+            });
+        }
 
-Based on the scope so far, our estimated starting quote is ${valText} (excl. courier if applicable).
-${isScan
-  ? "We can schedule a high-precision Creality Raptor 3D scan at our Westville workshop, or arrange an on-site capture depending on location."
-  : "We'll confirm material specs (e.g., PETG-CF / Nylon / Forged Carbon) and lead time before kicking off production."}
+        async function deleteLeadInDb(id) {
+            if (isDemoMode) {
+                leads = leads.filter(l => l.id !== id);
+                renderLeads();
+                return;
+            }
+            await deleteDoc(doc(db, COLLECTION_NAME, id));
+        }
 
-Let me know if you'd like to proceed and I'll send over the booking details!
+        // Load 4 Sample Leads button
+        document.getElementById('loadSamplesBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('loadSamplesBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading samples...';
+            try {
+                for (const item of SAMPLE_LEADS) {
+                    await createLeadInDb(item);
+                }
+                showToast('4 Forged in Carbon sample leads added!', 'success');
+            } catch (err) {
+                showToast('Failed to add samples: ' + err.message, 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Load 4 Sample Leads';
+            }
+        });
 
-Best regards,
-Neels du Toit
-Forged in Carbon | fic-3d.co.za`;
-      }
+        // ==================== UI RENDERING ====================
+        function updateStats() {
+            const active = leads.filter(l => l.status !== 'Completed').length;
+            const daily = leads.filter(l => l.priority === 'Daily' && l.status !== 'Completed').length;
+            const waiting = leads.filter(l => l.status !== 'Completed' && (l.status === 'Waiting on Client' || (l.waitingFor && l.waitingFor.trim() !== ''))).length;
 
-      if (tone === "info") {
-        return `Hi ${firstName},
+            document.getElementById('statActive').textContent = active;
+            document.getElementById('statDaily').textContent = daily;
+            document.getElementById('statWaiting').textContent = waiting;
+        }
 
-Thank you for your inquiry on "${lead.title}"!
+        function setPriorityTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cyan-electric text-carbon-950 cyan-glow';
+                } else {
+                    btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-400 hover:text-white hover:bg-carbon-800';
+                }
+            });
+            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+                if (btn.dataset.mobTab === tab) {
+                    btn.classList.add('text-cyan-electric');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('text-cyan-electric');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+            renderLeads();
+        }
 
-To give you an accurate quote and turnaround time, could you please share:
-1. Clear photos of the part / area from a few angles
-2. Approximate overall dimensions
-${isScan ? "3. Whether you can drop the part off in Westville for a Creality Raptor 3D scan" : "3. Any specific strength, heat-resistance, or surface finish requirements"}
+        function getSourceBadge(source) {
+            const styles = {
+                'Formspree': 'bg-cyan-500/15 text-cyan-electric border-cyan-500/30',
+                'FB Marketplace': 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+                'Gmail': 'bg-rose-500/15 text-rose-400 border-rose-500/30',
+                'Manual': 'bg-slate-500/15 text-slate-300 border-slate-500/30'
+            };
+            const icons = {
+                'Formspree': 'fa-globe',
+                'FB Marketplace': 'fa-brands fa-facebook-messenger',
+                'Gmail': 'fa-envelope',
+                'Manual': 'fa-pen-nib'
+            };
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${styles[source] || styles['Manual']}"><i class="fa-solid ${icons[source] || 'fa-tag'} text-[10px]"></i>${escapeHtml(source)}</span>`;
+        }
 
-Looking forward to helping you get this built!
+        function getPriorityBadge(priority) {
+            const styles = {
+                'Daily': 'bg-cyan-electric/20 text-cyan-electric border-cyan-electric/40',
+                'Weekly': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                'Monthly': 'bg-slate-600/25 text-slate-300 border-slate-500/30'
+            };
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-display tracking-wider uppercase border ${styles[priority] || styles['Weekly']}">${escapeHtml(priority)}</span>`;
+        }
 
-Cheers,
-Neels du Toit
-Forged in Carbon | fic-3d.co.za`;
-      }
+        function renderLeads() {
+            updateStats();
+            const container = document.getElementById('leadsContainer');
+            const emptyDb = document.getElementById('emptyDatabaseBanner');
+            const emptyFilter = document.getElementById('emptyFilterState');
 
-      return `Hi ${firstName},
+            if (leads.length === 0) {
+                container.innerHTML = '';
+                emptyFilter.classList.add('hidden');
+                emptyDb.classList.remove('hidden');
+                return;
+            }
+            emptyDb.classList.add('hidden');
 
-Just checking in quickly on your "${lead.title}" project${lead.waitingFor ? ` — we're still waiting on ${lead.waitingFor.toLowerCase()} whenever you're ready` : ""}.
+            const sourceFilter = document.getElementById('sourceFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
 
-No rush at all, just let me know if you'd like us to keep a slot open in our workshop schedule this week!
+            const filtered = leads.filter(lead => {
+                const matchTab = currentTab === 'All' || lead.priority === currentTab;
+                const matchSource = sourceFilter === 'All' || lead.source === sourceFilter;
+                const matchSearch = !search ||
+                    (lead.title || '').toLowerCase().includes(search) ||
+                    (lead.client || '').toLowerCase().includes(search) ||
+                    (lead.notes || '').toLowerCase().includes(search) ||
+                    (lead.waitingFor || '').toLowerCase().includes(search);
+                return matchTab && matchSource && matchSearch;
+            });
 
-Best,
-Neels du Toit
-Forged in Carbon | fic-3d.co.za`;
-    }
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyFilter.classList.remove('hidden');
+                return;
+            }
+            emptyFilter.classList.add('hidden');
 
-    function copyDraft() {
-      const textarea = document.getElementById("draftTextarea");
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast("Draft copied to clipboard!");
-      } catch (e) {
-        showToast("Please select and copy manually");
-      }
-    }
+            container.innerHTML = filtered.map(lead => {
+                const isCompleted = lead.status === 'Completed';
+                const hasWaiting = lead.waitingFor && lead.waitingFor.trim() !== '';
 
-    function launchDraftWhatsApp() {
-      if (!activeDraftLead) return;
-      const num = cleanPhoneForWA(activeDraftLead.phone);
-      const msg = encodeURIComponent(document.getElementById("draftTextarea").value);
-      window.open(num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
-    }
+                return `
+                <article data-id="${escapeHtml(lead.id)}" class="bg-carbon-800 border border-carbon-700 rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition card-hover ${isCompleted ? 'opacity-60' : ''}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                ${getPriorityBadge(lead.priority)}
+                                ${getSourceBadge(lead.source)}
+                            </div>
+                            <h3 class="font-semibold text-white text-base leading-snug ${isCompleted ? 'line-through text-slate-400' : ''}">${escapeHtml(lead.title || 'Untitled Job')}</h3>
+                            <p class="text-xs text-slate-400 mt-0.5 truncate"><i class="fa-regular fa-user mr-1 text-slate-500"></i>${escapeHtml(lead.client)} ${lead.contact ? '&bull; ' + escapeHtml(lead.contact) : ''}</p>
+                        </div>
+                    </div>
 
-    function launchDraftEmail() {
-      if (!activeDraftLead) return;
-      const subject = encodeURIComponent(`Forged in Carbon | ${activeDraftLead.title}`);
-      const body = encodeURIComponent(document.getElementById("draftTextarea").value);
-      window.location.href = `mailto:${activeDraftLead.email || ""}?subject=${subject}&body=${body}`;
-    }
+                    <p class="text-sm text-slate-300 leading-relaxed bg-carbon-900/60 border border-carbon-700/60 rounded-xl p-3">
+                        ${escapeHtml(lead.notes || '')}
+                    </p>
 
-    // =========================================================
-    // AI VOICE: DAILY BRIEFING & VOICE ADD LEAD
-    // =========================================================
-    function speakDailyBriefing() {
-      if (!("speechSynthesis" in window)) {
-        showToast("Speech synthesis not supported on this browser");
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const openLeads = leads.filter(l => l.status !== "Completed");
-      const daily = openLeads.filter(l => l.priority === "Daily");
-      const stale = leads.filter(isLeadStale);
-      const total = openLeads.reduce((s, l) => s + (Number(l.value) || 0), 0);
+                    <!-- Highlighted Waiting For / Blocker Box -->
+                    ${hasWaiting ? `
+                    <div class="flex items-start gap-2.5 bg-amber-500/10 border border-amber-500/35 rounded-xl px-3 py-2.5 text-xs text-amber-200">
+                        <i class="fa-solid fa-hourglass-half text-amber-400 mt-0.5 shrink-0"></i>
+                        <div class="min-w-0 flex-1">
+                            <span class="font-semibold text-amber-400 uppercase tracking-wider text-[10px] block">Waiting For / Blocker</span>
+                            <span>${escapeHtml(lead.waitingFor)}</span>
+                        </div>
+                    </div>` : ''}
 
-      const text = `Good day Neels. You have ${openLeads.length} active leads in your Forged in Carbon pipeline totaling ${total} Rand. ${daily.length} are marked as Daily Focus${daily.length ? ", including " + daily[0].title + " for " + daily[0].client : ""}. ${stale.length > 0 ? `Heads up: ${stale.length} lead${stale.length > 1 ? "s have" : " has"} been waiting over 48 hours and need a follow-up.` : "All leads are currently fresh with no stale alerts."}`;
+                    <!-- Inline Status & Action Row -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-carbon-700/80 mt-auto">
+                        <select data-action="status" data-id="${escapeHtml(lead.id)}" class="bg-carbon-900 border border-carbon-600 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-electric">
+                            ${['New', 'In Progress', 'Waiting on Client', 'Quoted', 'Completed'].map(st =>
+                                `<option value="${st}" ${lead.status === st ? 'selected' : ''}>${st}</option>`
+                            ).join('')}
+                        </select>
 
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 1.02;
-      utter.pitch = 1.0;
-      document.getElementById("voiceStatusPill").textContent = "Speaking";
-      utter.onend = () => { document.getElementById("voiceStatusPill").textContent = "Ready"; };
-      window.speechSynthesis.speak(utter);
-      showToast("Playing AI Daily Briefing...");
-    }
+                        <div class="flex items-center gap-1">
+                            <button data-action="edit" data-id="${escapeHtml(lead.id)}" class="p-2 rounded-lg text-slate-400 hover:text-cyan-electric hover:bg-carbon-700/70 transition" title="Quick Edit">
+                                <i class="fa-solid fa-pen-to-square text-sm"></i>
+                            </button>
+                            <button data-action="delete" data-id="${escapeHtml(lead.id)}" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-carbon-700/70 transition" title="Delete Entry">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
 
-    function startVoiceLeadCapture() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast("Voice recognition not supported here — use + Add Entry");
-        return;
-      }
+        // Event delegation for lead cards
+        document.getElementById('leadsContainer').addEventListener('change', async (e) => {
+            if (e.target.dataset.action === 'status') {
+                const id = e.target.dataset.id;
+                const val = e.target.value;
+                await updateLeadInDb(id, { status: val });
+                showToast(`Status updated to "${val}"`, 'info');
+            }
+        });
+        document.getElementById('leadsContainer').addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            if (btn.dataset.action === 'edit') {
+                openEditModal(id);
+            } else if (btn.dataset.action === 'delete') {
+                await deleteLeadInDb(id);
+                showToast('Entry deleted.', 'warning');
+            }
+        });
 
-      const recognition = new SpeechRecognition();
-      recognition.lang = "en-ZA";
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
+        // ==================== MODALS & FORMS ====================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+            btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
 
-      const micBtn = document.getElementById("floatingMicBtn");
-      const pill = document.getElementById("voiceStatusPill");
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'NEW BUSINESS ENTRY';
+            document.getElementById('entryForm').reset();
+            document.getElementById('entryId').value = '';
+            document.getElementById('entryPriority').value = currentTab === 'All' ? 'Daily' : currentTab;
+            openModal('entryModal');
+        }
 
-      micBtn.classList.add("listening-ring");
-      pill.textContent = "Listening...";
-      showToast('Say e.g. "Add a daily lead for John, Land Rover spacer, waiting on measurements, R2500"');
+        function openEditModal(id) {
+            const lead = leads.find(l => l.id === id);
+            if (!lead) return;
+            document.getElementById('modalTitle').textContent = 'EDIT ENTRY';
+            document.getElementById('entryId').value = lead.id;
+            document.getElementById('entryTitle').value = lead.title || '';
+            document.getElementById('entryClient').value = lead.client || '';
+            document.getElementById('entryContact').value = lead.contact || '';
+            document.getElementById('entrySource').value = lead.source || 'Manual';
+            document.getElementById('entryPriority').value = lead.priority || 'Daily';
+            document.getElementById('entryStatus').value = lead.status || 'New';
+            document.getElementById('entryWaiting').value = lead.waitingFor || '';
+            document.getElementById('entryNotes').value = lead.notes || '';
+            openModal('entryModal');
+        }
 
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        parseAndAddVoiceLead(transcript);
-      };
+        document.getElementById('entryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('entryId').value;
+            const payload = {
+                title: document.getElementById('entryTitle').value.trim(),
+                client: document.getElementById('entryClient').value.trim(),
+                contact: document.getElementById('entryContact').value.trim(),
+                source: document.getElementById('entrySource').value,
+                priority: document.getElementById('entryPriority').value,
+                status: document.getElementById('entryStatus').value,
+                waitingFor: document.getElementById('entryWaiting').value.trim(),
+                notes: document.getElementById('entryNotes').value.trim()
+            };
 
-      recognition.onerror = () => {
-        showToast("Could not hear clearly. Please try again.");
-      };
+            const btn = document.getElementById('saveEntryBtn');
+            btn.disabled = true;
+            try {
+                if (id) {
+                    await updateLeadInDb(id, payload);
+                    showToast(`Updated "${payload.title}"`, 'success');
+                } else {
+                    await createLeadInDb(payload);
+                    showToast(`Saved "${payload.title}" to Firestore`, 'success');
+                }
+                closeModal('entryModal');
+            } catch (err) {
+                showToast('Error saving entry: ' + err.message, 'warning');
+            } finally {
+                btn.disabled = false;
+            }
+        });
 
-      recognition.onend = () => {
-        micBtn.classList.remove("listening-ring");
-        pill.textContent = "Ready";
-      };
+        // Navigation & Filter bindings
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => setPriorityTab(btn.dataset.tab));
+        });
+        document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => setPriorityTab(btn.dataset.mobTab));
+        });
+        document.getElementById('statDailyCard').addEventListener('click', () => setPriorityTab('Daily'));
+        document.getElementById('searchInput').addEventListener('input', renderLeads);
+        document.getElementById('sourceFilter').addEventListener('change', renderLeads);
+        document.getElementById('headerAddBtn').addEventListener('click', openAddModal);
+        document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
+        document.getElementById('mobAddBtn').addEventListener('click', openAddModal);
+        document.getElementById('openRulesBtn').addEventListener('click', () => openModal('rulesModal'));
 
-      recognition.start();
-    }
+        // Copy Firestore Rules
+        document.getElementById('copyRulesBtn').addEventListener('click', () => {
+            const text = document.getElementById('firestoreRulesCode').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Firestore Security Rules copied!', 'success');
+        });
 
-    function parseAndAddVoiceLead(transcript) {
-      const text = transcript.trim();
-      let priority = "Weekly";
-      if (/daily|urgent/i.test(text)) priority = "Daily";
-      else if (/monthly/i.test(text)) priority = "Monthly";
+        // ==================== J.A.R.V.I.S. GEMINI LIVE VOICE ENGINE (WEBRTC) ====================
+        const GEMINI_WEBRTC_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+        const DEFAULT_JARVIS_VOICES = [
+            { id: 'en-gb-advisor-10', label: 'JARVIS Classic (Advisor 10)', accent: 'Bristol EN-GB', style: 'Calm, low pitch, subtle dry wit' },
+            { id: 'en-gb-training-1', label: 'JARVIS Executive (Training 1)', accent: 'Winchester EN-GB', style: 'Deep, confident, crisp & clear' },
+            { id: 'en-gb-assistant-4', label: 'JARVIS Modern (Assistant 4)', accent: 'Winchester EN-GB', style: 'Confident, clear, low pitch' },
+            { id: 'en-gb-concierge-10', label: 'JARVIS Butler (Concierge 10)', accent: 'Liverpool EN-GB', style: 'Deep, velvety, unhurried' },
+            { id: 'en-gb-advisor-8', label: 'JARVIS Precision (Advisor 8)', accent: 'Winchester EN-GB', style: 'Crisp, composed, authoritative' },
+            { id: 'en-gb-storyteller-4', label: 'JARVIS Cinema (Storyteller 4)', accent: 'Bristol EN-GB', style: 'Deep, velvety, measured' },
+            { id: 'en-gb-techagent-3', label: 'JARVIS Ops (Tech Advisor 3)', accent: 'Glasgow EN-GB', style: 'Reflective, calm, reassuring' },
+            { id: 'en-gb-podcaster-11', label: 'JARVIS Direct (Briefing 11)', accent: 'Liverpool EN-GB', style: 'Objective, direct, helpful' },
+            { id: 'en-gb-tutor-8', label: 'JARVIS Archivist (Tutor 8)', accent: 'Winchester EN-GB', style: 'Low pitch, calm & relaxed' },
+        ];
 
-      const valueMatch = text.match(/r\s*(\d[\d\s,]*)/i) || text.match(/(\d{3,6})\s*rand/i);
-      const value = valueMatch ? Number(valueMatch[1].replace(/[\s,]/g, "")) : 0;
+        const jarvisPrefs = {
+            voice: localStorage.getItem('fic_jarvis_voice') || 'en-gb-advisor-10',
+            model: localStorage.getItem('fic_jarvis_model') || 'gemini-live-1',
+            serverUrl: localStorage.getItem('fic_jarvis_server') || '',
+            strictAirlock: localStorage.getItem('fic_jarvis_strict_airlock') === '1',
+            sfxEnabled: localStorage.getItem('fic_jarvis_sfx') !== '0',
+        };
 
-      const waitingMatch = text.match(/waiting\s+(?:on|for)\s+([^,.]+)/i);
-      const waitingFor = waitingMatch ? waitingMatch[1].trim() : "";
+        const jarvis = {
+            state: 'standby', // standby | connecting | listening | speaking | thinking | airlock | error
+            pc: null,
+            dc: null,
+            localStream: null,
+            remoteStream: null,
+            audioCtx: null,
+            micAnalyser: null,
+            outAnalyser: null,
+            micBins: null,
+            outBins: null,
+            interactionId: null,
+            authToken: null,
+            muted: false,
+            serverOnline: false,
+            sessionStartedAt: 0,
+            timerInterval: null,
+            rafId: null,
+            transcriptMap: new Map(),
+            pendingAirlock: null,
+            reconnecting: false,
+            manualClose: false,
+            lastEventTs: 0,
+        };
 
-      const clientMatch = text.match(/for\s+([a-zA-Z ]+?)(?:,|$|\s+waiting|\s+r\s*\d)/i);
-      const client = clientMatch ? clientMatch[1].trim() : "Voice Client";
+        const voiceDialog = document.getElementById('voiceModal');
+        const jarvisPanel = document.getElementById('jarvisPanel');
+        const jarvisCanvas = document.getElementById('jarvisCanvas');
+        const jarvisCtx = jarvisCanvas.getContext('2d');
+        const jarvisRemoteAudio = document.getElementById('jarvisRemoteAudio');
+        const jarvisVoiceSelect = document.getElementById('jarvisVoiceSelect');
+        const jarvisModelSelect = document.getElementById('jarvisModelSelect');
+        const jarvisServerUrlInput = document.getElementById('jarvisServerUrl');
+        const jarvisStrictAirlockInput = document.getElementById('jarvisStrictAirlock');
+        const jarvisServerHint = document.getElementById('jarvisServerHint');
+        const jarvisActivityBar = document.getElementById('jarvisActivityBar');
+        const jarvisAirlockCard = document.getElementById('jarvisAirlockCard');
+        const jarvisAirlockSummary = document.getElementById('jarvisAirlockSummary');
+        const jarvisVoiceOutput = document.getElementById('voiceOutput');
+        const jarvisMuteBtn = document.getElementById('jarvisMuteBtn');
+        const jarvisEndBtn = document.getElementById('jarvisEndBtn');
+        const jarvisTimerEl = document.getElementById('jarvisTimer');
+        const jarvisSfxBtn = document.getElementById('jarvisSfxBtn');
+        const jarvisConfigBtn = document.getElementById('jarvisConfigBtn');
+        const jarvisConfigDrawer = document.getElementById('jarvisConfigDrawer');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      const parts = text.split(",").map(p => p.trim()).filter(Boolean);
-      let title = parts.length >= 2 ? parts[1] : text.replace(/add\s+(a\s+)?(daily|weekly|monthly)?\s*lead/i, "").trim();
-      if (!title) title = "Voice Captured Lead";
+        function getApiBase() {
+            const custom = (jarvisPrefs.serverUrl || '').trim().replace(/\/+$/, '');
+            if (custom) return custom;
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                return window.location.origin;
+            }
+            return 'http://localhost:3000';
+        }
 
-      const newLead = {
-        id: "lead-" + Date.now(),
-        title: title.charAt(0).toUpperCase() + title.slice(1),
-        client: client.charAt(0).toUpperCase() + client.slice(1),
-        email: "",
-        phone: "",
-        emailId: "",
-        source: "Voice",
-        priority,
-        status: waitingFor ? "Waiting" : "New",
-        value,
-        waitingFor,
-        notes: `Captured via Voice: "${text}"`,
-        createdAt: new Date().toISOString()
-      };
+        function populateVoiceSelect(voices = DEFAULT_JARVIS_VOICES) {
+            jarvisVoiceSelect.innerHTML = voices.map(v =>
+                `<option value="${escapeHtml(v.id)}">${escapeHtml(v.label)} — ${escapeHtml(v.accent || '')}</option>`
+            ).join('');
+            if ([...jarvisVoiceSelect.options].some(o => o.value === jarvisPrefs.voice)) {
+                jarvisVoiceSelect.value = jarvisPrefs.voice;
+            } else if (voices.length > 0) {
+                jarvisPrefs.voice = voices[0].id;
+                jarvisVoiceSelect.value = voices[0].id;
+            }
+            updateVoiceBadge();
+        }
 
-      leads.unshift(newLead);
-      persistLeads();
-      renderLeads();
-      showToast(`Added "${newLead.title}" (${formatRand(value)})`);
-    }
+        function updateVoiceBadge() {
+            const label = jarvisPrefs.voice.replace('en-gb-', '').toUpperCase();
+            document.getElementById('jarvisVoiceBadge').textContent = `EN-GB · ${label}`;
+        }
 
-    // =========================================================
-    // RULES MODAL & TOAST
-    // =========================================================
-    function openRulesModal() {
-      const modal = document.getElementById("rulesModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
+        function initJarvisControls() {
+            populateVoiceSelect(DEFAULT_JARVIS_VOICES);
+            jarvisModelSelect.value = jarvisPrefs.model;
+            jarvisServerUrlInput.value = jarvisPrefs.serverUrl;
+            jarvisStrictAirlockInput.checked = jarvisPrefs.strictAirlock;
+            updateSfxIcon();
+        }
 
-    function closeRulesModal() {
-      const modal = document.getElementById("rulesModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
+        function updateSfxIcon() {
+            jarvisSfxBtn.setAttribute('aria-pressed', String(jarvisPrefs.sfxEnabled));
+            jarvisSfxBtn.classList.toggle('text-cyan-electric', jarvisPrefs.sfxEnabled);
+            jarvisSfxBtn.classList.toggle('text-slate-500', !jarvisPrefs.sfxEnabled);
+            jarvisSfxBtn.innerHTML = jarvisPrefs.sfxEnabled
+                ? '<i class="fa-solid fa-volume-high"></i>'
+                : '<i class="fa-solid fa-volume-xmark"></i>';
+        }
 
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("opacity-0", "pointer-events-none");
-      toast.classList.add("opacity-100");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100");
-        toast.classList.add("opacity-0", "pointer-events-none");
-      }, 3200);
-    }
+        // Synthesized Stark-style HUD telemetry chimes (zero external audio files)
+        function ensureAudioCtx() {
+            if (!jarvis.audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) jarvis.audioCtx = new AC();
+            }
+            if (jarvis.audioCtx && jarvis.audioCtx.state === 'suspended') {
+                jarvis.audioCtx.resume().catch(() => {});
+            }
+            return jarvis.audioCtx;
+        }
 
-    // Init
-    loadLeads();
-    updateFilterStyles();
-    renderLeads();
-  </script>
+        function playHudChime(kind) {
+            if (!jarvisPrefs.sfxEnabled) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const tones = {
+                powerup: [[293.66, 0, 0.22, 0.04], [440, 0.06, 0.26, 0.045], [587.33, 0.13, 0.36, 0.05]],
+                tool: [[660, 0, 0.08, 0.028], [880, 0.07, 0.1, 0.022]],
+                airlock: [[523.25, 0, 0.12, 0.05], [392, 0.14, 0.18, 0.05]],
+                down: [[523.25, 0, 0.14, 0.035], [329.63, 0.09, 0.22, 0.03]],
+            }[kind] || [];
+            for (const [freq, delay, dur, gainPeak] of tones) {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = kind === 'airlock' ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(freq, now + delay);
+                gain.gain.setValueAtTime(0.0001, now + delay);
+                gain.gain.exponentialRampToValueAtTime(gainPeak, now + delay + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + delay);
+                osc.stop(now + delay + dur + 0.02);
+            }
+        }
+
+        function setJarvisState(state, statusText) {
+            jarvis.state = state;
+            const pill = document.getElementById('jarvisStatePill');
+            const dot = document.getElementById('jarvisLiveDot');
+            const orbIcon = document.getElementById('micOrbIcon');
+            const orbLabel = document.getElementById('micOrbLabel');
+            const linkBadge = document.getElementById('jarvisLinkBadge');
+
+            jarvisPanel.classList.toggle('state-airlock', state === 'airlock');
+
+            const meta = {
+                standby: { pill: 'STANDBY', pCls: 'border-cyan-electric/35 text-cyan-electric', dCls: 'bg-slate-500', icon: 'fa-power-off', lbl: 'ENGAGE', link: 'WEBRTC · IDLE' },
+                connecting: { pill: 'INITIALISING', pCls: 'border-cyan-electric/60 text-cyan-electric', dCls: 'bg-cyan-electric animate-pulse', icon: 'fa-circle-notch fa-spin', lbl: 'LINKING', link: 'WEBRTC · SYNC' },
+                listening: { pill: 'ONLINE', pCls: 'border-emerald-400/50 text-emerald-300', dCls: 'bg-emerald-400 animate-pulse', icon: 'fa-waveform-lines fa-solid', lbl: 'LIVE', link: 'WEBRTC · LIVE' },
+                speaking: { pill: 'TRANSMITTING', pCls: 'border-sky-300/70 text-sky-200', dCls: 'bg-sky-300 animate-pulse', icon: 'fa-volume-high', lbl: 'SPEAKING', link: 'WEBRTC · LIVE' },
+                thinking: { pill: 'PROCESSING', pCls: 'border-cyan-300/60 text-cyan-200', dCls: 'bg-cyan-300 animate-pulse', icon: 'fa-microchip', lbl: 'THINKING', link: 'WEBRTC · LIVE' },
+                airlock: { pill: 'AIRLOCK', pCls: 'border-amber-400/80 text-amber-300', dCls: 'bg-amber-400 animate-pulse', icon: 'fa-shield-halved', lbl: 'LOCKED', link: 'AWAITING YES' },
+                error: { pill: 'OFFLINE', pCls: 'border-rose-500/60 text-rose-300', dCls: 'bg-rose-500', icon: 'fa-power-off', lbl: 'RETRY', link: 'LINK LOST' },
+            }[state] || { pill: 'STANDBY', pCls: 'border-cyan-electric/35 text-cyan-electric', dCls: 'bg-slate-500', icon: 'fa-power-off', lbl: 'ENGAGE', link: 'WEBRTC · IDLE' };
+
+            pill.textContent = meta.pill;
+            pill.className = `font-display text-[10px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full bg-carbon-900 border ${meta.pCls}`;
+            dot.className = `w-2 h-2 rounded-full ${meta.dCls}`;
+            orbIcon.innerHTML = `<i class="fa-solid ${meta.icon.replace('fa-waveform-lines fa-solid', 'fa-wave-square')}"></i>`;
+            orbLabel.textContent = meta.lbl;
+            linkBadge.textContent = meta.link;
+
+            if (typeof statusText === 'string') {
+                document.getElementById('voiceStatus').textContent = statusText;
+            }
+        }
+
+        // ==================== ARC REACTOR / J.A.R.V.I.S. CANVAS RENDERER ====================
+        function sampleLevel(analyser, bins) {
+            if (!analyser || !bins) return 0;
+            analyser.getByteFrequencyData(bins);
+            let sum = 0;
+            const count = Math.min(bins.length, 48);
+            for (let i = 1; i < count; i++) sum += bins[i];
+            return Math.min(1, sum / (count * 135));
+        }
+
+        function startJarvisCanvasLoop() {
+            if (jarvis.rafId !== null) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const logical = 248;
+            jarvisCanvas.width = logical * dpr;
+            jarvisCanvas.height = logical * dpr;
+            jarvisCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const draw = (t) => {
+                if (!voiceDialog.open) {
+                    jarvis.rafId = null;
+                    return;
+                }
+                const w = logical;
+                const h = logical;
+                const cx = w / 2;
+                const cy = h / 2;
+                const reduced = prefersReducedMotion.matches;
+                const time = reduced ? 0 : t * 0.001;
+
+                const micLevel = jarvis.muted ? 0 : sampleLevel(jarvis.micAnalyser, jarvis.micBins);
+                const outLevel = sampleLevel(jarvis.outAnalyser, jarvis.outBins);
+                const activeEnergy = jarvis.state === 'speaking'
+                    ? Math.max(outLevel, 0.22)
+                    : jarvis.state === 'listening'
+                        ? Math.max(micLevel, outLevel * 0.85, 0.06)
+                        : jarvis.state === 'thinking' || jarvis.state === 'connecting'
+                            ? 0.25
+                            : jarvis.state === 'airlock'
+                                ? 0.3
+                                : 0.05;
+
+                // Auto-flip visual speaking/listening state smoothly from live remote audio
+                if (jarvis.dc && jarvis.dc.readyState === 'open' && jarvis.state !== 'airlock' && jarvis.state !== 'thinking') {
+                    if (outLevel > 0.09 && jarvis.state !== 'speaking') {
+                        setJarvisState('speaking', 'J.A.R.V.I.S. speaking — speak anytime to interrupt.');
+                    } else if (outLevel < 0.035 && jarvis.state === 'speaking' && performance.now() - jarvis.lastEventTs > 420) {
+                        setJarvisState('listening', jarvis.muted ? 'Mic muted — tap Mute Mic to resume.' : 'Listening live, sir...');
+                    }
+                }
+
+                // Palette by state
+                const rgb = jarvis.state === 'airlock'
+                    ? [245, 158, 11]
+                    : jarvis.state === 'speaking'
+                        ? [125, 249, 255]
+                        : jarvis.state === 'error'
+                            ? [244, 63, 94]
+                            : [0, 229, 255];
+                const col = (a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
+
+                jarvisCtx.clearRect(0, 0, w, h);
+
+                // Soft ambient radial core glow
+                const haloR = 86 + activeEnergy * 34;
+                const halo = jarvisCtx.createRadialGradient(cx, cy, 18, cx, cy, haloR);
+                halo.addColorStop(0, col(0.28 + activeEnergy * 0.28));
+                halo.addColorStop(0.52, col(0.08 + activeEnergy * 0.08));
+                halo.addColorStop(1, col(0));
+                jarvisCtx.fillStyle = halo;
+                jarvisCtx.beginPath();
+                jarvisCtx.arc(cx, cy, haloR, 0, Math.PI * 2);
+                jarvisCtx.fill();
+
+                // Outer segmented HUD ring
+                const speed1 = jarvis.state === 'connecting' ? 1.5 : jarvis.state === 'thinking' ? 0.9 : 0.22;
+                jarvisCtx.save();
+                jarvisCtx.translate(cx, cy);
+                jarvisCtx.rotate(time * speed1);
+                jarvisCtx.strokeStyle = col(0.42);
+                jarvisCtx.lineWidth = 2;
+                for (let i = 0; i < 6; i++) {
+                    const a0 = i * (Math.PI / 3) + 0.08;
+                    const a1 = a0 + 0.72;
+                    jarvisCtx.beginPath();
+                    jarvisCtx.arc(0, 0, 108, a0, a1);
+                    jarvisCtx.stroke();
+                }
+                jarvisCtx.restore();
+
+                // Subtle fine calibration circle
+                jarvisCtx.strokeStyle = col(0.18);
+                jarvisCtx.lineWidth = 1;
+                jarvisCtx.beginPath();
+                jarvisCtx.arc(cx, cy, 98, 0, Math.PI * 2);
+                jarvisCtx.stroke();
+
+                // Reactive 64-bar radial spectrum ring
+                const bars = 64;
+                const bins = jarvis.state === 'speaking' ? jarvis.outBins : (outLevel > micLevel ? jarvis.outBins : jarvis.micBins);
+                jarvisCtx.save();
+                jarvisCtx.translate(cx, cy);
+                for (let i = 0; i < bars; i++) {
+                    const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
+                    let amp = 0.08;
+                    if (bins) {
+                        const binIdx = Math.floor((i % (bars / 2)) / (bars / 2) * 40) + 1;
+                        amp = (bins[binIdx] || 0) / 255;
+                    } else if (!reduced && (jarvis.state === 'connecting' || jarvis.state === 'thinking')) {
+                        amp = 0.22 + 0.2 * Math.sin(time * 5 + i * 0.45);
+                    } else if (!reduced) {
+                        amp = 0.05 + 0.03 * Math.sin(time * 2.2 + i * 0.35);
+                    }
+                    const r0 = 73;
+                    const r1 = r0 + 3 + amp * (jarvis.state === 'standby' ? 8 : 24);
+                    jarvisCtx.strokeStyle = col(0.28 + amp * 0.72);
+                    jarvisCtx.lineWidth = 2.2;
+                    jarvisCtx.lineCap = 'round';
+                    jarvisCtx.beginPath();
+                    jarvisCtx.moveTo(Math.cos(angle) * r0, Math.sin(angle) * r0);
+                    jarvisCtx.lineTo(Math.cos(angle) * r1, Math.sin(angle) * r1);
+                    jarvisCtx.stroke();
+                }
+                jarvisCtx.restore();
+
+                // Counter-rotating inner arc ring
+                const speed2 = jarvis.state === 'speaking' ? -1.1 : jarvis.state === 'connecting' ? -1.8 : -0.38;
+                jarvisCtx.save();
+                jarvisCtx.translate(cx, cy);
+                jarvisCtx.rotate(time * speed2);
+                jarvisCtx.strokeStyle = col(0.75);
+                jarvisCtx.lineWidth = 2.5;
+                for (let i = 0; i < 3; i++) {
+                    const a0 = i * ((Math.PI * 2) / 3) + 0.18;
+                    const a1 = a0 + 1.35;
+                    jarvisCtx.beginPath();
+                    jarvisCtx.arc(0, 0, 62, a0, a1);
+                    jarvisCtx.stroke();
+                }
+                jarvisCtx.restore();
+
+                // Inner core disc
+                const coreR = 49 + activeEnergy * 6;
+                const coreGrad = jarvisCtx.createRadialGradient(cx, cy, 4, cx, cy, coreR);
+                coreGrad.addColorStop(0, col(0.26 + activeEnergy * 0.32));
+                coreGrad.addColorStop(0.78, col(0.11));
+                coreGrad.addColorStop(1, col(0.02));
+                jarvisCtx.fillStyle = coreGrad;
+                jarvisCtx.beginPath();
+                jarvisCtx.arc(cx, cy, coreR, 0, Math.PI * 2);
+                jarvisCtx.fill();
+
+                jarvisCtx.strokeStyle = col(0.85);
+                jarvisCtx.lineWidth = 1.6;
+                jarvisCtx.beginPath();
+                jarvisCtx.arc(cx, cy, coreR, 0, Math.PI * 2);
+                jarvisCtx.stroke();
+
+                jarvis.rafId = requestAnimationFrame(draw);
+            };
+            jarvis.rafId = requestAnimationFrame(draw);
+        }
+
+        function stopJarvisCanvasLoop() {
+            if (jarvis.rafId !== null) {
+                cancelAnimationFrame(jarvis.rafId);
+                jarvis.rafId = null;
+            }
+        }
+
+        // ==================== SERVER HEALTH & VOICE LIST ====================
+        async function checkJarvisServer() {
+            const base = getApiBase();
+            try {
+                const resp = await fetch(`${base}/api/health`, { method: 'GET' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                jarvis.serverOnline = Boolean(data.ok && data.hasKey);
+                if (jarvis.serverOnline) {
+                    jarvisServerHint.innerHTML = `<span class="text-emerald-400">● Live token server online</span> at <code>${escapeHtml(base)}</code>. Full Gemini Live British voice ready.`;
+                    fetch(`${base}/api/voices`).then(r => r.json()).then(vd => {
+                        if (Array.isArray(vd.voices) && vd.voices.length > 0) populateVoiceSelect(vd.voices);
+                    }).catch(() => {});
+                } else {
+                    jarvisServerHint.innerHTML = `<span class="text-amber-400">● Server reachable, but GEMINI_API_KEY is missing.</span> Check <code>gemini api.txt</code> or <code>.env</code>.`;
+                }
+            } catch {
+                jarvis.serverOnline = false;
+                jarvisServerHint.innerHTML = `<span class="text-amber-400">● Token server offline</span> (${escapeHtml(base)}). Run <code>start-jarvis.bat</code> locally or set your HTTPS tunnel URL above. Text/basic browser fallback stays available.`;
+            }
+            return jarvis.serverOnline;
+        }
+
+        // ==================== TRANSCRIPT & ACTIVITY UI ====================
+        function addActivityChip(label, tone = 'cyan') {
+            jarvisActivityBar.classList.remove('hidden');
+            jarvisActivityBar.classList.add('flex');
+            const styles = {
+                cyan: 'border-cyan-electric/35 text-cyan-electric bg-cyan-electric/10',
+                amber: 'border-amber-400/50 text-amber-300 bg-amber-500/10',
+                emerald: 'border-emerald-400/45 text-emerald-300 bg-emerald-500/10',
+                rose: 'border-rose-500/45 text-rose-300 bg-rose-500/10',
+            }[tone] || 'border-cyan-electric/35 text-cyan-electric bg-cyan-electric/10';
+            const chip = document.createElement('span');
+            chip.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium ${styles}`;
+            chip.textContent = label;
+            jarvisActivityBar.appendChild(chip);
+            while (jarvisActivityBar.children.length > 6) {
+                jarvisActivityBar.removeChild(jarvisActivityBar.firstChild);
+            }
+        }
+
+        function appendTranscriptBubble(source, text, key = null) {
+            if (!text || !text.trim()) return;
+            // Clear welcome placeholder on first real message
+            if (jarvisVoiceOutput.dataset.started !== '1') {
+                jarvisVoiceOutput.innerHTML = '';
+                jarvisVoiceOutput.dataset.started = '1';
+            }
+            let el = key ? jarvis.transcriptMap.get(key) : null;
+            if (!el) {
+                el = document.createElement('div');
+                el.className = source === 'user'
+                    ? 'ml-6 rounded-xl bg-carbon-800 border border-carbon-700 px-3 py-2 text-right'
+                    : 'mr-4 rounded-xl bg-cyan-electric/10 border border-cyan-electric/25 px-3 py-2';
+                el.innerHTML = `<span class="font-display text-[9px] tracking-[0.16em] uppercase block mb-0.5 ${source === 'user' ? 'text-slate-400' : 'text-cyan-electric'}">${source === 'user' ? 'YOU' : 'J.A.R.V.I.S.'}</span><span class="jarvis-bubble-text text-slate-100 leading-relaxed"></span>`;
+                jarvisVoiceOutput.appendChild(el);
+                if (key) jarvis.transcriptMap.set(key, el);
+            }
+            el.querySelector('.jarvis-bubble-text').textContent = text;
+            jarvisVoiceOutput.scrollTop = jarvisVoiceOutput.scrollHeight;
+        }
+
+        // ==================== AIRLOCK APPROVAL GATE ====================
+        function requestAirlockApproval(summaryText) {
+            return new Promise((resolve) => {
+                jarvis.pendingAirlock = resolve;
+                jarvisAirlockSummary.textContent = summaryText;
+                jarvisAirlockCard.classList.remove('hidden');
+                setJarvisState('airlock', 'Airlock engaged — awaiting your explicit confirmation, sir.');
+                playHudChime('airlock');
+            });
+        }
+
+        function resolveAirlock(allowed) {
+            if (!jarvis.pendingAirlock) return;
+            const resolver = jarvis.pendingAirlock;
+            jarvis.pendingAirlock = null;
+            jarvisAirlockCard.classList.add('hidden');
+            setJarvisState('listening', allowed ? 'Confirmed. Executing now, sir.' : 'Action cancelled by operator.');
+            resolver(allowed);
+        }
+
+        document.getElementById('jarvisAirlockAllow').addEventListener('click', () => resolveAirlock(true));
+        document.getElementById('jarvisAirlockDeny').addEventListener('click', () => resolveAirlock(false));
+
+        // ==================== LIVE TOOL EXECUTION ====================
+        function buildLeadsSummary() {
+            if (!leads || leads.length === 0) return 'No leads currently in Firestore.';
+            return leads.slice(0, 40).map(l =>
+                `- [id:${l.id}] (${l.priority} | ${l.status} | ${l.source}) ${l.title} — Client: ${l.client}${l.waitingFor ? ` | WAITING: ${l.waitingFor}` : ''}${l.notes ? ` | Note: ${String(l.notes).slice(0, 120)}` : ''}`
+            ).join('\n');
+        }
+
+        function findLeadByMatch(matchStr) {
+            if (!matchStr) return null;
+            const q = String(matchStr).toLowerCase().trim();
+            return leads.find(l => l.id === matchStr)
+                || leads.find(l => (l.title || '').toLowerCase() === q)
+                || leads.find(l => (l.title || '').toLowerCase().includes(q) || (l.client || '').toLowerCase().includes(q));
+        }
+
+        async function executeJarvisToolCall(ev) {
+            const { call_id, name, arguments: rawArgs } = ev;
+            const args = typeof rawArgs === 'string' ? JSON.parse(rawArgs || '{}') : (rawArgs || {});
+            playHudChime('tool');
+            let result = {};
+            let isError = false;
+
+            try {
+                if (name === 'get_leads') {
+                    addActivityChip('Querying leads', 'cyan');
+                    const priority = args.priority || 'All';
+                    const onlyWaiting = Boolean(args.only_waiting);
+                    const search = (args.search || '').toLowerCase().trim();
+                    const matches = leads.filter(l => {
+                        if (priority !== 'All' && l.priority !== priority) return false;
+                        if (onlyWaiting && (l.status === 'Completed' || !(l.status === 'Waiting on Client' || (l.waitingFor && l.waitingFor.trim())))) return false;
+                        if (search && ![l.title, l.client, l.notes, l.waitingFor].some(s => (s || '').toLowerCase().includes(search))) return false;
+                        return true;
+                    });
+                    result = {
+                        total_in_db: leads.length,
+                        matched_count: matches.length,
+                        leads: matches.slice(0, 25).map(l => ({
+                            id: l.id,
+                            title: l.title,
+                            client: l.client,
+                            contact: l.contact,
+                            source: l.source,
+                            priority: l.priority,
+                            status: l.status,
+                            waitingFor: l.waitingFor,
+                            notes: l.notes,
+                        })),
+                    };
+                } else if (name === 'add_lead') {
+                    const payload = {
+                        title: String(args.title || 'Voice Entry').trim(),
+                        client: String(args.client || 'Voice Entry').trim(),
+                        contact: String(args.contact || 'Captured via J.A.R.V.I.S.').trim(),
+                        source: ['Formspree', 'FB Marketplace', 'Gmail', 'Manual'].includes(args.source) ? args.source : 'Manual',
+                        priority: ['Daily', 'Weekly', 'Monthly'].includes(args.priority) ? args.priority : 'Daily',
+                        status: ['New', 'In Progress', 'Waiting on Client', 'Quoted', 'Completed'].includes(args.status) ? args.status : 'New',
+                        waitingFor: String(args.waitingFor || '').trim(),
+                        notes: String(args.notes || args.title || '').trim(),
+                    };
+                    if (jarvisPrefs.strictAirlock) {
+                        const ok = await requestAirlockApproval(`Add new ${payload.priority} lead "${payload.title}" for ${payload.client} (${payload.source}).`);
+                        if (!ok) {
+                            addActivityChip('Airlock denied: add_lead', 'amber');
+                            result = { status: 'denied_by_airlock', message: 'User declined adding this lead.' };
+                        } else {
+                            await createLeadInDb(payload);
+                            setPriorityTab(payload.priority);
+                            addActivityChip(`Added: ${payload.title.slice(0, 22)}`, 'emerald');
+                            showToast(`J.A.R.V.I.S. added "${payload.title}"`, 'success');
+                            result = { status: 'created', lead: payload };
+                        }
+                    } else {
+                        await createLeadInDb(payload);
+                        setPriorityTab(payload.priority);
+                        addActivityChip(`Added: ${payload.title.slice(0, 22)}`, 'emerald');
+                        showToast(`J.A.R.V.I.S. added "${payload.title}"`, 'success');
+                        result = { status: 'created', lead: payload };
+                    }
+                } else if (name === 'update_lead') {
+                    const target = findLeadByMatch(args.match);
+                    if (!target) {
+                        isError = true;
+                        result = { error: `No lead matched "${args.match}". Call get_leads to inspect available leads.` };
+                    } else {
+                        const updates = {};
+                        if (args.status) updates.status = args.status;
+                        if (args.priority) updates.priority = args.priority;
+                        if (typeof args.waitingFor === 'string') updates.waitingFor = args.waitingFor;
+                        if (typeof args.notes === 'string') updates.notes = args.notes;
+                        if (typeof args.appendNote === 'string' && args.appendNote.trim()) {
+                            updates.notes = `${target.notes ? target.notes + ' ' : ''}${args.appendNote.trim()}`;
+                        }
+                        if (jarvisPrefs.strictAirlock) {
+                            const desc = Object.entries(updates).map(([k, v]) => `${k} → "${v}"`).join(', ');
+                            const ok = await requestAirlockApproval(`Update "${target.title}" (${target.client}): ${desc}.`);
+                            if (!ok) {
+                                addActivityChip('Airlock denied: update_lead', 'amber');
+                                result = { status: 'denied_by_airlock', message: 'User declined updating this lead.' };
+                            } else {
+                                await updateLeadInDb(target.id, updates);
+                                addActivityChip(`Updated: ${target.title.slice(0, 20)}`, 'emerald');
+                                showToast(`J.A.R.V.I.S. updated "${target.title}"`, 'info');
+                                result = { status: 'updated', id: target.id, title: target.title, updates };
+                            }
+                        } else {
+                            await updateLeadInDb(target.id, updates);
+                            addActivityChip(`Updated: ${target.title.slice(0, 20)}`, 'emerald');
+                            showToast(`J.A.R.V.I.S. updated "${target.title}"`, 'info');
+                            result = { status: 'updated', id: target.id, title: target.title, updates };
+                        }
+                    }
+                } else if (name === 'delete_lead') {
+                    const target = findLeadByMatch(args.match);
+                    if (!target) {
+                        isError = true;
+                        result = { error: `No lead matched "${args.match}".` };
+                    } else {
+                        const reasonText = args.reason ? ` Reason: ${args.reason}` : '';
+                        const ok = await requestAirlockApproval(`PERMANENTLY DELETE "${target.title}" (${target.client})?${reasonText}`);
+                        if (!ok) {
+                            addActivityChip('Airlock blocked delete', 'amber');
+                            result = { status: 'denied_by_airlock', message: 'Deletion was cancelled by the operator.' };
+                        } else {
+                            await deleteLeadInDb(target.id);
+                            addActivityChip(`Deleted: ${target.title.slice(0, 20)}`, 'rose');
+                            showToast(`Deleted "${target.title}"`, 'warning');
+                            result = { status: 'deleted', title: target.title };
+                        }
+                    }
+                } else if (name === 'set_dashboard_view') {
+                    if (args.tab && ['Daily', 'Weekly', 'Monthly', 'All'].includes(args.tab)) {
+                        setPriorityTab(args.tab);
+                    }
+                    if (typeof args.search === 'string') {
+                        document.getElementById('searchInput').value = args.search;
+                        renderLeads();
+                    }
+                    addActivityChip(`View: ${args.tab || currentTab}`, 'cyan');
+                    result = { status: 'ok', active_tab: currentTab };
+                } else {
+                    isError = true;
+                    result = { error: `Unknown tool: ${name}` };
+                }
+            } catch (err) {
+                isError = true;
+                result = { error: err.message || String(err) };
+                addActivityChip(`Tool error: ${name}`, 'rose');
+            }
+
+            sendDataChannelEvent({
+                event_type: 'function_result',
+                call_id,
+                name,
+                is_error: isError,
+                result: JSON.stringify(result),
+            });
+        }
+
+        function sendDataChannelEvent(payload) {
+            if (jarvis.dc && jarvis.dc.readyState === 'open') {
+                jarvis.dc.send(JSON.stringify(payload));
+                return true;
+            }
+            return false;
+        }
+
+        function handleServerEvent(raw) {
+            let ev;
+            try { ev = JSON.parse(raw); } catch { return; }
+            jarvis.lastEventTs = performance.now();
+
+            switch (ev.event_type) {
+                case 'interaction.connected':
+                    setJarvisState('listening', 'Link established. Speak naturally, sir.');
+                    playHudChime('powerup');
+                    break;
+                case 'interaction.status_update':
+                    if (ev.status === 'idle' && jarvis.state === 'thinking') {
+                        setJarvisState('listening', jarvis.muted ? 'Mic muted.' : 'Standing by, sir.');
+                    } else if (ev.status === 'requires_action' && jarvis.state !== 'airlock') {
+                        setJarvisState('thinking', 'Executing system command...');
+                    } else if (ev.status === 'failed') {
+                        setJarvisState('error', 'Live session reported a failure.');
+                    }
+                    break;
+                case 'output.transcript.start':
+                case 'output.transcript.delta':
+                case 'output.transcript.stop': {
+                    const key = `${ev.source || 'model'}:${ev.transcript_id || 'default'}`;
+                    const prev = jarvis.transcriptMap.get(key);
+                    const prevText = prev ? prev.querySelector('.jarvis-bubble-text').textContent : '';
+                    const incoming = ev.text || '';
+                    const nextText = ev.event_type === 'output.transcript.delta'
+                        ? (ev.transcription_type === 'interim' ? incoming : prevText + incoming)
+                        : (incoming || prevText);
+                    if (nextText) {
+                        appendTranscriptBubble(ev.source === 'user' ? 'user' : 'model', nextText, key);
+                    }
+                    break;
+                }
+                case 'output.interrupted':
+                    if (jarvis.state === 'speaking') {
+                        setJarvisState('listening', 'Listening, sir...');
+                    }
+                    break;
+                case 'function_call':
+                    executeJarvisToolCall(ev);
+                    break;
+                case 'interaction.requires_reconnection':
+                    if (!jarvis.manualClose && jarvis.interactionId && jarvis.authToken) {
+                        reconnectWebRTC();
+                    }
+                    break;
+                case 'interaction.completed':
+                case 'interaction.cancelled':
+                    if (!jarvis.manualClose) disconnectJarvis(false);
+                    break;
+                case 'error':
+                    addActivityChip(ev.error?.code || 'error', 'rose');
+                    setJarvisState('error', ev.error?.message || 'Gemini Live error encountered.');
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // ==================== WEBRTC SESSION LIFECYCLE ====================
+        function startSessionTimer() {
+            stopSessionTimer();
+            jarvis.sessionStartedAt = Date.now();
+            jarvisTimerEl.classList.remove('hidden');
+            jarvisTimerEl.textContent = '00:00';
+            jarvis.timerInterval = setInterval(() => {
+                const secs = Math.floor((Date.now() - jarvis.sessionStartedAt) / 1000);
+                const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+                const ss = String(secs % 60).padStart(2, '0');
+                jarvisTimerEl.textContent = `${mm}:${ss}`;
+            }, 1000);
+        }
+
+        function stopSessionTimer() {
+            if (jarvis.timerInterval) {
+                clearInterval(jarvis.timerInterval);
+                jarvis.timerInterval = null;
+            }
+            jarvisTimerEl.classList.add('hidden');
+        }
+
+        function waitForIceGathering(pc, timeoutMs = 2500) {
+            if (pc.iceGatheringState === 'complete') return Promise.resolve();
+            return new Promise((resolve) => {
+                const timer = setTimeout(resolve, timeoutMs);
+                const onChange = () => {
+                    if (pc.iceGatheringState === 'complete') {
+                        clearTimeout(timer);
+                        pc.removeEventListener('icegatheringstatechange', onChange);
+                        resolve();
+                    }
+                };
+                pc.addEventListener('icegatheringstatechange', onChange);
+            });
+        }
+
+        async function establishWebRTC(interactionId, authToken) {
+            if (jarvis.pc) {
+                try { jarvis.pc.close(); } catch {}
+                jarvis.pc = null;
+            }
+
+            const pc = new RTCPeerConnection({
+                iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+            });
+            jarvis.pc = pc;
+
+            const dc = pc.createDataChannel('events');
+            jarvis.dc = dc;
+            dc.onopen = () => {
+                if (jarvis.state === 'connecting') {
+                    setJarvisState('listening', 'J.A.R.V.I.S. online. How may I assist you, sir?');
+                    playHudChime('powerup');
+                }
+            };
+            dc.onmessage = (e) => handleServerEvent(e.data);
+            dc.onclose = () => {
+                if (!jarvis.manualClose && jarvis.state !== 'standby' && jarvis.state !== 'error') {
+                    setJarvisState('standby', 'Voice channel closed.');
+                }
+            };
+
+            pc.ontrack = (event) => {
+                const stream = event.streams[0] || new MediaStream([event.track]);
+                jarvis.remoteStream = stream;
+                jarvisRemoteAudio.srcObject = stream;
+                jarvisRemoteAudio.play().catch(() => {});
+                const ctx = ensureAudioCtx();
+                if (ctx) {
+                    try {
+                        const src = ctx.createMediaStreamSource(stream);
+                        const analyser = ctx.createAnalyser();
+                        analyser.fftSize = 256;
+                        analyser.smoothingTimeConstant = 0.78;
+                        src.connect(analyser);
+                        jarvis.outAnalyser = analyser;
+                        jarvis.outBins = new Uint8Array(analyser.frequencyBinCount);
+                    } catch {}
+                }
+            };
+
+            for (const track of jarvis.localStream.getAudioTracks()) {
+                pc.addTrack(track, jarvis.localStream);
+            }
+
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            await waitForIceGathering(pc);
+
+            const sdpResp = await fetch(
+                `${GEMINI_WEBRTC_BASE}/interactions/${encodeURIComponent(interactionId)}:webrtc`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'x-goog-api-key': authToken,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ offer_sdp: pc.localDescription.sdp }),
+                }
+            );
+            const sdpData = await sdpResp.json().catch(() => ({}));
+            if (!sdpResp.ok || !sdpData.answer_sdp) {
+                throw new Error(sdpData.error?.message || `WebRTC handshake failed (HTTP ${sdpResp.status})`);
+            }
+            await pc.setRemoteDescription({ type: 'answer', sdp: sdpData.answer_sdp });
+        }
+
+        async function reconnectWebRTC() {
+            if (jarvis.reconnecting || !jarvis.interactionId || !jarvis.authToken) return;
+            jarvis.reconnecting = true;
+            setJarvisState('connecting', 'Refreshing secure voice channel...');
+            try {
+                await establishWebRTC(jarvis.interactionId, jarvis.authToken);
+            } catch (err) {
+                setJarvisState('error', 'Reconnect failed: ' + err.message);
+            } finally {
+                jarvis.reconnecting = false;
+            }
+        }
+
+        async function startJarvisSession() {
+            jarvis.manualClose = false;
+            ensureAudioCtx();
+            setJarvisState('connecting', 'Initialising J.A.R.V.I.S. protocols...');
+
+            const online = await checkJarvisServer();
+            if (!online) {
+                setJarvisState('standby', 'Token server offline — start start-jarvis.bat or use text commands below.');
+                jarvisConfigDrawer.classList.remove('hidden');
+                jarvisConfigBtn.setAttribute('aria-expanded', 'true');
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                setJarvisState('error', 'Microphone requires HTTPS on mobile browsers (use Cloudflare Tunnel or Tailscale).');
+                return;
+            }
+
+            try {
+                // 1. Capture microphone
+                jarvis.localStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                    },
+                });
+                const ctx = ensureAudioCtx();
+                if (ctx) {
+                    const micSrc = ctx.createMediaStreamSource(jarvis.localStream);
+                    const micAnalyser = ctx.createAnalyser();
+                    micAnalyser.fftSize = 256;
+                    micAnalyser.smoothingTimeConstant = 0.78;
+                    micSrc.connect(micAnalyser);
+                    jarvis.micAnalyser = micAnalyser;
+                    jarvis.micBins = new Uint8Array(micAnalyser.frequencyBinCount);
+                }
+
+                // 2. Request ephemeral Live Interaction + auth token from local/remote backend
+                const base = getApiBase();
+                const resp = await fetch(`${base}/api/live-session`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: jarvisPrefs.model,
+                        voice: jarvisPrefs.voice,
+                        strictAirlock: jarvisPrefs.strictAirlock,
+                        leadsSummary: buildLeadsSummary(),
+                        userEmail: currentUserEmail,
+                    }),
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok || !data.interactionId || !data.authToken) {
+                    throw new Error(data.error || `Failed to create live session (HTTP ${resp.status})`);
+                }
+
+                jarvis.interactionId = data.interactionId;
+                jarvis.authToken = data.authToken;
+                jarvis.muted = false;
+                jarvisMuteBtn.disabled = false;
+                jarvisEndBtn.disabled = false;
+                jarvisMuteBtn.innerHTML = '<i class="fa-solid fa-microphone"></i><span>Mute Mic</span>';
+                jarvis.transcriptMap.clear();
+                jarvisActivityBar.innerHTML = '';
+                jarvisActivityBar.classList.add('hidden');
+                jarvisActivityBar.classList.remove('flex');
+
+                // 3. Establish direct WebRTC link to Gemini Live
+                await establishWebRTC(data.interactionId, data.authToken);
+                startSessionTimer();
+            } catch (err) {
+                console.error('J.A.R.V.I.S. start error:', err);
+                disconnectJarvis(false);
+                setJarvisState('error', err.message || 'Could not establish J.A.R.V.I.S. link.');
+                showToast('J.A.R.V.I.S.: ' + (err.message || 'Link failed'), 'warning');
+            }
+        }
+
+        function disconnectJarvis(playTone = true) {
+            jarvis.manualClose = true;
+            if (jarvis.pendingAirlock) {
+                jarvis.pendingAirlock(false);
+                jarvis.pendingAirlock = null;
+                jarvisAirlockCard.classList.add('hidden');
+            }
+            if (jarvis.dc && jarvis.dc.readyState === 'open') {
+                try { jarvis.dc.send(JSON.stringify({ event_type: 'interaction.complete' })); } catch {}
+            }
+            if (jarvis.dc) {
+                try { jarvis.dc.close(); } catch {}
+                jarvis.dc = null;
+            }
+            if (jarvis.pc) {
+                try { jarvis.pc.close(); } catch {}
+                jarvis.pc = null;
+            }
+            if (jarvis.localStream) {
+                for (const track of jarvis.localStream.getTracks()) track.stop();
+                jarvis.localStream = null;
+            }
+            jarvisRemoteAudio.srcObject = null;
+            jarvis.remoteStream = null;
+            jarvis.micAnalyser = null;
+            jarvis.outAnalyser = null;
+            jarvis.micBins = null;
+            jarvis.outBins = null;
+            jarvis.muted = false;
+            jarvisMuteBtn.disabled = true;
+            jarvisEndBtn.disabled = true;
+            stopSessionTimer();
+            if (jarvis.interactionId) {
+                const oldId = jarvis.interactionId;
+                jarvis.interactionId = null;
+                jarvis.authToken = null;
+                fetch(`${getApiBase()}/api/live-session/${encodeURIComponent(oldId)}`, { method: 'DELETE' }).catch(() => {});
+            }
+            if (playTone) playHudChime('down');
+            setJarvisState('standby', 'Link closed. Tap the reactor core to reconnect.');
+        }
+
+        function toggleMute() {
+            if (!jarvis.localStream) return;
+            jarvis.muted = !jarvis.muted;
+            for (const track of jarvis.localStream.getAudioTracks()) {
+                track.enabled = !jarvis.muted;
+            }
+            jarvisMuteBtn.innerHTML = jarvis.muted
+                ? '<i class="fa-solid fa-microphone-slash text-rose-400"></i><span class="text-rose-300">Unmute</span>'
+                : '<i class="fa-solid fa-microphone"></i><span>Mute Mic</span>';
+            if (jarvis.state === 'listening') {
+                setJarvisState('listening', jarvis.muted ? 'Microphone muted.' : 'Listening live, sir...');
+            }
+        }
+
+        // Local text-command fallback when the Live WebRTC link isn't active
+        function speakFallbackReply(text) {
+            appendTranscriptBubble('model', text);
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                const voices = window.speechSynthesis.getVoices();
+                const british = voices.find(v => /en[-_]GB/i.test(v.lang) && /male|daniel|george|oliver|arthur/i.test(v.name))
+                    || voices.find(v => /en[-_]GB/i.test(v.lang));
+                if (british) u.voice = british;
+                u.rate = 0.98;
+                u.pitch = 0.94;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        async function processVoiceCommand(rawText) {
+            // Live two-way WebRTC session active? Send immediate text turn (barge-in on gemini-live-1)!
+            if (jarvis.dc && jarvis.dc.readyState === 'open') {
+                appendTranscriptBubble('user', rawText);
+                if (jarvisPrefs.model === 'gemini-live-duplex-1') {
+                    showToast('Duplex mode is voice-only — speak directly or switch to gemini-live-1 for text.', 'info');
+                    return;
+                }
+                sendDataChannelEvent({
+                    event_type: 'input',
+                    content: [{ type: 'text', text: rawText }],
+                    mode: 'immediate',
+                });
+                setJarvisState('thinking', 'Transmitting command to J.A.R.V.I.S...');
+                return;
+            }
+
+            // Offline local fallback parser
+            appendTranscriptBubble('user', rawText);
+            const text = rawText.toLowerCase();
+            if (text.includes('briefing') || text.includes('focus') || text.includes('today')) {
+                const daily = leads.filter(l => l.priority === 'Daily' && l.status !== 'Completed');
+                if (daily.length === 0) {
+                    speakFallbackReply('All clear on your daily focus list, sir. No urgent items require attention.');
+                    return;
+                }
+                const list = daily.map(l => l.title || l.client).join(', ');
+                speakFallbackReply(`You have ${daily.length} daily focus items, sir: ${list}.`);
+                setPriorityTab('Daily');
+                return;
+            }
+            if (text.includes('waiting') || text.includes('blocker') || text.includes('hold')) {
+                const blocked = leads.filter(l => l.status !== 'Completed' && l.waitingFor && l.waitingFor.trim() !== '');
+                if (blocked.length === 0) {
+                    speakFallbackReply('There are no outstanding blockers at present, sir.');
+                    return;
+                }
+                const summary = blocked.map(l => `${l.client}: ${l.waitingFor}`).join('. ');
+                speakFallbackReply(`You have ${blocked.length} pending blockers, sir. ${summary}`);
+                return;
+            }
+            if (text.includes('add entry') || text.includes('add lead') || text.includes('new entry')) {
+                const desc = rawText.replace(/^(add|new)\s+(a\s+)?(daily\s+|weekly\s+|monthly\s+)?(entry|lead)\s*(to\s+)?/i, '').trim() || 'Voice captured lead';
+                await createLeadInDb({
+                    title: desc,
+                    client: 'Voice Entry',
+                    contact: 'Captured via J.A.R.V.I.S.',
+                    source: 'Manual',
+                    priority: 'Daily',
+                    status: 'New',
+                    waitingFor: '',
+                    notes: desc,
+                });
+                setPriorityTab('Daily');
+                speakFallbackReply(`Very good, sir. I have added "${desc}" to your Daily Focus list.`);
+                return;
+            }
+            speakFallbackReply('Start the Live Voice server with start-jarvis.bat and tap the reactor core for full conversational J.A.R.V.I.S. mode, sir.');
+        }
+
+        function openVoice() {
+            if (!voiceDialog.open) {
+                voiceDialog.showModal();
+            }
+            startJarvisCanvasLoop();
+            checkJarvisServer();
+        }
+
+        function closeVoice() {
+            disconnectJarvis(false);
+            window.speechSynthesis && window.speechSynthesis.cancel();
+            stopJarvisCanvasLoop();
+            if (voiceDialog.open) voiceDialog.close();
+        }
+
+        // Native dialog close / Esc handling
+        voiceDialog.addEventListener('close', () => {
+            disconnectJarvis(false);
+            window.speechSynthesis && window.speechSynthesis.cancel();
+            stopJarvisCanvasLoop();
+        });
+
+        // Wire HUD controls
+        document.getElementById('openVoiceCardBtn').addEventListener('click', openVoice);
+        document.getElementById('fabMicBtn').addEventListener('click', openVoice);
+        document.getElementById('mobMicBtn').addEventListener('click', openVoice);
+        document.getElementById('closeVoiceBtn').addEventListener('click', closeVoice);
+        document.getElementById('micOrb').addEventListener('click', () => {
+            if (jarvis.pc || jarvis.state === 'connecting') {
+                disconnectJarvis(true);
+            } else {
+                startJarvisSession();
+            }
+        });
+        jarvisMuteBtn.addEventListener('click', toggleMute);
+        jarvisEndBtn.addEventListener('click', () => disconnectJarvis(true));
+        jarvisSfxBtn.addEventListener('click', () => {
+            jarvisPrefs.sfxEnabled = !jarvisPrefs.sfxEnabled;
+            localStorage.setItem('fic_jarvis_sfx', jarvisPrefs.sfxEnabled ? '1' : '0');
+            updateSfxIcon();
+        });
+        jarvisConfigBtn.addEventListener('click', () => {
+            const hidden = jarvisConfigDrawer.classList.toggle('hidden');
+            jarvisConfigBtn.setAttribute('aria-expanded', String(!hidden));
+        });
+        jarvisVoiceSelect.addEventListener('change', () => {
+            jarvisPrefs.voice = jarvisVoiceSelect.value;
+            localStorage.setItem('fic_jarvis_voice', jarvisPrefs.voice);
+            updateVoiceBadge();
+            showToast('Voice updated — applies on next link.', 'info');
+        });
+        jarvisModelSelect.addEventListener('change', () => {
+            jarvisPrefs.model = jarvisModelSelect.value;
+            localStorage.setItem('fic_jarvis_model', jarvisPrefs.model);
+            showToast(`Engine set to ${jarvisPrefs.model}.`, 'info');
+        });
+        jarvisServerUrlInput.addEventListener('change', () => {
+            jarvisPrefs.serverUrl = jarvisServerUrlInput.value.trim();
+            localStorage.setItem('fic_jarvis_server', jarvisPrefs.serverUrl);
+            checkJarvisServer();
+        });
+        jarvisStrictAirlockInput.addEventListener('change', () => {
+            jarvisPrefs.strictAirlock = jarvisStrictAirlockInput.checked;
+            localStorage.setItem('fic_jarvis_strict_airlock', jarvisPrefs.strictAirlock ? '1' : '0');
+            showToast(jarvisPrefs.strictAirlock ? 'Strict Airlock engaged.' : 'Standard Airlock active.', 'info');
+        });
+        document.getElementById('jarvisTestServerBtn').addEventListener('click', checkJarvisServer);
+        document.getElementById('voiceTextForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('voiceTextInput');
+            const val = inp.value.trim();
+            if (!val) return;
+            inp.value = '';
+            processVoiceCommand(val);
+        });
+        document.querySelectorAll('[data-voice-chip]').forEach(btn => {
+            btn.addEventListener('click', () => processVoiceCommand(btn.dataset.voiceChip));
+        });
+
+        initJarvisControls();
+
+        // Toast Helper
+        function showToast(message, type = 'info') {
+            const c = document.getElementById('toastContainer');
+            const styles = {
+                success: 'border-emerald-500/50 bg-carbon-850 text-emerald-300',
+                warning: 'border-amber-500/50 bg-carbon-850 text-amber-300',
+                info: 'border-cyan-electric/50 bg-carbon-850 text-cyan-electric'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+            el.textContent = message;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        // Ready
+    </script>
 </body>
 </html>
